@@ -35,6 +35,7 @@ N.nekrum     = { id = 7796, name = "Nekrum Gutchewer",      enemy = true, boss =
 N.scarab     = { id = 7269, name = "Scarab",                enemy = true }
 N.broodguard = { id = 2686, name = "Witherbark Broodguard", enemy = true }
 N.sharpbeak  = { id = 8023, name = "Sharpbeak",             enemy = true }
+N.qiaga     = { id = 7996, name = "Qiaga the Keeper",      enemy = true } -- top of Jintha'Alor (level 50 elites)
 N.sfshadowcaster = { id = 5648, name = "Sandfury Shadowcaster", enemy = true }
 N.sfblooddrinker = { id = 5649, name = "Sandfury Blood Drinker", enemy = true }
 N.sfwitchdoctor  = { id = 5650, name = "Sandfury Witch Doctor",  enemy = true }
@@ -95,6 +96,17 @@ ns:RegisterDungeon("ZF", function() return {
         A(3042, "lighthammer"),
         A(2770, "wizzle"),
         A(2846, "tabetha"),
+        -- Mallet of Zul'Farrak (summons Gahz'rilla): Sacred Mallet from Qiaga the
+        -- Keeper on top of Jintha'Alor, then used at the Altar of Zul. Item steps
+        -- (no quest), done when the mallet is in the bags.
+        D(0, L("Hinterlands, sommet de Jintha'Alor : tuer Qiaga la Gardienne pour le Maillet sacré. Élites niveau 50 : venir en groupe",
+                "The Hinterlands, top of Jintha'Alor: kill Qiaga the Keeper for the Sacred Mallet. Level 50 elites: bring a group"),
+            { title = L("Maillet de Zul'Farrak : le Maillet sacré", "Mallet of Zul'Farrak: the Sacred Mallet"),
+              haveItems = { 9241, 9240 }, map = 1425, x = 59.0, y = 77.5, targets = { "qiaga" } }),
+        D(0, L("Utiliser le Maillet sacré sur l'autel de Zul pour obtenir le Maillet de Zul'Farrak (une seule personne du groupe en a besoin)",
+                "Use the Sacred Mallet at the Altar of Zul to get the Mallet of Zul'Farrak (only one person in the group needs it)"),
+            { title = L("Maillet de Zul'Farrak : l'autel de Zul", "Mallet of Zul'Farrak: the Altar of Zul"),
+              haveItems = { 9240 }, item = 9241, map = 1425, x = 53.4, y = 67.1 }),
         -- Inside Zul'Farrak
         D(2865, L("5 carapaces de scarabée intactes", "5 Uncracked Scarab Shells"), { targets = { "scarab" } }),
         D(3042, L("20 fioles de trempe troll (Furie-des-sables)", "20 Vials of Troll Temper (Sandfury)"),
@@ -103,7 +115,7 @@ ns:RegisterDungeon("ZF", function() return {
         D(3527, L("1re tablette (Theka le Martyr), 2e tablette (hydromancienne Velratha)", "1st tablet (Theka the Martyr), 2nd tablet (Hydromancer Velratha)"),
             { targets = { "theka", "velratha" } }),
         D(2846, L("Tiare des profondeurs (hydromancienne Velratha)", "Tiara of the Deep (Hydromancer Velratha)"), { targets = { "velratha" } }),
-        D(2770, L("Écaille électrifiée : tuer Gahz'rilla (maillet de Zul'Farrak)", "Electrified Scale: kill Gahz'rilla (Mallet of Zul'Farrak)"), { targets = { "gahzrilla" } }),
+        D(2770, L("Écaille électrifiée : frapper le gong du bassin de Gahz'rilla avec le Maillet de Zul'Farrak, puis la tuer", "Electrified Scale: use the Mallet of Zul'Farrak on the gong at Gahz'rilla's pool, then kill her"), { targets = { "gahzrilla" } }),
         D(2991, L("Médaillon de Nekrum Mâchetripes", "Nekrum's Medallion"), AL({ targets = { "nekrum" } })),
         D(2768, L("Baguette divino-matique : sergent Bly", "Divino-matic Rod: Sergeant Bly"), { targets = { "bly" } }),
         -- Turn-ins

@@ -383,6 +383,21 @@ function P.Scan(verbose)
     end
 end
 
+-- Optional steps (side quests, Tome of Dalaran...) are skipped while they are
+-- not started, so they never hold the guide on the dungeon entrance and hide
+-- the turn-ins that follow. Started = checked or unchecked by hand, quest in
+-- the log or turned in, or (steps without quest) its item in the bags.
+local function Started(s, manual)
+    if manual[s.uid] ~= nil then return true end
+    if s.quest and s.quest ~= 0 then return P.QuestState(s.quest) > 0 end
+    local count = (C_Item and C_Item.GetItemCount) or GetItemCount
+    for _, id in ipairs(s.startItems or { s.item }) do
+        local ok, c = pcall(count, id)
+        if ok and c and c > 0 then return true end
+    end
+    return false
+end
+
 -- Builds d.list (filtered steps) and returns done, total, current position
 function P.Evaluate(d)
     local manual = Manual(d.key)
@@ -400,9 +415,10 @@ function P.Evaluate(d)
         -- were unchecked by hand earlier
         if manual[s.uid] == false and P.IsCompleted(s.quest) then manual[s.uid] = nil end
         s.done = manual[s.uid] == true or (manual[s.uid] ~= false and s.auto)
+        s.skipped = not s.done and s.optional and not Started(s, manual) or nil
         d.list[#d.list + 1] = s
         s.pos = #d.list
-        if s.done then done = done + 1
+        if s.done or s.skipped then done = done + 1
         elseif not cur then cur = s.pos end
       end
     end

@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.3.32"
+ns.VERSION = "0.3.33"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -695,6 +695,15 @@ SlashCmdList.DQF = function(msg)
         local pos = m and C_Map.GetPlayerMapPosition(m, "player")
         print("  player map:", MapText(m), pos and ("%.1f %.1f"):format(pos.x * 100, pos.y * 100) or "")
         if WorldMapFrame and WorldMapFrame:GetMapID() then print("  world map:", MapText(WorldMapFrame:GetMapID())) end
+    elseif msg == "version" or msg:match("^version ") then
+        -- new version alert: /dqf version [on|off]
+        local arg = msg:match("^version%s+(%S+)")
+        if arg == "on" then DQF_DB.versionCheck = true
+        elseif arg == "off" then DQF_DB.versionCheck = false end
+        if DQF_DB.versionCheck and ns.Group and ns.Group.BroadcastVersion then ns.Group.BroadcastVersion() end
+        DEFAULT_CHAT_FRAME:AddMessage(("|cff33ff99DQF|r v%s : " .. L("alerte de nouvelle version %s (/dqf version on||off)", "new version alert %s (/dqf version on||off)"))
+            :format(ns.VERSION, DQF_DB.versionCheck and L("activée", "on") or L("désactivée", "off")))
+        if ns.Options and ns.Options.Refresh then ns.Options.Refresh() end
     elseif msg == "perf" or msg:match("^perf ") then PerfCommand(msg:match("^perf%s+(%S+)"))
     elseif msg == "entrances" or msg == "entrees" then
         DQF_DB.entrancePins = not DQF_DB.entrancePins

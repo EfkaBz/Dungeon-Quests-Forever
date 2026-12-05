@@ -21,7 +21,50 @@ local function Place(b)
     b:SetPoint("CENTER", Minimap, "CENTER", x, y)
 end
 
+-- Left-click: small window and arrow, right-click: Dungeon Home, Ctrl: options
+function M.Click(btn)
+    if IsControlKeyDown() then ns.Options:Toggle()
+    elseif btn == "RightButton" then ns.Journal:Toggle()
+    else
+        -- the guide arrow is hidden with the small window, and comes back
+        -- with it only if the player did not switch it off
+        -- (the window holds secure buttons: not possible in combat)
+        if InCombatLockdown() then ns.UI:Toggle() return end
+        local show = not ns.UI.frame:IsShown()
+        ns.UI:Toggle(show)
+        ns.Arrow:FollowWindow(show)
+    end
+end
+
+local function Tooltip()
+    GameTooltip:AddLine("Dungeon Quests |cff33ff99Forever|r")
+    GameTooltip:AddLine(L("Clic gauche : afficher/cacher la fenêtre et la flèche", "Left-click: show/hide the window and the arrow"), 1, 1, 1)
+    GameTooltip:AddLine(L("Clic droit : Dungeon Home", "Right-click: Dungeon Home"), 1, 1, 1)
+    GameTooltip:AddLine(L("Ctrl + clic : options", "Ctrl-click: options"), 1, 1, 1)
+end
+
+-- Entry in the game's addon menu (button at the top right of the minimap),
+-- always there, even when the round minimap button is hidden
+local function AddToCompartment()
+    local c = AddonCompartmentFrame
+    if not (c and c.RegisterAddon) then return end
+    pcall(c.RegisterAddon, c, {
+        text = "Dungeon Quests (Forever)",
+        icon = "Interface\\AddOns\\Dungeon_Quests_Forever\\Media\\icon_small",
+        notCheckable = true,
+        -- the click data carries the mouse button on recent clients
+        func = function(_, input) M.Click(type(input) == "table" and input.buttonName or "LeftButton") end,
+        funcOnEnter = function(menuButton)
+            GameTooltip:SetOwner(menuButton, "ANCHOR_LEFT")
+            Tooltip()
+            GameTooltip:Show()
+        end,
+        funcOnLeave = function() GameTooltip:Hide() end,
+    })
+end
+
 function M:Init()
+    AddToCompartment()
     local b = CreateFrame("Button", "DQF_MinimapButton", Minimap)
     b:SetSize(31, 31)
     b:SetFrameStrata("MEDIUM"); b:SetFrameLevel(8)
@@ -36,19 +79,7 @@ function M:Init()
     border:SetSize(53, 53); border:SetPoint("TOPLEFT")
     border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
 
-    b:SetScript("OnClick", function(_, btn)
-        if IsControlKeyDown() then ns.Options:Toggle()
-        elseif btn == "RightButton" then ns.Journal:Toggle()
-        else
-            -- the guide arrow is hidden with the small window, and comes back
-            -- with it only if the player did not switch it off
-            -- (the window holds secure buttons: not possible in combat)
-            if InCombatLockdown() then ns.UI:Toggle() return end
-            local show = not ns.UI.frame:IsShown()
-            ns.UI:Toggle(show)
-            ns.Arrow:FollowWindow(show)
-        end
-    end)
+    b:SetScript("OnClick", function(_, btn) M.Click(btn) end)
     b:SetScript("OnDragStart", function(s)
         s:SetScript("OnUpdate", function()
             local mx, my = Minimap:GetCenter()
@@ -61,10 +92,7 @@ function M:Init()
     b:SetScript("OnDragStop", function(s) s:SetScript("OnUpdate", nil) end)
     b:SetScript("OnEnter", function(s)
         GameTooltip:SetOwner(s, "ANCHOR_LEFT")
-        GameTooltip:AddLine("Dungeon Quests |cff33ff99Forever|r")
-        GameTooltip:AddLine(L("Clic gauche : afficher/cacher la fenêtre et la flèche", "Left-click: show/hide the window and the arrow"), 1, 1, 1)
-        GameTooltip:AddLine(L("Clic droit : Dungeon Home", "Right-click: Dungeon Home"), 1, 1, 1)
-        GameTooltip:AddLine(L("Ctrl + clic : options", "Ctrl-click: options"), 1, 1, 1)
+        Tooltip()
         GameTooltip:AddLine(L("Glisser : déplacer", "Drag: move"), 0.6, 0.6, 0.6)
         GameTooltip:Show()
     end)

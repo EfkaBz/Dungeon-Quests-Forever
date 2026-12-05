@@ -365,15 +365,36 @@ function O:Init()
         end,
         timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
     }
-    -- Entry in the game's AddOns options, opening our window
+    -- Entry in the game's AddOns options (Esc > Options > AddOns), built on
+    -- first show (theme and language loaded): icon, name, version, a hint and
+    -- a button that closes the game options and opens our window
     local panel = CreateFrame("Frame")
     panel.name = "Dungeon Quests Forever"
-    local b = Button(panel, L("Ouvrir les options", "Open options"), 180)
-    b:SetPoint("TOPLEFT", 16, -16)
-    b:SetScript("OnClick", function()
-        if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
-        if InterfaceOptionsFrame and InterfaceOptionsFrame:IsShown() then HideUIPanel(InterfaceOptionsFrame) end
-        O:Toggle(true)
+    panel:SetScript("OnShow", function(self)
+        if self.built then return end
+        self.built = true
+        local icon = self:CreateTexture(nil, "ARTWORK")
+        icon:SetSize(40, 40); icon:SetPoint("TOPLEFT", 16, -16)
+        icon:SetTexture("Interface\\AddOns\\Dungeon_Quests_Forever\\Media\\icon_small")
+        local title = self:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+        title:SetPoint("LEFT", icon, "RIGHT", 12, 6)
+        title:SetText("Dungeon Quests (Forever)")
+        local version = self:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+        version:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
+        version:SetText("v" .. ns.VERSION)
+        local hint = self:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        hint:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", 0, -18)
+        hint:SetPoint("RIGHT", self, "RIGHT", -16, 0)
+        hint:SetJustifyH("LEFT")
+        hint:SetText(L("Tous les réglages sont dans la fenêtre de l'addon. Tu peux aussi l'ouvrir avec /dqf options.",
+                       "All settings are in the addon window. You can also open it with /dqf options."))
+        local b = Button(self, L("Ouvrir les options", "Open options"), 200)
+        b:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -14)
+        b:SetScript("OnClick", function()
+            if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+            if InterfaceOptionsFrame and InterfaceOptionsFrame:IsShown() then HideUIPanel(InterfaceOptionsFrame) end
+            O:Toggle(true)
+        end)
     end)
     if Settings and Settings.RegisterCanvasLayoutCategory then
         local cat = Settings.RegisterCanvasLayoutCategory(panel, panel.name)

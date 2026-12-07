@@ -60,8 +60,9 @@ local function StepLoc(s, role)
     if inside then return INSIDE end
     if outside then return outside end
     if not s.quest or s.quest == 0 then return end
-    -- objectives and quest objects of the dungeon quests are inside
-    if role == "m" or role == nil then
+    -- objectives and quest objects of the dungeon quests are inside (pre-quests
+    -- are done in the world: same place as their other steps)
+    if role ~= "p" then
         if s.type == "do" or not s.npcKey then return INSIDE end
     end
 end
@@ -156,6 +157,10 @@ function R.Organize(d)
             and s.npcKey and s.npcKey == prev.npcKey then
             Need(s.quest, prev.quest, s)
         end
+    end
+    -- a step that names the quest it follows (`after = questID`)
+    for _, s in ipairs(vis) do
+        if s.after then Need(s.quest, s.after, s) end
     end
     for q in pairs(byQuest) do
         local role, main = Role(plan, q)

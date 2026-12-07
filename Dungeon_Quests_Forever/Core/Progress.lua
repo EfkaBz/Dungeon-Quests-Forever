@@ -389,6 +389,13 @@ end
 -- the log or turned in, or (steps without quest) its item in the bags.
 local function Started(s, manual)
     if manual[s.uid] ~= nil then return true end
+    -- a chain: any quest of it started shows the whole chain
+    if s.optGroup then
+        for _, q in ipairs(s.optGroup) do
+            if P.QuestState(q) > 0 then return true end
+        end
+        return false
+    end
     if s.quest and s.quest ~= 0 then return P.QuestState(s.quest) > 0 end
     local count = (C_Item and C_Item.GetItemCount) or GetItemCount
     for _, id in ipairs(s.startItems or { s.item }) do
@@ -398,13 +405,61 @@ local function Started(s, manual)
     return false
 end
 
--- Builds d.list (filtered steps) and returns done, total, current position
+-- The quest of a step is taken (in the log, done, or one of its alternatives)
+local function Taken(s)
+    if not s.quest or s.quest == 0 then return true end
+    if P.QuestState(s.quest) > 0 then return true end
+    for _, q in ipairs(s.doneBy or {}) do
+        if P.QuestState(q) > 0 then return true end
+    end
+    return false
+end
+
+-- Why a step is skipped by the guide order (Core\GuideOrder.lua phases), or nil:
+--  * inside the dungeon, what had to be done before it no longer holds the guide;
+--  * quests not taken have nothing to do in the dungeon nor to turn in;
+--  * while quests of this dungeon wait to be turned in, the quests not
+--    picked up yet wait for the next run.
+local function PhaseSkip(s, inside, turnInsPending)
+    if not s.phase then return end
+    if s.phase == 0 then
+        if inside then return true end
+        if turnInsPending and not Taken(s) then return true end
+        return
+    end
+    if s.type ~= "accept" then
+        if not Taken(s) then return true end
+        return
+    end
+    -- quests given inside the dungeon wait for the next run while others
+    -- wait to be turned in
+    if s.phase % 2 == 1 and not inside and turnInsPending and not Taken(s) then return true end
+    -- the next quest of a chain whose previous quest was never taken
+    for q in pairs(s.needQuests or {}) do
+        if P.QuestState(q) == 0 then return true end
+    end
+end
+
+-- Builds d.list (filtered steps) and returns done, total, current position.
+-- Skipped steps are in the list but not in the count: they are not done,
+-- and there is nothing to do for them right now.
 function P.Evaluate(d)
+    if ns.GuideOrder then ns.GuideOrder.Organize(d) end
     local manual = Manual(d.key)
-    local done, cur = 0, nil
+    local done, skippedN, cur = 0, 0, nil
     d.list = {}
     local faction = UnitFactionGroup("player")
     local _, class = UnitClass("player")
+    local inside = ns.GuideOrder and ns.GuideOrder.InDungeon(d)
+    local pending = false
+    for _, s in ipairs(d.steps) do
+        if s.phase and s.phase >= 2 and s.type == "turnin" and (s.quest or 0) > 0
+            and (not s.faction or s.faction == faction) and (not s.class or s.class == class)
+            and P.QuestState(s.quest) == 2 then
+            pending = true
+            break
+        end
+    end
     for _, s in ipairs(d.steps) do
       -- steps of the other faction or another class are never shown (they cannot
       -- be done); quests started by a random drop only once they are started
@@ -415,12 +470,27 @@ function P.Evaluate(d)
         -- were unchecked by hand earlier
         if manual[s.uid] == false and P.IsCompleted(s.quest) then manual[s.uid] = nil end
         s.done = manual[s.uid] == true or (manual[s.uid] ~= false and s.auto)
-        s.skipped = not s.done and s.optional and not Started(s, manual) or nil
+        local skipped
+        if not s.done then
+            if (s.optional or s.routeOptional) and not Started(s, manual) then skipped = true
+            elseif manual[s.uid] == nil and PhaseSkip(s, inside, pending) then skipped = true end
+        end
+        s.skipped = skipped
         d.list[#d.list + 1] = s
         s.pos = #d.list
-        if s.done or s.skipped then done = done + 1
+        if s.done then done = done + 1
+        elseif s.skipped then skippedN = skippedN + 1
         elseif not cur then cur = s.pos end
       end
     end
-    return done, #d.list, cur
+    return done, #d.list - skippedN, cur
+end
+
+-- Skip a whole quest (every step of it), or bring it back
+function P.SkipQuest(d, q, skip)
+    if not q or q == 0 then return end
+    local manual = Manual(d.key)
+    for _, s in ipairs(d.steps) do
+        if s.quest == q then manual[s.uid] = skip and true or nil end
+    end
 end

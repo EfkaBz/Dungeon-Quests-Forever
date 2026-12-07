@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.3.33"
+ns.VERSION = "0.4.0"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -638,7 +638,7 @@ end
 function ns.PrevStep()
     local st = ns.state
     if not st then return end
-    local pos = (st.cur or (st.total + 1)) - 1
+    local pos = (st.cur or (#(st.dungeon.list or {}) + 1)) - 1
     if pos >= 1 then ns.Progress.GoToStep(st.dungeon, pos); ns.Update(true) end
 end
 

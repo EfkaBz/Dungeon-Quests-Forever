@@ -172,7 +172,20 @@ end)
 local function TagText(step, pos)
     local c = TYPE_COLOR[step.type] or { 1, 1, 1 }
     local num = pos and ("|cff777777%02d|r  "):format(pos) or ""
-    return num .. ("|cff%02x%02x%02x%s|r"):format(c[1] * 255, c[2] * 255, c[3] * 255, TAG[step.type] or "")
+    local tag = num .. ("|cff%02x%02x%02x%s|r"):format(c[1] * 255, c[2] * 255, c[3] * 255, TAG[step.type] or "")
+    -- where the step is in the run (Core\GuideOrder.lua phases)
+    local ph = step.phase
+    if ph then
+        local where
+        if ph == 0 then where = L("avant le donjon", "before the dungeon")
+        elseif ph == 1 then where = L("dans le donjon", "in the dungeon")
+        elseif ph == 2 then where = L("après le donjon", "after the dungeon")
+        elseif ph % 2 == 1 then where = L("2e passage dans le donjon", "second run in the dungeon")
+        else where = L("après le 2e passage", "after the second run") end
+        tag = tag .. "  |cff8a8a8a" .. where .. "|r"
+    end
+    if step.skipped then tag = tag .. "  |cff8a8a8a(" .. L("passée", "skipped") .. ")|r" end
+    return tag
 end
 
 -- Small square checkbox (used on the objective card)
@@ -679,6 +692,14 @@ function UI:StepMenu(anchor, step)
           function() UI:ToggleStep(step, not step.done) end },
     }
     local hasQuest = (step.quest or 0) > 0
+    if hasQuest then
+        local d = ns.CurrentDungeon()
+        local manual = DQF_DB.manual[d.key] or {}
+        local ignored = manual[step.uid] == true and not step.auto
+        items[#items + 1] = { ignored and L("Reprendre cette quête", "Follow this quest again")
+                or L("Ignorer cette quête (toutes ses étapes)", "Skip this quest (all its steps)"),
+            function() ns.Progress.SkipQuest(d, step.quest, not ignored); ns.Update(true) end }
+    end
     if hasQuest and ns.Group.CanShare(step.quest) then
         items[#items + 1] = { L("Partager la quête au groupe", "Share quest with group"), function() ns.Group.Share(step.quest) end }
     end
@@ -803,7 +824,7 @@ function UI:FillRow(r, s, cur, acc, isFirst, isLast)
         r.lineBot:SetColorTexture(lc[1], lc[2], lc[3], 0.6)
         r.lineTop:SetShown(not isFirst)
         r.lineBot:SetShown(not isLast)
-        local a = s.done and 0.45 or 1
+        local a = (s.done or s.skipped) and 0.45 or 1
         r.main:SetAlpha(a); r.sub:SetAlpha(a); r.tag:SetAlpha(a)
         r.dot.step = s
     end
@@ -839,7 +860,7 @@ function UI:RenderCard(st)
         end
         c.check.step = s
         c.check:SetChecked(false); c.check:Show()
-    elseif st.total == 0 then
+    elseif #(d.list or {}) == 0 then
         -- e.g. The Deadmines for the Horde: the dungeon has no quest for this faction
         c.check:Hide()
         c.label:SetText("|cff888888" .. L("AUCUNE QUÊTE", "NO QUEST") .. "|r")

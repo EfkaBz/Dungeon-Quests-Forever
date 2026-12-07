@@ -27,7 +27,7 @@ N.n8419 = { id = 8419, name = "Twilight Idolater", map = 1427, x = 29.1, y = 26.
 N.n8509 = { id = 8509, name = "Squire Maltrake", map = 1427, x = 39.2, y = 39.0 }
 N.n8879 = { id = 8879, name = "Royal Historian Archesonus", map = 1455, x = 38.4, y = 55.3 }
 N.n9084 = { id = 9084, name = "Thunderheart", map = 1418, x = 3.3, y = 48.3 }
-N.n9026 = { id = 9026, name = "Overmaster Pyron" }
+N.n9026 = { id = 9026, name = "Overmaster Pyron", map = 1427, x = 34.8, y = 85.3 } -- quarry in Blackrock Mountain, outside the instance
 N.n9459 = { id = 9459, name = "Cyrus Therepentous", map = 1428, x = 95.1, y = 31.6 }
 N.n5846 = { id = 5846, name = "Dark Iron Taskmaster", map = 1427, x = 38.0, y = 31.9 }
 N.n9461 = { id = 9461, name = "Frenzied Black Drake" }
@@ -276,7 +276,7 @@ ns:RegisterDungeon("BRD", function() return {
         A(3981, "n9081", { faction = "Horde" }),
         A(4024, "n9459"),
         A(4063, "n2921", { faction = "Horde" }),
-        A(4081, nil, { text = L("Objet : RECHERCHE", "Object: WANTED"), faction = "Horde" }),
+        A(4081, nil, { text = L("Objet : RECHERCHE (Kargath)", "Object: WANTED (Kargath)"), faction = "Horde", map = 1418, x = 5.8, y = 47.5 }),
         A(4083, nil, { text = L("Objet : Calice spectral", "Object: Spectral Chalice") }),
         A(4122, "n9080", { faction = "Horde" }),
         A(4123, "n9536"),
@@ -296,7 +296,7 @@ ns:RegisterDungeon("BRD", function() return {
         D(4024, L("Partir pour les Profondeurs de Blackrock et tuer Bael'Gar.", "Travel to Blackrock Depths and slay Bael'Gar.")),
         D(4063, L("Trouver et tuer le seigneur des golems Argelmach. Rapporter sa tête à Lotwil. Collecter également 10 Noyaux...", "Find and slay Golem Lord Argelmach. Return his head to Lotwil. You will also need to collect 10 Intact Elem..."), { faction = "Horde", targets = { "n8983", "n8905", "n8906", "n8907", "n8908" } }),
         D(4081, L("Pénétrer dans les Profondeurs de Blackrock et tuer les vils agresseurs !", "Venture to Blackrock Depths and destroy the vile aggressors!"), { faction = "Horde", targets = { "n8891", "n8890", "n8892" } }),
-        D(4083, L("Le Calice spectral", "The Spectral Chalice"), { targets = { "n92", "n193", "n595", "n669" } }),
+        D(4083, L("Le Calice spectral", "The Spectral Chalice"), {}),
         D(4123, L("Apporter le Cœur de la montagne à Maxwort Uberglint dans les Steppes ardentes.", "Bring the Heart of the Mountain to Maxwort Uberglint in the Burning Steppes.")),
         D(4201, L("Apporter 4 Gromsang, 10 Veines d'argent de géant et la Fiole de Nagmara remplie à la gouvernante Nagmara da...", "Bring 4 Gromsblood, 10 Giant Silver Veins and Nagmara's Filled Vial to Mistress Nagmara in Blackrock Depths."), { targets = { "n659", "n741", "n1012", "n1211", "n6146", "n6147" } }),
         D(4263, L("Trouver le Seigneur Incendius dans les Profondeurs de Blackrock et le détruire !", "Find Lord Incendius in Blackrock Depths and destroy him!"), { faction = "Alliance", targets = { "n9017" } }),
@@ -337,7 +337,7 @@ ns:RegisterDungeon("BRD", function() return {
         T(4003, "n8929", { faction = "Horde" }),
         A(4004, "n8929", { faction = "Horde" }),
         T(4004, "n4949", { faction = "Horde" }),
-        A(4082, nil, { text = L("Objet : TUER A VUE", "Object: KILL ON SIGHT"), faction = "Horde" }),
+        A(4082, nil, { text = L("Objet : TUER A VUE (Kargath)", "Object: KILL ON SIGHT (Kargath)"), faction = "Horde", map = 1418, x = 5.8, y = 47.5 }),
         D(4082, L("Pénétrer dans les Profondeurs de Blackrock et tuer les vils agresseurs !", "Venture to Blackrock Depths and destroy the vile aggressors!"), { faction = "Horde", targets = { "n8894", "n8893", "n8895" } }),
         T(4082, "n9077", { faction = "Horde" }),
         A(4121, "n9520", { faction = "Horde" }),

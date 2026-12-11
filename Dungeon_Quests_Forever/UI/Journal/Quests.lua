@@ -294,7 +294,7 @@ function Q:ShowStartOnMap()
     local m, x, y = ns.StepLocation(s)
     if not m then return end
     local npc = ns.StepNPC(s)
-    ns.EntrancePins:ShowPoint(m, x, y, npc and ns.NPCName(npc) or QI.Title(self.quest), QI.Title(self.quest), npc)
+    ns.EntrancePins:ShowPoint(m, x, y, npc and ns.NPCName(npc) or QI.Title(self.quest), QI.Title(self.quest))
 end
 
 function Q:RefreshDetail(keepScroll)
@@ -310,8 +310,9 @@ function Q:RefreshDetail(keepScroll)
     local state = QI.State(q)
 
     self.share:SetLabel(L("Partager", "Share")); self.share:FitText(24)
-    self.share:SetEnabled(ns.Group.CanShare(q))
-    self.share:SetAlpha(ns.Group.CanShare(q) and 1 or 0.45)
+    local canShare = ns.Group.CanShare(q)
+    self.share:SetEnabled(canShare)
+    self.share:SetAlpha(canShare and 1 or 0.45)
     self.mapBtn:SetLabel(L("Montrer sur la carte", "Show on map")); self.mapBtn:FitText(24)
     local start = e and e.accept and ns.StepLocation(e.accept)
     self.mapBtn:SetShown(start ~= nil)

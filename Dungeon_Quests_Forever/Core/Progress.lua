@@ -2,12 +2,14 @@ local _, ns = ...
 local P = {}
 ns.Progress = P
 
+-- turned in, as flagged by the server (also used by Core\Attunements.lua)
 local function Flagged(q)
     if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
         return C_QuestLog.IsQuestFlaggedCompleted(q)
     end
     return IsQuestFlaggedCompleted and IsQuestFlaggedCompleted(q)
 end
+P.Flagged = Flagged
 
 ----------------------------------------------------------------------
 -- Finding a guide quest in the quest log
@@ -310,12 +312,11 @@ end
 function P.IsAutoDone(step)
     -- steps without quest (quest = 0): done when one of `haveItems` is in the bags
     if not step.quest or step.quest == 0 then
-        local count = (C_Item and C_Item.GetItemCount) or GetItemCount
         -- items seen once stay validated (the tome is used up by the summon)
         DQF_DB.seenItems = DQF_DB.seenItems or {}
         for _, id in ipairs(step.haveItems or {}) do
             if DQF_DB.seenItems[id] then return true end
-            local ok, c = pcall(count, id)
+            local ok, c = pcall(ns.GetItemCount, id)
             if ok and c and c > 0 then DQF_DB.seenItems[id] = true; return true end
         end
         return false
@@ -397,9 +398,8 @@ local function Started(s, manual)
         return false
     end
     if s.quest and s.quest ~= 0 then return P.QuestState(s.quest) > 0 end
-    local count = (C_Item and C_Item.GetItemCount) or GetItemCount
     for _, id in ipairs(s.startItems or { s.item }) do
-        local ok, c = pcall(count, id)
+        local ok, c = pcall(ns.GetItemCount, id)
         if ok and c and c > 0 then return true end
     end
     return false

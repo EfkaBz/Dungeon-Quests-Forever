@@ -71,7 +71,6 @@ function JM.Maps(d)
     if #out > 0 then mapCache[d.key] = out end
     return out
 end
-ns.DungeonMaps = function(key) return ns.dungeons[key] and JM.Maps(ns.dungeons[key]) or {} end
 
 function JM.HasMap(d) return #JM.Maps(d) > 0 end
 
@@ -451,6 +450,7 @@ function JM.CreateView(parent, onBossClick)
                 p.tex:SetTexture("Interface\\Icons\\Spell_Arcane_TeleportStormwind")
                 p.tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
             end
+            p.tex:SetRotation(0) -- the pin may have been the player arrow before
             p.title, p.note = L("Entrée", "Entrance"), nil
             p.label:SetText(L("Entrée", "Entrance"))
             p.px, p.py, p.small = entry.x, entry.y, true

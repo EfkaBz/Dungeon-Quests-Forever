@@ -56,19 +56,9 @@ end
 
 -- Themed square checkbox with a clickable label
 local function Check(card, label, get, set, tip, x, w)
-    local c
-    if ns.BLIZZ then
-        c = ns.Skin.Check(card, 16) -- the game's check box
-        c:SetPoint("TOPLEFT", (x or 14) - 4, card.nextY + 4)
-    else
-        c = ns.Panel(card, "bg", "CheckButton", true)
-        c:SetSize(16, 16)
-        c:SetPoint("TOPLEFT", x or 14, card.nextY)
-        c:SetBackdropColor(0, 0, 0, 0.6)
-        c:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check")
-        c:SetHighlightTexture("Interface\\Buttons\\WHITE8X8")
-        c:GetHighlightTexture():SetVertexColor(1, 1, 1, 0.15)
-    end
+    local c = ns.Skin.CheckBox(card, 16, true)
+    local off = ns.BLIZZ and 4 or 0 -- the game's check box is larger
+    c:SetPoint("TOPLEFT", (x or 14) - off, card.nextY + off)
     c.label = c:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     c.label:SetPoint("LEFT", c, "RIGHT", 8, 0)
     c.label:SetWidth((w or COL_W) - 50); c.label:SetJustifyH("LEFT"); c.label:SetWordWrap(false)

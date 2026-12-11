@@ -142,25 +142,26 @@ local LISTBOX = {
     edgeSize = 12,
     insets = { left = 3, right = 3, top = 3, bottom = 3 },
 }
-function S.ListBox(frame)
-    if not frame.SetBackdrop and Mixin and BackdropTemplateMixin then
-        Mixin(frame, BackdropTemplateMixin)
-        frame:HookScript("OnSizeChanged", frame.OnBackdropSizeChanged)
-    end
-    if not frame.SetBackdrop then return end
+local function PaintListBox(frame)
     frame:SetBackdrop(LISTBOX)
     frame:SetBackdropColor(0.04, 0.03, 0.02, 0.88)
     frame:SetBackdropBorderColor(0.6, 0.5, 0.2, 0.9)
     return frame
 end
 
+function S.ListBox(frame)
+    if not frame.SetBackdrop and Mixin and BackdropTemplateMixin then
+        Mixin(frame, BackdropTemplateMixin)
+        frame:HookScript("OnSizeChanged", frame.OnBackdropSizeChanged)
+    end
+    if not frame.SetBackdrop then return end
+    return PaintListBox(frame)
+end
+
 -- Turns a frame created by ns.Panel into a list box (same look as above)
 function S.MakeListBox(p)
-    p:SetBackdrop(LISTBOX)
-    p:SetBackdropColor(0.04, 0.03, 0.02, 0.88)
-    p:SetBackdropBorderColor(0.6, 0.5, 0.2, 0.9)
-    p.skinned = true
-    return p
+    p.skinned = true -- ns.ApplyTheme leaves it alone
+    return PaintListBox(p)
 end
 
 -- Panel button of the game, with the same helpers as Widgets.Button
@@ -190,6 +191,20 @@ end
 function S.Check(parent, size)
     local c = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
     c:SetSize((size or 16) + 8, (size or 16) + 8)
+    return c
+end
+
+-- Check box of the current theme: the game's one (Blizzard theme, 8 px
+-- larger: place it 4 px up-left), else a small themed square.
+-- dark = darker square (option windows)
+function S.CheckBox(parent, size, dark)
+    if ns.BLIZZ then return S.Check(parent, size) end
+    local c = ns.Panel(parent, "bg", "CheckButton", true)
+    c:SetSize(size, size)
+    if dark then c:SetBackdropColor(0, 0, 0, 0.6) end
+    c:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check")
+    c:SetHighlightTexture("Interface\\Buttons\\WHITE8X8")
+    c:GetHighlightTexture():SetVertexColor(1, 1, 1, 0.15)
     return c
 end
 

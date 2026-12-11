@@ -4,13 +4,6 @@ local UI = {}
 ns.UI = UI
 ns:RegisterModule(UI)
 
-local ICONS = {
-    accept = "Interface\\GossipFrame\\AvailableQuestIcon",
-    turnin = "Interface\\GossipFrame\\ActiveQuestIcon",
-    talk   = "Interface\\GossipFrame\\GossipGossipIcon",
-    ["do"] = "Interface\\TargetingFrame\\UI-TargetingFrame-Skull",
-}
-ns.STEP_ICONS = ICONS
 local VERB = {}
 ns.OnLocalize(function()
     VERB.accept, VERB.turnin = L("Accepter", "Accept"), L("Rendre", "Turn in")
@@ -60,11 +53,7 @@ end
 ----------------------------------------------------------------------
 -- Reward APIs differ between client versions (some need the questID):
 -- try with the questID first, then without, and never let an error escape.
-local function Try(fn, ...)
-    if not fn then return end
-    local r = { pcall(fn, ...) }
-    if r[1] then return select(2, unpack(r)) end
-end
+local Try = ns.Try
 local function TryQ(fn, q, ...)
     if not fn then return end
     local r = { pcall(fn, q, ...) }
@@ -188,27 +177,21 @@ local function TagText(step, pos)
     return tag
 end
 
+-- Tooltip of the card checkbox and of the timeline dots
+local function CheckTooltip(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    if self.step and self.step.auto then
+        GameTooltip:AddLine(L("Validée automatiquement (quête détectée)", "Auto-completed (quest detected)"), 0.4, 1, 0.4)
+    end
+    GameTooltip:AddLine(L("Cliquer pour valider/annuler l'étape", "Click to check/uncheck this step"), 1, 1, 1)
+    GameTooltip:Show()
+end
+
 -- Small square checkbox (used on the objective card)
 local function CheckBox(parent, size)
-    local c
-    if ns.BLIZZ then
-        c = ns.Skin.Check(parent, size) -- the game's check box
-    else
-        c = ns.Panel(parent, "bg", "CheckButton", true)
-        c:SetSize(size, size)
-        c:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check")
-        c:SetHighlightTexture("Interface\\Buttons\\WHITE8X8")
-        c:GetHighlightTexture():SetVertexColor(1, 1, 1, 0.15)
-    end
+    local c = ns.Skin.CheckBox(parent, size)
     c:SetScript("OnClick", function(self) UI:ToggleStep(self.step, self:GetChecked()) end)
-    c:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        if self.step and self.step.auto then
-            GameTooltip:AddLine(L("Validée automatiquement (quête détectée)", "Auto-completed (quest detected)"), 0.4, 1, 0.4)
-        end
-        GameTooltip:AddLine(L("Cliquer pour valider/annuler l'étape", "Click to check/uncheck this step"), 1, 1, 1)
-        GameTooltip:Show()
-    end)
+    c:SetScript("OnEnter", CheckTooltip)
     c:SetScript("OnLeave", GameTooltip_Hide)
     return c
 end
@@ -221,14 +204,7 @@ local function Dot(parent)
     d.tex:SetAllPoints()
     d:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
     d:SetScript("OnClick", function(self) if self.step then UI:ToggleStep(self.step, not self.step.done) end end)
-    d:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        if self.step and self.step.auto then
-            GameTooltip:AddLine(L("Validée automatiquement (quête détectée)", "Auto-completed (quest detected)"), 0.4, 1, 0.4)
-        end
-        GameTooltip:AddLine(L("Cliquer pour valider/annuler l'étape", "Click to check/uncheck this step"), 1, 1, 1)
-        GameTooltip:Show()
-    end)
+    d:SetScript("OnEnter", CheckTooltip)
     d:SetScript("OnLeave", GameTooltip_Hide)
     return d
 end
@@ -639,7 +615,6 @@ end
 
 ----------------------------------------------------------------------
 -- Menus (MenuUtil when available, UIDropDownMenu otherwise)
--- items: { {text, func, checked = fn?, isTitle = bool?}, ... }
 ----------------------------------------------------------------------
 -- items: { {text, func, checked = fn?, check = bool?, isTitle = bool?, children = items?}, ... }
 -- An item with `children` opens a submenu on mouse-over.

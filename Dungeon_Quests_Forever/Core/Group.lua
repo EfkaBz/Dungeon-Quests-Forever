@@ -370,16 +370,21 @@ function G:Init()
         for q, s in data:gmatch("(%d+)=(%d)") do status[name][tonumber(q)] = tonumber(s) end
         ns.RequestUpdate(0.1)
     end)
+    -- the event fires many times while a group forms: one sync 2 s after the first one
+    -- (each REQ makes every member send its whole state: addon messages are throttled)
+    local rosterPending = false
     ns:On("GROUP_ROSTER_UPDATE", function()
-        local ch = Channel()
-        if ch then
+        if rosterPending or not Channel() then return end
+        rosterPending = true
+        C_Timer.After(2, function()
+            rosterPending = false
+            local ch = Channel()
+            if not ch then return end
             lastSent = nil
-            C_Timer.After(2, function()
-                if Channel() then pcall(C_ChatInfo.SendAddonMessage, PREFIX, "REQ", Channel()) end
-                G.Broadcast()
-                G.BroadcastVersion()
-            end)
-        end
+            pcall(C_ChatInfo.SendAddonMessage, PREFIX, "REQ", ch)
+            G.Broadcast()
+            G.BroadcastVersion()
+        end)
     end)
     InstallChatLinks() -- last: a client change here must not stop the group sync
 end

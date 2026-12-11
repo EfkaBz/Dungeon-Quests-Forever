@@ -46,8 +46,8 @@ function ns.Theme()
     return ns.THEMES[DQF_DB.theme] or ns.THEMES.default
 end
 
--- crisp 1px frame (the rounded tooltip border looked too much like other guides)
-local ROUNDED = { bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 }
+-- crisp 1px frame for every panel (the rounded tooltip border looked too
+-- much like other guides)
 local FLAT = { bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1 }
 
 local function Gradient(tex, top, bottom)
@@ -61,7 +61,7 @@ local function Apply(p, role, flat)
     if p.skinned then return end -- turned into a game component (UI\Skin.lua)
     local t = ns.Theme()
     local game = not flat and t.game
-    local backdrop = game and game.backdrop or (flat and FLAT or ROUNDED)
+    local backdrop = game and game.backdrop or FLAT
     if p.backdropUsed ~= backdrop then
         p:SetBackdrop(backdrop)
         p.backdropUsed = backdrop
@@ -90,6 +90,30 @@ function ns.Panel(parent, role, frameType, flat)
     panels[#panels + 1] = { p, role, flat }
     Apply(p, role, flat)
     return p
+end
+
+-- Small frame docked under the main window (targets, quest item): themed
+-- body with a title strip, same look as the main window header
+function ns.DockedFrame(name, title, height)
+    local f = CreateFrame("Frame", name, DQF_Frame)
+    f:SetHeight(height)
+    f.body = ns.Panel(f)
+    f.body:SetPoint("TOPLEFT"); f.body:SetPoint("BOTTOMRIGHT")
+    f.head = f.body:CreateTexture(nil, "BACKGROUND", nil, 1)
+    f.head:SetPoint("TOPLEFT", 1, -1); f.head:SetPoint("TOPRIGHT", -1, -1); f.head:SetHeight(18)
+    f.stripe = f.body:CreateTexture(nil, "ARTWORK")
+    f.stripe:SetPoint("TOPLEFT", 1, -1); f.stripe:SetSize(3, 18)
+    f.title = f.body:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    f.title:SetPoint("LEFT", f.head, "LEFT", 10, 0)
+    f.title:SetText(title)
+    function f.ApplyTheme()
+        local t = ns.Theme()
+        f.head:SetColorTexture(t.bar[1], t.bar[2], t.bar[3], 0.9)
+        f.stripe:SetColorTexture(t.accent[1], t.accent[2], t.accent[3], 1)
+    end
+    f.ApplyTheme()
+    if ns.BLIZZ then ns.Skin.SmallFrame(f) end
+    return f
 end
 
 function ns.ApplyTheme()

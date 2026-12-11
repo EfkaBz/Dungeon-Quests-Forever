@@ -23,6 +23,16 @@ function ns.SameZone(a, b)
     return ia and ib and ia.name == ib.name and ia.mapType == ib.mapType or false
 end
 
+-- Converts a point of mapID (0-1) into the coordinates of dispMap, or nil.
+-- anywhere = also keep a point outside dispMap's bounds (flight map)
+function ns.ToMap(mapID, x, y, dispMap, anywhere)
+    if mapID == dispMap or ns.SameZone(mapID, dispMap) then return x, y end
+    local cont, world = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(x, y))
+    if not cont then return end
+    local _, pos = C_Map.GetMapPosFromWorldPos(cont, world, dispMap)
+    if pos and (anywhere or (pos.x >= 0 and pos.x <= 1 and pos.y >= 0 and pos.y <= 1)) then return pos.x, pos.y end
+end
+
 -- map to use for a point of mapID: the player's current zone map when it is
 -- the same zone under another ID
 local function LiveMap(mapID)

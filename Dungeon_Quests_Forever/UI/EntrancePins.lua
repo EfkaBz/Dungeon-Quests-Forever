@@ -9,15 +9,7 @@ ns:RegisterModule(E)
 --  - one focused point (pulsing): "Show entrance" / "Show on map" buttons
 --    of the journal. Right-click removes it.
 
--- Convert a point of mapID (0-1) into the coordinates of dispMap (or nil)
-local function ToMap(mapID, x, y, dispMap)
-    if mapID == dispMap or ns.SameZone(mapID, dispMap) then return x, y end
-    local cont, world = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(x, y))
-    if not cont then return end
-    local _, pos = C_Map.GetMapPosFromWorldPos(cont, world, dispMap)
-    if pos and pos.x >= 0 and pos.x <= 1 and pos.y >= 0 and pos.y <= 1 then return pos.x, pos.y end
-end
-E.ToMap = ToMap
+local ToMap = ns.ToMap -- UI\Arrow.lua
 
 local pins, used = {}, 0
 
@@ -153,7 +145,7 @@ local function OpenMap(mapID)
 end
 
 -- Focus a point (x/y in 0-100) and open the map there
-function E:ShowPoint(map, x, y, label, detail, npc)
+function E:ShowPoint(map, x, y, label, detail)
     self.focus = { map = map, x = x / 100, y = y / 100, label = label, detail = detail }
     OpenMap(map)
 end

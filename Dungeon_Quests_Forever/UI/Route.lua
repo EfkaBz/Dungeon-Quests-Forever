@@ -146,15 +146,17 @@ local function LineWidth()
 end
 
 function R:Draw()
-    for _, l in ipairs(lines) do l:Hide() end
-    for _, d in ipairs(dots) do d:Hide() end
+    -- pairs: lines and dots are indexed by waypoint, with gaps (no line
+    -- before the first point, points not on the shown map)
+    for _, l in pairs(lines) do l:Hide() end
+    for _, d in pairs(dots) do d:Hide() end
     local a = self.active
     if not (a and WorldMapFrame and WorldMapFrame:IsShown()) then return end
     local canvas = WorldMapFrame:GetCanvas()
     local dispMap = WorldMapFrame:GetMapID()
     if not (canvas and dispMap) then return end
     local w, h = canvas:GetSize()
-    local ToMap = ns.EntrancePins.ToMap
+    local ToMap = ns.ToMap
     local prev
     -- start from the player when visible on this map
     local pm = C_Map.GetBestMapForUnit("player")

@@ -14,11 +14,7 @@ ns:RegisterModule(QI)
 -- steps without quest listed under a negative pseudo ID (see QI.DungeonQuests)
 local pseudoSteps, lastPseudo = {}, 0
 
-local function Try(fn, ...)
-    if not fn then return end
-    local r = { pcall(fn, ...) }
-    if r[1] then return select(2, unpack(r)) end
-end
+local Try = ns.Try
 local function ItemID(link) return link and tonumber(link:match("item:(%d+)")) end
 
 -- Reads the reward lists with the given functions ("reward"/"choice" links)

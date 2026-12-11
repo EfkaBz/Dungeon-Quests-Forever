@@ -167,8 +167,7 @@ function Home:Layout() if self.frame:IsShown() then self:Refresh() end end
 
 function Home:Refresh()
     local cat = self:Category()
-    self.bar.title:SetText(cat == "overworld" and L("Monde (Over World)", "Over World")
-        or cat == "attunement" and L("Quêtes d'accès", "Attunements") or L("Tous les donjons", "All dungeons"))
+    self.bar.title:SetText(J.CategoryLabel(cat))
     self.bar.cat:SetWidth(self.bar.title:GetStringWidth() + 30)
     self.editBtn:SetLabel(self.editing and L("Terminé", "Done") or L("Masquer des donjons", "Hide dungeons"))
     self.editBtn:FitText(24)

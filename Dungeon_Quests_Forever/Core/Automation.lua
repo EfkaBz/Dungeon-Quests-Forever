@@ -108,14 +108,6 @@ end
 ----------------------------------------------------------------------
 -- Flight path: fly to the node closest to the next objective
 ----------------------------------------------------------------------
-local function ToMap(mapID, x, y, dispMap)
-    if mapID == dispMap or ns.SameZone(mapID, dispMap) then return x, y end
-    local cont, world = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(x, y))
-    if not cont then return end
-    local _, pos = C_Map.GetMapPosFromWorldPos(cont, world, dispMap)
-    if pos then return pos.x, pos.y end
-end
-
 local function OnTaxiShow()
     if not Enabled("autoFlight") or not C_TaxiMap then return end
     local st = ns.state
@@ -123,7 +115,7 @@ local function OnTaxiShow()
     local m, x, y = ns.StepTarget(st.step, st.dungeon)
     local taxiMap = GetTaxiMapID and GetTaxiMapID()
     if not (m and taxiMap) then return end
-    local tx, ty = ToMap(m, x / 100, y / 100, taxiMap)
+    local tx, ty = ns.ToMap(m, x / 100, y / 100, taxiMap, true)
     if not tx then return end
 
     local best, bestDist, current

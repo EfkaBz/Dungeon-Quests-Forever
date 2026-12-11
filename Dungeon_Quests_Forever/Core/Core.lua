@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.4.1"
+ns.VERSION = "0.4.2"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -24,9 +24,14 @@ local DEFAULTS = {
 -- portraits, dungeon map IDs.
 local CACHE_DEFAULTS = { rewards = {}, bossPos = {}, maps = {}, instances = {} }
 
-----------------------------------------------------------------------
--- Event bus
-----------------------------------------------------------------------
+-- Calls fn(...) and returns its results, or nothing when fn is missing or
+-- fails (client APIs differ between versions)
+function ns.Try(fn, ...)
+    if not fn then return end
+    local r = { pcall(fn, ...) }
+    if r[1] then return select(2, unpack(r)) end
+end
+
 ----------------------------------------------------------------------
 -- Performance check (/dqf perf): times the event handlers, the module
 -- updates and the timers, prints every call slower than PERF_LIMIT ms and
@@ -70,6 +75,9 @@ local function PerfCommand(arg)
     end
 end
 
+----------------------------------------------------------------------
+-- Event bus
+----------------------------------------------------------------------
 local handlers, bus = {}, CreateFrame("Frame")
 function ns:On(event, fn)
     if not handlers[event] then

@@ -148,7 +148,7 @@ end
 
 -- Loot shown on a boss page: everything except recipes (unless wanted)
 function LF:PageLoot(list)
-    if S().recipes then return list end
+    if S().recipes then return list or {} end
     local out = {}
     for _, id in ipairs(list or {}) do if not LF.IsRecipe(id) then out[#out + 1] = id end end
     return out
@@ -176,19 +176,9 @@ end
 -- Window
 ----------------------------------------------------------------------
 local function Check(parent, x, y, label, get, set, width)
-    local c
-    if ns.BLIZZ then
-        c = ns.Skin.Check(parent, 16)
-        c:SetPoint("TOPLEFT", x - 4, y + 4)
-    else
-        c = ns.Panel(parent, "bg", "CheckButton", true)
-        c:SetSize(16, 16)
-        c:SetPoint("TOPLEFT", x, y)
-        c:SetBackdropColor(0, 0, 0, 0.6)
-        c:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check")
-        c:SetHighlightTexture("Interface\\Buttons\\WHITE8X8")
-        c:GetHighlightTexture():SetVertexColor(1, 1, 1, 0.15)
-    end
+    local c = ns.Skin.CheckBox(parent, 16, true)
+    local off = ns.BLIZZ and 4 or 0 -- the game's check box is larger
+    c:SetPoint("TOPLEFT", x - off, y + off)
     c.label = c:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     c.label:SetPoint("LEFT", c, "RIGHT", 6, 0)
     c.label:SetWidth(width or 260); c.label:SetJustifyH("LEFT"); c.label:SetWordWrap(false)
@@ -315,8 +305,7 @@ end
 function LF:Changed()
     if J.frame and J.frame:IsShown() then
         local page = J.current and J.pages[J.current]
-        if page and page.Refresh then page:Refresh() end
-        if J.current == "home" then J.pages.home:Refresh() end
+        if page and page.Refresh then page:Refresh() end -- home included
     end
 end
 

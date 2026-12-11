@@ -8,10 +8,7 @@ ns:RegisterModule(AT)
 -- status of the current character, and of every character of the account
 -- (saved in DQF_Cache.attune, shown in the tooltips like the Attune addon).
 
-local function Flagged(q)
-    if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then return C_QuestLog.IsQuestFlaggedCompleted(q) end
-    return IsQuestFlaggedCompleted and IsQuestFlaggedCompleted(q)
-end
+local Flagged = ns.Progress.Flagged
 
 -- the attunement guides, in their order
 function AT.List()
@@ -60,23 +57,10 @@ end
 ----------------------------------------------------------------------
 local function CharKey() return (UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "?") end
 
-function AT.Save()
-    if not DQF_Cache then return end
-    DQF_Cache.attune = DQF_Cache.attune or {}
-    local _, class = UnitClass("player")
-    local rec = { name = UnitName("player"), realm = GetRealmName and GetRealmName(), class = class,
-        faction = UnitFactionGroup("player"), level = UnitLevel("player"), keys = {} }
-    for _, d in ipairs(AT.List()) do
-        local state, done, total = AT.Status(d)
-        rec.keys[d.key] = { state = state, done = done, total = total }
-    end
-    DQF_Cache.attune[CharKey()] = rec
-end
-
 -- Tooltip lines: every character of the account and its status for d
 function AT.AddAltLines(tip, d)
     local list = {}
-    for key, rec in pairs((DQF_Cache and DQF_Cache.attune) or {}) do
+    for _, rec in pairs((DQF_Cache and DQF_Cache.attune) or {}) do
         if rec.keys and rec.keys[d.key] then list[#list + 1] = rec end
     end
     if #list == 0 then return end

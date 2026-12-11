@@ -62,27 +62,7 @@ end
 
 function T:Init()
     -- docked under the main window (left half); follows its size, scale and alpha
-    local f = CreateFrame("Frame", "DQF_Targets", DQF_Frame)
-    f:SetHeight(60)
-
-    -- body + tab, same style as the "Step N" box of the main window
-    f.body = ns.Panel(f)
-    f.body:SetPoint("TOPLEFT"); f.body:SetPoint("BOTTOMRIGHT")
-    -- small caps title strip inside the panel (same look as the main window header)
-    f.head = f.body:CreateTexture(nil, "BACKGROUND", nil, 1)
-    f.head:SetPoint("TOPLEFT", 1, -1); f.head:SetPoint("TOPRIGHT", -1, -1); f.head:SetHeight(18)
-    f.stripe = f.body:CreateTexture(nil, "ARTWORK")
-    f.stripe:SetPoint("TOPLEFT", 1, -1); f.stripe:SetSize(3, 18)
-    f.title = f.body:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    f.title:SetPoint("LEFT", f.head, "LEFT", 10, 0)
-    f.title:SetText(L("CIBLES", "TARGETS"))
-    function f.ApplyTheme()
-        local t = ns.Theme()
-        f.head:SetColorTexture(t.bar[1], t.bar[2], t.bar[3], 0.9)
-        f.stripe:SetColorTexture(t.accent[1], t.accent[2], t.accent[3], 1)
-    end
-    f.ApplyTheme()
-    if ns.BLIZZ then ns.Skin.SmallFrame(f) end
+    local f = ns.DockedFrame("DQF_Targets", L("CIBLES", "TARGETS"), 60)
 
     self.frame, self.rows = f, {}
     for i = 1, MAX do self.rows[i] = CreateRow(f.body, i) end

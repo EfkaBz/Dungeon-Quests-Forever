@@ -142,21 +142,12 @@ end
 ----------------------------------------------------------------------
 -- World map
 ----------------------------------------------------------------------
-local worldPins, worldLines = {}, {}
+local worldPins = {}
 local WORLD_PIN_SIZE = 24
 
--- Convert a point of mapID into the coordinates of dispMap (or nil)
-local function ToMap(mapID, x, y, dispMap)
-    if mapID == dispMap or ns.SameZone(mapID, dispMap) then return x, y end
-    local cont, world = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(x, y))
-    if not cont then return end
-    local _, pos = C_Map.GetMapPosFromWorldPos(cont, world, dispMap)
-    if pos and pos.x >= 0 and pos.x <= 1 and pos.y >= 0 and pos.y <= 1 then return pos.x, pos.y end
-end
-
 function Pins:UpdateWorld()
-    for _, p in ipairs(worldPins) do p:Hide() end
-    for _, l in ipairs(worldLines) do l:Hide() end
+    -- pairs: a spot that is not on the shown map leaves a gap in the list
+    for _, p in pairs(worldPins) do p:Hide() end
     if not (WorldMapFrame and WorldMapFrame:IsShown() and DQF_DB.mapPins and ns.state) then return end
     local canvas = WorldMapFrame:GetCanvas()
     local dispMap = WorldMapFrame:GetMapID()
@@ -164,7 +155,7 @@ function Pins:UpdateWorld()
     local w, h = canvas:GetSize()
 
     for i, t in ipairs(BuildTargets(ns.state)) do
-        local x, y = ToMap(t.map, t.x, t.y, dispMap)
+        local x, y = ns.ToMap(t.map, t.x, t.y, dispMap)
         if x then
             local p = worldPins[i] or CreatePin(canvas)
             worldPins[i] = p
@@ -182,7 +173,7 @@ end
 local miniPins, miniTargets = {}, {}
 
 function Pins:UpdateMinimap()
-    for _, p in ipairs(miniPins) do p:Hide() end
+    for _, p in pairs(miniPins) do p:Hide() end
     if not DQF_DB.minimapPins or IsInInstance() then return end
     local pc, px, py = ns.PlayerWorldPos()
     if not pc then return end

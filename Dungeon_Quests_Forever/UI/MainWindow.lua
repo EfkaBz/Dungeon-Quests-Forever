@@ -454,7 +454,13 @@ function UI:Init()
     self:ApplySettings()
     self:ApplyAccent()
     self:SetCollapsed(DQF_DB.collapsed, true)
-    f:SetShown(DQF_DB.shown)
+    -- always closed at login and reload (new character too): the player
+    -- opens it with the minimap button, the addon menu or /dqf
+    f:Hide()
+    -- the guide arrow follows the window, however it is opened or closed
+    -- (minimap button, cross, Escape, menu, Dungeon Home)
+    f:HookScript("OnShow", function() if ns.Arrow then ns.Arrow:FollowWindow() end end)
+    f:HookScript("OnHide", function() if ns.Arrow then ns.Arrow:FollowWindow() end end)
 end
 
 -- Collapsed = header + current objective card (the step list is hidden)

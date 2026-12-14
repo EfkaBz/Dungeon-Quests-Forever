@@ -109,30 +109,40 @@ function A:SetScale(scale)
     self:RestorePosition()
 end
 
--- Shown when the player wants it (saved choice), or for an active route.
--- Hiding the small window with the minimap button hides it too, without
--- changing the saved choice.
+-- Shown only when there is somewhere to point, and:
+--  * for an active route (started by the player), always;
+--  * otherwise with the small window (closed at login and reload, by the
+--    minimap button, the cross or Escape), if the saved choice allows it,
+--    or right after the player switched it on himself (/dqf arrow, binding).
+-- Never shows up on its own while the window is closed.
 function A:Refresh()
-    local want = DQF_DB.arrowShown or (ns.Route and ns.Route:IsActive())
-    self.frame:SetShown(want and not self.withWindowHidden)
+    if not self.frame then return end
+    local route = ns.Route and ns.Route:IsActive()
+    local win = ns.UI and ns.UI.frame and ns.UI.frame:IsShown()
+    local want = route or (DQF_DB.arrowShown and (win or self.forced))
+    self.frame:SetShown(want and (route or self.mapID ~= nil) or false)
 end
 
 -- Player's choice (menu, option, binding, /dqf arrow, right-click)
 function A:Toggle(show)
     if show == nil then show = not DQF_DB.arrowShown end
     DQF_DB.arrowShown = show
-    self.withWindowHidden = nil
+    self.forced = show or nil
     self:Refresh()
 end
 
--- Follows the small window (minimap button): never turns the arrow on
--- when the player switched it off
-function A:FollowWindow(windowShown)
-    self.withWindowHidden = not windowShown or nil
+-- The small window was opened or closed: the arrow follows it
+function A:FollowWindow()
+    self.forced = nil
     self:Refresh()
 end
 
 function A:OnUpdate(st)
+    self:ReadStep(st)
+    self:Refresh()
+end
+
+function A:ReadStep(st)
     local s = st.step
     self.mapID, self.x, self.y, self.label = nil, nil, nil, nil
     if not s then return end

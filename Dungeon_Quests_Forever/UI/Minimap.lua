@@ -30,9 +30,7 @@ function M.Click(btn)
         -- with it only if the player did not switch it off
         -- (the window holds secure buttons: not possible in combat)
         if InCombatLockdown() then ns.UI:Toggle() return end
-        local show = not ns.UI.frame:IsShown()
-        ns.UI:Toggle(show)
-        ns.Arrow:FollowWindow(show)
+        ns.UI:Toggle(not ns.UI.frame:IsShown())
     end
 end
 

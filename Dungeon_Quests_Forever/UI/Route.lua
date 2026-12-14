@@ -89,7 +89,8 @@ function R:Start(d)
     for i, p in ipairs(pts) do
         DEFAULT_CHAT_FRAME:AddMessage(("   %d. %s  |cffaaaaaa(%s)|r"):format(i, p.text, ns.ZoneName(p.map)))
     end
-    -- the arrow is shown for the route only (the saved choice is kept)
+    -- the arrow is shown for the route, even while the small window is
+    -- closed: the player asked for it (the saved choice is kept)
     ns.Arrow:Refresh()
     self:Draw()
 end

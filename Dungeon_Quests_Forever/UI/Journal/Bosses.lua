@@ -226,6 +226,7 @@ function B:RefreshList()
         r:SetPoint("TOPLEFT", 0, y); r:SetWidth(w)
         local name = EntryName(e)
         if e.boss and e.boss.rare then name = name .. "  |cffc0c0c0" .. L("(rare)", "(rare)") .. "|r" end
+        if e.boss and e.boss.needItem then name = name .. "  |cffff8040" .. L("(clé)", "(key)") .. "|r" end
         r.main:SetText(name)
         local n = #ns.LootFilter:PageLoot(EntryLoot(d, e))
         local sub = ("%d %s"):format(n, n > 1 and L("objets", "items") or L("objet", "item"))
@@ -256,6 +257,13 @@ function B:RefreshLoot()
     if e.boss and e.boss.level then info[#info + 1] = "|cffffd100" .. L("Niveau ", "Level ") .. e.boss.level .. "|r" end
     if e.boss and e.boss.rare then info[#info + 1] = "|cffc0c0c0" .. L("Monstre rare (n'apparaît pas toujours)", "Rare spawn (not always there)") .. "|r" end
     if e.trash then info[#info + 1] = L("Objets lâchés par les monstres du donjon", "Items dropped by the dungeon's mobs") end
+    -- raid bosses behind a key (Barrow Deeps: Brooch of the Wardens) or optional
+    if e.boss and e.boss.needItem then
+        local name = ns.GetItemInfo and ns.GetItemInfo(e.boss.needItem)
+        local have = (ns.GetItemCount and (ns.GetItemCount(e.boss.needItem) or 0) > 0)
+        info[#info + 1] = (have and "|cff55ff55" or "|cffff8040") .. L("Nécessite : ", "Requires: ") .. (name or ("item " .. e.boss.needItem)) .. "|r"
+    end
+    if e.boss and e.boss.optional then info[#info + 1] = "|cffc0c0c0" .. L("Boss optionnel", "Optional boss") .. "|r" end
     head.info:SetText(table.concat(info, "    "))
     local hasPos = e.boss and e.boss.npcID and ns.JournalMap and ns.JournalMap.BossPosition(d, e.boss)
     head.mapBtn:SetLabel(L("Sur la carte", "On the map")); head.mapBtn:FitText(24)

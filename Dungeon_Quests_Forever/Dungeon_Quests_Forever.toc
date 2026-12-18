@@ -4,7 +4,7 @@
 ## Title-frFR: Dungeon Quests (Forever)
 ## Notes-frFR: Suit toutes les quêtes et préquêtes de donjon, étape par étape, avec Dungeon Home (boss, butin, cartes)
 ## Author: Daeler
-## Version: 0.4.3
+## Version: 0.4.4
 ## Category: Daeler Addons
 ## X-Category: Quests
 ## IconTexture: Interface\AddOns\Dungeon_Quests_Forever\Media\icon_small
@@ -89,6 +89,12 @@ Guides\Attunements\2_MoltenCore.lua
 Guides\Attunements\3_OnyxiasLair.lua
 Guides\Attunements\4_BlackwingLair.lua
 Guides\Attunements\5_Naxxramas.lua
+Guides\Attunements\6_BarrowDeeps.lua
+
+# Raids: quests of the raids (bosses and loot in Data\Bosses\Raid_*.lua)
+Guides\Raids\1_BarrowDeeps.lua
+Guides\Raids\2_HyjalSummit.lua
+Guides\Raids\3_OnyxiasLair.lua
 
 # Journal data: card art, quest rewards, bosses and loot (one file per dungeon)
 Data\DungeonInfo.lua
@@ -133,6 +139,9 @@ Data\Bosses\58-60_Scholomance.lua
 Data\Bosses\58-60_ShapersTerrace.lua
 Data\Bosses\58-60_Stratholme.lua
 Data\Bosses\59-60_UpperBlackrockSpire.lua
+Data\Bosses\Raid_10_BarrowDeeps.lua
+Data\Bosses\Raid_20_HyjalSummit.lua
+Data\Bosses\Raid_40_OnyxiasLair.lua
 Data\BossUpdates.lua
 Data\LaunchData.lua
 

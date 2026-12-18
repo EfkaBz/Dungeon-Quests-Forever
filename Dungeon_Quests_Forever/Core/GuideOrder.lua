@@ -92,7 +92,7 @@ local function Visible(s, faction, class)
 end
 
 function R.Organize(d)
-    if d.overworld or d.attunement or d.comingSoon or not d.steps or not d.steps[1] then return end
+    if d.overworld or d.attunement or d.raid or d.comingSoon or not d.steps or not d.steps[1] then return end
     local faction = UnitFactionGroup("player")
     local _, class = UnitClass("player")
     if not faction then return end

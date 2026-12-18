@@ -309,9 +309,43 @@ end
 --  accept : quest in log or already turned in
 --  do     : objectives complete or turned in
 --  talk / turnin : quest turned in
+-- Reputation with a faction: standing (1 hated .. 8 exalted, 0 unknown),
+-- value inside the standing, size of the standing
+function P.Reputation(factionID)
+    local C = C_Reputation
+    if C and C.GetFactionDataByID then
+        local ok, f = pcall(C.GetFactionDataByID, factionID)
+        if ok and type(f) == "table" and f.reaction then
+            local lo, hi = f.currentReactionThreshold or 0, f.nextReactionThreshold or 0
+            return f.reaction, (f.currentStanding or lo) - lo, hi - lo, f.name
+        end
+    end
+    if GetFactionInfoByID then
+        local ok, name, _, standing, barMin, barMax, value = pcall(GetFactionInfoByID, factionID)
+        if ok and standing then return standing, (value or 0) - (barMin or 0), (barMax or 0) - (barMin or 0), name end
+    end
+    return 0, 0, 0
+end
+
+-- "1200 / 3000 (Neutral)" for a step with rep = { factionID, standing wanted }
+function P.RepText(rep)
+    local standing, value, size = P.Reputation(rep[1])
+    if standing == 0 then return end
+    local label = _G["FACTION_STANDING_LABEL" .. standing]
+    if type(label) ~= "string" then label = tostring(standing) end
+    if standing >= rep[2] then return "|cff55ff55" .. label .. "|r" end
+    return ("%d / %d  (%s)"):format(value, size, label)
+end
+
 function P.IsAutoDone(step)
-    -- steps without quest (quest = 0): done when one of `haveItems` is in the bags
+    -- steps without quest (quest = 0): done when one of `haveItems` is in the
+    -- bags, when a later quest of `doneBy` is started, or when the standing
+    -- of `rep` = { factionID, standing } is reached
     if not step.quest or step.quest == 0 then
+        for _, q in ipairs(step.doneBy or {}) do
+            if P.QuestState(q) > 0 then return true end
+        end
+        if step.rep and P.Reputation(step.rep[1]) >= step.rep[2] then return true end
         -- items seen once stay validated (the tome is used up by the summon)
         DQF_DB.seenItems = DQF_DB.seenItems or {}
         for _, id in ipairs(step.haveItems or {}) do

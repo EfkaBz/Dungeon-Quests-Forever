@@ -75,6 +75,7 @@ function T:Init()
 end
 
 function T:RestorePosition()
+    if InCombatLockdown() then return end -- holds secure buttons
     local f = self.frame
     f:ClearAllPoints()
     f:SetPoint("TOPLEFT", DQF_Frame, "BOTTOMLEFT", 0, -2)

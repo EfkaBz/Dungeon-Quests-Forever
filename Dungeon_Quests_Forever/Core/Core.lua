@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.4.3"
+ns.VERSION = "0.4.4"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -28,8 +28,10 @@ local CACHE_DEFAULTS = { rewards = {}, bossPos = {}, maps = {}, instances = {} }
 -- fails (client APIs differ between versions)
 function ns.Try(fn, ...)
     if not fn then return end
-    local r = { pcall(fn, ...) }
-    if r[1] then return select(2, unpack(r)) end
+    -- select("#") keeps the count when a result is nil (unpack(r) stops at the first hole)
+    local function Pack(...) return { n = select("#", ...), ... } end
+    local r = Pack(pcall(fn, ...))
+    if r[1] then return unpack(r, 2, r.n) end
 end
 
 ----------------------------------------------------------------------
@@ -278,6 +280,14 @@ local function AttachBosses()
     if ns.ResetBossNames then ns.ResetBossNames() end
 end
 
+-- Dungeon Home category of a guide: "dungeons", "raids", "attunement", "overworld"
+function ns.Category(d)
+    if d.attunement then return "attunement" end
+    if d.raid then return "raids" end
+    if d.overworld then return "overworld" end
+    return "dungeons"
+end
+
 function ns.CurrentDungeon()
     return ns.dungeons[DQF_DB.dungeon] or ns.dungeons[ns.dungeonOrder[1]]
 end
@@ -311,8 +321,12 @@ function ns.InstanceDungeon()
     end
     if #candidates == 0 and name then
         local n = Norm(name)
+        -- same name for an attunement and its raid: the one with bosses wins
         for _, key in ipairs(ns.dungeonOrder) do
-            if Norm(ns.dungeons[key].name) == n then candidates[1] = key break end
+            if Norm(ns.dungeons[key].name) == n then
+                if ns.dungeons[key].bossInfo then candidates[1] = key break end
+                candidates[1] = candidates[1] or key
+            end
         end
         -- names that differ a little ("Excavation Site: Wetlands" / "Excavation Site")
         if #candidates == 0 and #n >= 6 then
@@ -634,6 +648,7 @@ ns:On("QUEST_REMOVED", function() ns.RequestUpdate() end)
 ns:On("ZONE_CHANGED_NEW_AREA", function() ns.RequestUpdate() end)
 ns:On("BAG_UPDATE_DELAYED", function() ns.RequestUpdate() end)
 ns:On("GET_ITEM_INFO_RECEIVED", function() ns.RequestUpdate(0.5) end)
+ns:On("UPDATE_FACTION", function() ns.RequestUpdate(1) end) -- reputation steps (attunements)
 
 ----------------------------------------------------------------------
 -- Navigation helpers (used by bindings, slash, menus)
@@ -676,6 +691,11 @@ SLASH_DQF1, SLASH_DQF2 = "/dqf", "/dungeonquests"
 SlashCmdList.DQF = function(msg)
     msg = strlower(strtrim(msg or ""))
     if msg == "reset" then
+        -- the tracker holds secure buttons: the game forbids moving it in combat
+        if InCombatLockdown() then
+            UIErrorsFrame:AddMessage(L("Impossible pendant un combat.", "Not possible in combat."), 1, 0.1, 0.1)
+            return
+        end
         DQF_DB.pos, DQF_DB.arrowPos = nil, nil
         for _, m in ipairs(ns.modules) do
             if m.RestorePosition then m:RestorePosition() end

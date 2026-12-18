@@ -32,10 +32,13 @@ Dungeon Quests tracks every dungeon quest and pre-quest step by step, with an ar
   - **Map:** the dungeon map floor by floor, with zoom, pan and boss pins.
   - **Search:** find dungeons, bosses, items and quests in one place.
   - **Loot filter:** recipes, your class, minimum level and stats. It can list every boss that drops a matching item.
-- **Raid attunements:** Upper Blackrock Spire, Molten Core, Onyxia's Lair, Blackwing Lair and Naxxramas, with the status of every character on your account.
+- **Raid attunements:** Upper Blackrock Spire, Molten Core, Onyxia's Lair, Blackwing Lair, Naxxramas and the Barrow Deeps key (Brooch of the Wardens, with The Watchers reputation), with the status of every character on your account.
+- **Raids:** Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40) in their own Dungeon Home tab: bosses, loot and quests.
 - **World guides:** Night Watchman's Torch, Cozy Sleeping Bag and Tome of Dalaran.
 - **Routes and entrances:** dungeon entrances on the world map, and a route to them from the closest flight master.
 - **Group sync:** see where your party members stand on the dungeon's quests, if they use the addon too.
+- **Group preparation:** see which members lack your guide quests and share them all in one click.
+- **Recommended for you:** Dungeon Home suggests the dungeons worth a run now (quests to turn in, in progress, to pick up, your level).
 - **Optional automation:** accept and turn in guide quests, pick the reward with the highest vendor price, take flight paths and skip single-option gossip. Hold Shift while talking to an NPC to turn it all off.
 - **Six themes:** Midnight, Dark, Horde, Alliance, Gold/Black and Blizzard, with adjustable scale and opacity.
 - **Ten languages:** English, French, German, Spanish, Italian, Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. Guide texts that are not translated yet stay in English.
@@ -129,10 +132,13 @@ Dungeon Quests suit toutes les quêtes et préquêtes de donjon, étape par éta
   - **Carte :** la carte du donjon étage par étage, avec zoom, déplacement et points des boss.
   - **Recherche :** donjons, boss, objets et quêtes au même endroit.
   - **Filtre de butin :** recettes, votre classe, niveau minimum et statistiques. Il peut lister tous les boss qui donnent un objet correspondant.
-- **Accès aux raids :** Pic Rochenoire supérieur, Cœur du Magma, Repaire d'Onyxia, Repaire de l'Aile noire et Naxxramas, avec le statut de tous les personnages de votre compte.
+- **Accès aux raids :** Pic Rochenoire supérieur, Cœur du Magma, Repaire d'Onyxia, Repaire de l'Aile noire, Naxxramas et la clé des Profondeurs des Saisons (Broche des Gardiennes, avec la réputation des Guetteurs), avec le statut de tous les personnages de votre compte.
+- **Raids :** Profondeurs des Saisons (10), Sommet d'Hyjal (20) et Repaire d'Onyxia (40) dans leur propre onglet de Dungeon Home : boss, butin et quêtes.
 - **Guides du monde :** Torche du veilleur de nuit, Sac de couchage douillet et Tome de Dalaran.
 - **Itinéraires et entrées :** les entrées des donjons sur la carte du monde, et un itinéraire depuis le maître de vol le plus proche.
 - **Synchronisation de groupe :** voyez où en sont les membres de votre groupe sur les quêtes du donjon, s'ils utilisent aussi l'addon.
+- **Préparation de groupe :** voyez quels membres n'ont pas les quêtes de votre guide et partagez-les toutes en un clic.
+- **Recommandé pour toi :** Dungeon Home propose les donjons à faire maintenant (quêtes à rendre, en cours, à prendre, votre niveau).
 - **Automatisation au choix :** accepter et rendre les quêtes des guides, choisir la récompense qui se revend le plus cher, prendre les vols et passer les dialogues à une seule option. Maintenez Maj en parlant à un PNJ pour tout désactiver.
 - **Six thèmes :** Bleu nuit, Sombre, Horde, Alliance, Or/Noir et Blizzard, avec taille et opacité réglables.
 - **Dix langues :** anglais, français, allemand, espagnol, italien, portugais, russe, coréen, chinois simplifié et chinois traditionnel. Les textes des guides pas encore traduits restent en anglais.

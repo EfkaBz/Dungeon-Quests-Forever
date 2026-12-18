@@ -299,17 +299,19 @@ end
 
 ----------------------------------------------------------------------
 -- Side tabs on the right edge of the window (like the game's quest log):
--- all dungeons, attunements, Over World
+-- all dungeons, raids, attunements, Over World
 ----------------------------------------------------------------------
 local SIDE_ATLAS, TAB_WIDEN, TAB_SPACING = "questlog-tab-side", 8, 58
 local SIDE_TABS = {
     { cat = "dungeons",   icon = "Interface\\Icons\\INV_Sword_27" },
+    { cat = "raids",      icon = "Interface\\Icons\\INV_Misc_Head_Dragon_Black" },
     { cat = "attunement", icon = "Interface\\Icons\\INV_Misc_Key_03" },
     { cat = "overworld",  icon = "Interface\\Icons\\INV_Misc_Map_01" },
 }
 local function CategoryLabel(cat)
     if cat == "attunement" then return L("Quêtes d'accès", "Attunements") end
     if cat == "overworld" then return L("Monde (Over World)", "Over World") end
+    if cat == "raids" then return L("Raids", "Raids") end
     return L("Tous les donjons", "All dungeons")
 end
 J.CategoryLabel = CategoryLabel
@@ -391,7 +393,7 @@ function J:RefreshSideTabs()
     if not self.sideTabs then return end
     local cat = DQF_DB.journal.homeCategory or "dungeons"
     local d = self.view == "dungeon" and self.dungeon
-    if d then cat = d.attunement and "attunement" or (d.overworld and "overworld" or "dungeons") end
+    if d then cat = ns.Category(d) end
     for _, t in ipairs(self.sideTabs) do
         local sel = t.cat == cat
         t.selected:SetShown(sel)

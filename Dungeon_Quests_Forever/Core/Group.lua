@@ -139,7 +139,7 @@ function G.Broadcast()
     if not (ch and st) then return end
     local seen, parts = {}, {}
     for _, s in ipairs(st.dungeon.steps) do
-        if s.quest ~= 0 and not seen[s.quest] then
+        if (s.quest or 0) > 0 and not seen[s.quest] then
             seen[s.quest] = true
             parts[#parts + 1] = s.quest .. "=" .. ns.Progress.QuestState(s.quest)
         end
@@ -161,6 +161,127 @@ function G.Broadcast()
         len = len + #part + 1
     end
     Flush()
+end
+
+----------------------------------------------------------------------
+-- Group preparation: which members do not have the guide quests I carry,
+-- and pushing every shareable one to the group in one click.
+-- A member's state is known only for the quests of the guide it follows
+-- (its broadcast): missing = state 0 received, nil = unknown.
+----------------------------------------------------------------------
+local function Members()
+    local out, prefix, n = {}, "party", GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
+    if IsInRaid() then prefix, n = "raid", GetNumGroupMembers() end
+    for i = 1, n do
+        local unit = prefix .. i
+        if UnitExists(unit) and not UnitIsUnit(unit, "player") then
+            local name = UnitName(unit)
+            if name and not ns.IsSecret(name) then
+                local _, class = UnitClass(unit)
+                out[#out + 1] = { name = name, class = class, online = UnitIsConnected(unit) }
+            end
+        end
+    end
+    return out
+end
+
+-- Guide quests of d that are in my quest log (in the guide order)
+local function MyLogQuests(d)
+    local out, seen = {}, {}
+    for _, s in ipairs(d.list or {}) do
+        local q = s.quest
+        if q and q > 0 and not seen[q] then
+            seen[q] = true
+            if ns.Progress.LogIndex(q) and not ns.Progress.IsCompleted(q) then out[#out + 1] = q end
+        end
+    end
+    return out
+end
+
+-- { members = { {name, class, online, hasAddon, missing = {q...}} }, quests = {q...}, missingTotal }
+function G.GroupReport(d)
+    local report = { members = {}, quests = d and MyLogQuests(d) or {}, missingTotal = 0 }
+    if not (d and IsInGroup()) then return report end
+    for _, m in ipairs(Members()) do
+        local known = status[m.name]
+        m.hasAddon, m.missing = known ~= nil, {}
+        if known then
+            for _, q in ipairs(report.quests) do
+                if known[q] == 0 then m.missing[#m.missing + 1] = q end
+            end
+        end
+        report.missingTotal = report.missingTotal + #m.missing
+        report.members[#report.members + 1] = m
+    end
+    return report
+end
+
+local function ClassName(m)
+    local c = RAID_CLASS_COLORS and m.class and RAID_CLASS_COLORS[m.class]
+    if not c then return m.name end
+    return ("|cff%02x%02x%02x%s|r"):format(c.r * 255, c.g * 255, c.b * 255, m.name)
+end
+
+-- Tooltip of the "group preparation" button
+function G.FillGroupTooltip(tip, d)
+    tip:AddLine(L("Préparer le groupe", "Group preparation"), 1, 0.82, 0)
+    if not IsInGroup() then
+        tip:AddLine(L("Tu n'es pas dans un groupe.", "You are not in a group."), 0.7, 0.7, 0.7)
+        return
+    end
+    local r = G.GroupReport(d)
+    if #r.members == 0 then tip:AddLine(L("Personne d'autre dans le groupe.", "Nobody else in the group."), 0.7, 0.7, 0.7) end
+    for _, m in ipairs(r.members) do
+        local right
+        if not m.online then right = "|cff888888" .. L("hors ligne", "offline") .. "|r"
+        elseif not m.hasAddon then right = "|cff888888" .. L("pas l'addon (état inconnu)", "no addon (state unknown)") .. "|r"
+        elseif #m.missing == 0 then right = "|cff55ff55" .. L("a tes quêtes", "has your quests") .. "|r"
+        else right = "|cffff8040" .. L("n'a pas %d quête(s)", "lacks %d quest(s)"):format(#m.missing) .. "|r" end
+        tip:AddDoubleLine(ClassName(m), right)
+        for _, q in ipairs(m.missing) do
+            tip:AddLine("   • " .. ns.QuestInfo.Title(q, d), 0.85, 0.85, 0.85)
+        end
+    end
+    tip:AddLine(" ")
+    if #r.quests == 0 then
+        tip:AddLine(L("Aucune quête de ce guide dans ton journal.", "No quest of this guide in your quest log."), 0.7, 0.7, 0.7)
+    else
+        tip:AddLine(L("Clic : partager toutes tes quêtes de ce guide au groupe", "Click: share all your quests of this guide with the group"), 0.4, 0.8, 1, true)
+    end
+end
+
+-- Pushes every shareable guide quest of my log, one at a time (the server
+-- drops pushes sent together). Quests every member already has are skipped.
+local PUSH_DELAY, pushBusyUntil = 1.5, 0
+function G.ShareAllQuests(d)
+    local function Refuse(fr, en) UIErrorsFrame:AddMessage(L(fr, en), 1, 0.1, 0.1) end
+    if not IsInGroup() then return Refuse("Tu n'es pas dans un groupe.", "You are not in a group.") end
+    if GetTime() < pushBusyUntil then return end
+    local r = G.GroupReport(d)
+    local list = {}
+    for _, q in ipairs(r.quests) do
+        local needed = false
+        for _, m in ipairs(r.members) do
+            -- unknown state (no addon, other guide): share anyway
+            local known = status[m.name]
+            if m.online and (not known or known[q] == nil or known[q] == 0) then needed = true break end
+        end
+        if needed then list[#list + 1] = q end
+    end
+    if #list == 0 then
+        return Refuse("Tout le groupe a déjà tes quêtes de ce guide.", "The whole group already has your quests of this guide.")
+    end
+    pushBusyUntil = GetTime() + #list * PUSH_DELAY + 1
+    DEFAULT_CHAT_FRAME:AddMessage(("|cff33ff99DQF|r : " .. L("partage de %d quête(s) au groupe...", "sharing %d quest(s) with the group..."))
+        :format(#list))
+    for i, q in ipairs(list) do
+        C_Timer.After((i - 1) * PUSH_DELAY, function()
+            if not IsInGroup() or not ns.Progress.LogIndex(q) then return end
+            local restore = ns.Progress.SelectInLog(q)
+            if IsPushable(q) and QuestLogPushQuest then pcall(QuestLogPushQuest) end
+            restore()
+        end)
+    end
 end
 
 function G.AddTooltipLines(q)
@@ -210,9 +331,10 @@ end
 
 function G.BroadcastVersion()
     if IsInGuild() then SendVersion("GUILD") end
-    if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then SendVersion("INSTANCE_CHAT")
-    elseif IsInRaid() then SendVersion("RAID")
-    elseif IsInGroup() then SendVersion("PARTY") end
+    -- Channel() checks that LE_PARTY_CATEGORY_INSTANCE exists: IsInGroup(nil)
+    -- is true in any group, which sent INSTANCE_CHAT to a normal party
+    local ch = Channel()
+    if ch then SendVersion(ch) end
 end
 
 local function Warn(v)
@@ -374,6 +496,7 @@ function G:Init()
     -- (each REQ makes every member send its whole state: addon messages are throttled)
     local rosterPending = false
     ns:On("GROUP_ROSTER_UPDATE", function()
+        ns.RequestUpdate(0.5) -- group preparation button (also when leaving the group)
         if rosterPending or not Channel() then return end
         rosterPending = true
         C_Timer.After(2, function()

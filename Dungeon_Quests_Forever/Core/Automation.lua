@@ -16,9 +16,12 @@ local function BuildQuestSets()
     guideQuests, guideTitles = {}, {}
     for _, d in pairs(ns.dungeons) do
         for _, s in ipairs(d.steps) do
-            guideQuests[s.quest] = true
-            local t = ns.StepTitle(s, d)
-            if t then guideTitles[t] = true end
+            -- steps without quest (quest = 0) have no title to match
+            if (s.quest or 0) > 0 then
+                guideQuests[s.quest] = true
+                local t = ns.StepTitle(s, d)
+                if t then guideTitles[t] = true end
+            end
         end
     end
 end

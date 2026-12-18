@@ -33,6 +33,11 @@ end
 -- The two text lines shown for a step (main line, sub line)
 function ns.StepLines(step)
     local title = ns.StepTitle(step)
+    -- reputation step: progress in the standing
+    if step.rep and not step.done then
+        local rep = ns.Progress.RepText(step.rep)
+        if rep then return step.text, title .. "  " .. rep end
+    end
     if step.type == "do" then
         return step.text, (not step.done and ObjectiveText(step)) or title
     end
@@ -56,8 +61,9 @@ end
 local Try = ns.Try
 local function TryQ(fn, q, ...)
     if not fn then return end
-    local r = { pcall(fn, q, ...) }
-    if r[1] then return select(2, unpack(r)) end
+    local function Packed(...) return { n = select("#", ...), ... } end
+    local r = Packed(pcall(fn, q, ...))
+    if r[1] then return unpack(r, 2, r.n) end
     return Try(fn, ...)
 end
 
@@ -323,10 +329,10 @@ function UI:Init()
     head.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     head.name = Font(head, "GameFontHighlight")
     head.name:SetPoint("TOPLEFT", head.iconFrame, "TOPRIGHT", 8, -2)
-    head.name:SetPoint("RIGHT", -90, 0)
+    head.name:SetPoint("RIGHT", -112, 0)
     head.info = Font(head, "GameFontDisableSmall")
     head.info:SetPoint("TOPLEFT", head.name, "BOTTOMLEFT", 0, -3)
-    head.info:SetPoint("RIGHT", -90, 0)
+    head.info:SetPoint("RIGHT", -112, 0)
     head.menu = IconButton(head, "Interface\\Buttons\\UI-OptionsButton",
         function() return L("Guides et options", "Guides and options") end, function(b) UI:MainMenu(b) end)
     head.menu:SetPoint("TOPRIGHT", -8, -8)
@@ -343,6 +349,30 @@ function UI:Init()
         function() return L("Partager les quêtes de ce guide dans le chat (/p ou /bg)", "Share this guide's quests in the chat (/p or /bg)") end,
         function() ns.Group.ShareAllInChat() end)
     head.share:SetPoint("RIGHT", head.journal, "LEFT", -4, 0)
+    -- group preparation: who lacks my guide quests, click = share them all
+    -- (shown only in a group; the badge counts the missing quests)
+    head.group = CreateFrame("Button", nil, head)
+    head.group:SetSize(16, 16)
+    head.group:SetNormalTexture("Interface\\Icons\\INV_Misc_GroupNeedMore")
+    head.group:GetNormalTexture():SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    head.group:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+    head.group:SetPoint("RIGHT", head.share, "LEFT", -4, 0)
+    head.group:SetScript("OnClick", function() ns.Group.ShareAllQuests(ns.CurrentDungeon()) end)
+    head.group:SetScript("OnEnter", function(s)
+        GameTooltip:SetOwner(s, "ANCHOR_TOP")
+        ns.Group.FillGroupTooltip(GameTooltip, ns.CurrentDungeon())
+        GameTooltip:Show()
+    end)
+    head.group:SetScript("OnLeave", GameTooltip_Hide)
+    head.group.badge = head.group:CreateFontString(nil, "OVERLAY", "NumberFontNormalSmall")
+    head.group.badge:SetPoint("BOTTOMRIGHT", 5, -3)
+    head.group.badge:SetTextColor(1, 0.5, 0.25)
+    -- the badge breathes while someone lacks a quest
+    head.group.pulse = head.group.badge:CreateAnimationGroup()
+    head.group.pulse:SetLooping("BOUNCE")
+    local pa = head.group.pulse:CreateAnimation("Alpha")
+    pa:SetFromAlpha(1); pa:SetToAlpha(0.35); pa:SetDuration(0.8); pa:SetSmoothing("IN_OUT")
+    head.group:Hide()
     -- progress line along the bottom of the header
     head.prog = CreateFrame("StatusBar", nil, head)
     head.prog:SetPoint("BOTTOMLEFT", 3, 0); head.prog:SetPoint("BOTTOMRIGHT"); head.prog:SetHeight(3)
@@ -353,7 +383,7 @@ function UI:Init()
         -- icon and name are the window's portrait and title
         head.bg:Hide(); head.stripe:Hide(); head.iconFrame:Hide(); head.name:Hide()
         head.info:ClearAllPoints()
-        head.info:SetPoint("LEFT", 58, 0); head.info:SetPoint("RIGHT", -90, 0)
+        head.info:SetPoint("LEFT", 58, 0); head.info:SetPoint("RIGHT", -112, 0)
         head.info:SetFontObject("GameFontHighlightSmall")
         head.menu:ClearAllPoints(); head.menu:SetPoint("RIGHT", -8, 0)
         head.prog:ClearAllPoints()
@@ -700,10 +730,11 @@ end
 function UI:GuideTree()
     local faction = UnitFactionGroup("player")
     local brackets, order = {}, {}
-    local keys, overworld, attune = {}, {}, {}
+    local keys, overworld, attune, raids = {}, {}, {}, {}
     for _, key in ipairs(ns.dungeonOrder) do
         local d = ns.dungeons[key]
         if d.attunement then attune[#attune + 1] = key
+        elseif d.raid then raids[#raids + 1] = key
         elseif d.overworld then overworld[#overworld + 1] = key
         elseif not d.faction or d.faction == faction then keys[#keys + 1] = key end
     end
@@ -741,7 +772,9 @@ function UI:GuideTree()
         return t
     end
     table.sort(attune, function(a, b) return (ns.dungeons[a].order or 99) < (ns.dungeons[b].order or 99) end)
-    return { { label, children = byLevel }, { L("Quêtes d'accès", "Attunements"), children = Flat(attune) },
+    table.sort(raids, function(a, b) return (ns.dungeons[a].order or 99) < (ns.dungeons[b].order or 99) end)
+    return { { label, children = byLevel }, { L("Raids", "Raids"), children = Flat(raids) },
+        { L("Quêtes d'accès", "Attunements"), children = Flat(attune) },
         { L("Monde (Over World)", "Over World"), children = Flat(overworld) } }
 end
 
@@ -857,6 +890,24 @@ function UI:RenderCard(st)
     c:SetHeight(math.max(CARD_MIN, math.ceil(7 + c.label:GetStringHeight() + 5 + c.main:GetStringHeight() + subH + 9)))
 end
 
+-- Group preparation button: shown in a group, badge = quests the members lack
+function UI:RefreshGroupButton(d)
+    local b = self.head.group
+    if not IsInGroup() then
+        b:Hide(); b.pulse:Stop()
+        return
+    end
+    local missing = ns.Group.GroupReport(d).missingTotal
+    b.badge:SetText(missing > 0 and missing or "")
+    if missing > 0 then
+        if not b.pulse:IsPlaying() then b.pulse:Play() end
+    else
+        b.pulse:Stop(); b.badge:SetAlpha(1)
+    end
+    b:Show()
+    if GameTooltip:GetOwner() == b then b:GetScript("OnEnter")(b) end -- live tooltip
+end
+
 function UI:OnUpdate(st, jump)
     if not self.frame or not self.frame:IsShown() then return end
     local d, cur = st.dungeon, st.cur
@@ -872,6 +923,7 @@ function UI:OnUpdate(st, jump)
     h.info:SetText(("%s %s   |cffffffff%d / %d|r"):format(L("Niveaux", "Levels"), d.levels, st.done, st.total))
     h.prog:SetMinMaxValues(0, math.max(1, st.total))
     h.prog:SetValue(st.done)
+    self:RefreshGroupButton(d)
     self.foot.text:SetText("DQF v" .. ns.VERSION)
     self:RenderCard(st)
     if DQF_DB.collapsed then

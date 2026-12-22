@@ -299,8 +299,9 @@ function P.Objectives(q)
 end
 
 -- 0 = nothing, 1 = in log, 2 = objectives done, 3 = turned in
+-- (a repeatable quest is never "turned in": it goes back to 0, ready to be taken again)
 function P.QuestState(q)
-    if P.IsCompleted(q) then return 3 end
+    if not ns.REPEATABLE[q] and P.IsCompleted(q) then return 3 end
     if P.LogIndex(q) then return P.ObjectivesDone(q) and 2 or 1 end
     return 0
 end
@@ -397,7 +398,8 @@ function P.ReleaseQuest(questID)
         local d = ns.dungeons[key]
         if d then
             for _, s in ipairs(d.steps) do
-                if s.quest == questID and manual[s.uid] == false then manual[s.uid] = nil end
+                -- repeatable quest: the checks made by hand go away too
+                if s.quest == questID and (manual[s.uid] == false or ns.REPEATABLE[questID]) then manual[s.uid] = nil end
             end
         end
     end
@@ -431,7 +433,14 @@ local function Started(s, manual)
         end
         return false
     end
-    if s.quest and s.quest ~= 0 then return P.QuestState(s.quest) > 0 end
+    if s.quest and s.quest ~= 0 then
+        if P.QuestState(s.quest) > 0 then return true end
+        for _, q in ipairs(s.doneBy or {}) do
+            if P.QuestState(q) > 0 then return true end
+        end
+        -- quest that needs an item first (raid token of the T1 set): the item starts it
+        if not s.startItems then return false end
+    end
     for _, id in ipairs(s.startItems or { s.item }) do
         local ok, c = pcall(ns.GetItemCount, id)
         if ok and c and c > 0 then return true end
@@ -474,11 +483,24 @@ local function PhaseSkip(s, inside, turnInsPending)
     end
 end
 
+-- Weekly guides (d.weekly): the checks made by hand last week are dropped
+local function WeeklyReset(d)
+    local left = Try(C_DateAndTime and C_DateAndTime.GetSecondsUntilWeeklyReset)
+    if type(left) ~= "number" or left <= 0 or not GetServerTime then return end
+    local now = GetServerTime()
+    DQF_DB.weekEnd = DQF_DB.weekEnd or {}
+    local stop = DQF_DB.weekEnd[d.key]
+    if stop and now < stop then return end
+    if stop then DQF_DB.manual[d.key] = nil end
+    DQF_DB.weekEnd[d.key] = now + left
+end
+
 -- Builds d.list (filtered steps) and returns done, total, current position.
 -- Skipped steps are in the list but not in the count: they are not done,
 -- and there is nothing to do for them right now.
 function P.Evaluate(d)
     if ns.GuideOrder then ns.GuideOrder.Organize(d) end
+    if d.weekly then WeeklyReset(d) end
     local manual = Manual(d.key)
     local done, skippedN, cur = 0, 0, nil
     d.list = {}

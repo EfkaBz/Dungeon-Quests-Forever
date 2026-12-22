@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.4.4"
+ns.VERSION = "0.4.5"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -129,6 +129,8 @@ end
 -- data can be a table or a function returning it (built after the
 -- language is known)
 local builders = {}
+-- quests done again and again: never shown as completed (filled by the guides)
+ns.REPEATABLE = {}
 function ns:RegisterDungeon(key, data)
     table.insert(builders, { key, data })
 end

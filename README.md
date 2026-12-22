@@ -34,7 +34,7 @@ Dungeon Quests tracks every dungeon quest and pre-quest step by step, with an ar
   - **Loot filter:** recipes, your class, minimum level and stats. It can list every boss that drops a matching item.
 - **Raid attunements:** Upper Blackrock Spire, Molten Core, Onyxia's Lair, Blackwing Lair, Naxxramas and the Barrow Deeps key (Brooch of the Wardens, with The Watchers reputation), with the status of every character on your account.
 - **Raids:** Barrow Deeps (10), Hyjal Summit (20) and Onyxia's Lair (40) in their own Dungeon Home tab: bosses, loot and quests.
-- **World guides:** Night Watchman's Torch, Cozy Sleeping Bag and Tome of Dalaran.
+- **World guides:** Night Watchman's Torch, Cozy Sleeping Bag, Tome of Dalaran, T0.5 Set, T1 Set, and the weekly PvE ("In Demand") and PvP ("Field of Honor") quests.
 - **Routes and entrances:** dungeon entrances on the world map, and a route to them from the closest flight master.
 - **Group sync:** see where your party members stand on the dungeon's quests, if they use the addon too.
 - **Group preparation:** see which members lack your guide quests and share them all in one click.
@@ -134,7 +134,7 @@ Dungeon Quests suit toutes les quêtes et préquêtes de donjon, étape par éta
   - **Filtre de butin :** recettes, votre classe, niveau minimum et statistiques. Il peut lister tous les boss qui donnent un objet correspondant.
 - **Accès aux raids :** Pic Rochenoire supérieur, Cœur du Magma, Repaire d'Onyxia, Repaire de l'Aile noire, Naxxramas et la clé des Profondeurs des Saisons (Broche des Gardiennes, avec la réputation des Guetteurs), avec le statut de tous les personnages de votre compte.
 - **Raids :** Profondeurs des Saisons (10), Sommet d'Hyjal (20) et Repaire d'Onyxia (40) dans leur propre onglet de Dungeon Home : boss, butin et quêtes.
-- **Guides du monde :** Torche du veilleur de nuit, Sac de couchage douillet et Tome de Dalaran.
+- **Guides du monde :** Torche du veilleur de nuit, Sac de couchage douillet, Tome de Dalaran, Set T0.5, Set T1, et les quêtes de la semaine PvE (« In Demand ») et PvP (« Field of Honor »).
 - **Itinéraires et entrées :** les entrées des donjons sur la carte du monde, et un itinéraire depuis le maître de vol le plus proche.
 - **Synchronisation de groupe :** voyez où en sont les membres de votre groupe sur les quêtes du donjon, s'ils utilisent aussi l'addon.
 - **Préparation de groupe :** voyez quels membres n'ont pas les quêtes de votre guide et partagez-les toutes en un clic.

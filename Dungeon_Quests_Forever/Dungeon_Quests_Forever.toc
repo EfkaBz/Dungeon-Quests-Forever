@@ -4,7 +4,7 @@
 ## Title-frFR: Dungeon Quests (Forever)
 ## Notes-frFR: Suit toutes les quêtes et préquêtes de donjon, étape par étape, avec Dungeon Home (boss, butin, cartes)
 ## Author: Daeler
-## Version: 0.4.4
+## Version: 0.4.5
 ## Category: Daeler Addons
 ## X-Category: Quests
 ## IconTexture: Interface\AddOns\Dungeon_Quests_Forever\Media\icon_small
@@ -82,6 +82,9 @@ Guides\Over World\10-60_NightWatchmansTorch.lua
 Guides\Over World\14-60_CozySleepingBag.lua
 Guides\Over World\22-60_TomeOfDalaran.lua
 Guides\Over World\58-60_SetT05.lua
+Guides\Over World\60_SetT1.lua
+Guides\Over World\60_WeeklyPvE.lua
+Guides\Over World\60_WeeklyPvP.lua
 
 # Raid attunements (one file per raid)
 Guides\Attunements\1_UpperBlackrockSpire.lua

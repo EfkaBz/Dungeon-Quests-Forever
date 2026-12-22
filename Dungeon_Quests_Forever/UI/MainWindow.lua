@@ -820,6 +820,7 @@ function UI:FillRow(r, s, cur, acc, isFirst, isLast)
     local textW = self.list:GetWidth() - ROW_LEFT - ROW_RIGHT - TEXT_LEFT - TEXT_RIGHT
     local main, sub = ns.StepLines(s)
     r.main:SetWidth(textW); r.sub:SetWidth(textW)
+    r.tag:SetWidth(textW); r.tag:SetWordWrap(true)
     r.tag:SetText(TagText(s, s.pos))
     r.main:SetText(main); r.sub:SetText(sub or "")
     if acc then
@@ -851,6 +852,8 @@ function UI:RenderCard(st)
     local c, d, cur = self.card, st.dungeon, st.cur
     local textW = c:GetWidth() - 10 - 30
     c.main:SetWidth(textW); c.sub:SetWidth(textW)
+    -- the label stays left of the checkbox and wraps instead of leaving the card
+    c.label:SetWidth(textW); c.label:SetWordWrap(true)
     if d.comingSoon then
         c.check:Hide()
         c.label:SetText("|cff888888" .. L("BIENTÔT DISPONIBLE", "COMING SOON") .. "|r")
@@ -864,9 +867,15 @@ function UI:RenderCard(st)
     elseif st.step then
         local s = st.step
         local main, sub = ns.StepLines(s)
-        c.label:SetText(("|cff%02x%02x%02x%s|r   %s"):format(
+        local head = ("|cff%02x%02x%02x%s|r"):format(
             ns.Theme().accent[1] * 255, ns.Theme().accent[2] * 255, ns.Theme().accent[3] * 255,
-            L("OBJECTIF ACTUEL", "CURRENT OBJECTIVE"), TagText(s, cur)))
+            L("OBJECTIF ACTUEL", "CURRENT OBJECTIVE"))
+        local tag = TagText(s, cur)
+        -- on one line when it fits, else the step number and place go below
+        c.label:SetWidth(0)
+        c.label:SetText(head .. "   " .. tag)
+        if c.label:GetStringWidth() > textW then c.label:SetText(head .. "\n" .. tag) end
+        c.label:SetWidth(textW)
         c.main:SetText(main); c.sub:SetText(sub or "")
         local req = ns.Questie.RequiredLevel(s.quest)
         if req and s.type ~= "accept" and UnitLevel("player") < req then
@@ -882,8 +891,13 @@ function UI:RenderCard(st)
         c.sub:SetText("")
     else
         c.check:Hide()
-        c.label:SetText("|cff55ff55" .. L("TERMINÉ", "DONE") .. "|r")
-        c.main:SetText(L("Toutes les quêtes sont faites !", "All quests completed!"))
+        if d.repeatable then -- repeatable quests are never "completed"
+            c.label:SetText("|cff888888" .. L("QUÊTES RÉPÉTABLES", "REPEATABLE QUESTS") .. "|r")
+            c.main:SetText(L("Rien à faire pour l'instant", "Nothing to do for now"))
+        else
+            c.label:SetText("|cff55ff55" .. L("TERMINÉ", "DONE") .. "|r")
+            c.main:SetText(L("Toutes les quêtes sont faites !", "All quests completed!"))
+        end
         c.sub:SetText("")
     end
     local subH = c.sub:GetText() ~= "" and (4 + c.sub:GetStringHeight()) or 0

@@ -192,7 +192,7 @@ local function MyLogQuests(d)
         local q = s.quest
         if q and q > 0 and not seen[q] then
             seen[q] = true
-            if ns.Progress.LogIndex(q) and not ns.Progress.IsCompleted(q) then out[#out + 1] = q end
+            if ns.Progress.LogIndex(q) and ns.Progress.QuestState(q) < 3 then out[#out + 1] = q end
         end
     end
     return out

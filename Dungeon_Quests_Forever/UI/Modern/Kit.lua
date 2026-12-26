@@ -335,9 +335,10 @@ end
 ----------------------------------------------------------------------
 -- Buttons
 ----------------------------------------------------------------------
--- style "primary" (gold) or nil (quiet); icon = name of our set
-function M.Button(parent, text, width, height, onClick, tip, style, icon)
-    local b = CreateFrame("Button", nil, parent)
+-- style "primary" (gold) or nil (quiet); icon = name of our set;
+-- template = secure template, whose own click must be kept (no onClick)
+function M.Button(parent, text, width, height, onClick, tip, style, icon, template)
+    local b = CreateFrame("Button", nil, parent, template)
     height = height or 24
     b:SetSize(width or 120, height)
     local primary = style == "primary"
@@ -369,7 +370,9 @@ function M.Button(parent, text, width, height, onClick, tip, style, icon)
     b.tip = tip
     b:SetScript("OnMouseDown", function(s) s.text:SetAlpha(0.65) end)
     b:SetScript("OnMouseUp", function(s) s.text:SetAlpha(1) end)
-    b:SetScript("OnClick", function(s, btn) PlaySound(856); if onClick then onClick(s, btn) end end)
+    if not template then
+        b:SetScript("OnClick", function(s, btn) PlaySound(856); if onClick then onClick(s, btn) end end)
+    end
     function b:SetLabel(t) self.text:SetText(t) end
     b.SetText = b.SetLabel
     function b:FitText(pad)
@@ -847,32 +850,48 @@ end
 ----------------------------------------------------------------------
 -- Confirmation box: reads the texts and actions of StaticPopupDialogs
 ----------------------------------------------------------------------
-local ask
-local function Confirm(which, data)
-    local info = StaticPopupDialogs[which]
-    if not info then return end
-    if not ask then
-        ask = CreateFrame("Frame", "DQF_Confirm", UIParent)
-        ask:SetFrameStrata("FULLSCREEN_DIALOG")
-        ask:SetToplevel(true)
-        ask:SetPoint("CENTER", 0, 120)
-        ask:EnableMouse(true)
-        M.Window(ask, 14)
-        ask.text = M.FS(ask, 13)
-        ask.text:SetPoint("TOP", 0, -24); ask.text:SetWidth(340)
-        ask.text:SetWordWrap(true); ask.text:SetJustifyH("CENTER")
+-- "reload" = its button is the secure one that runs /reload, see ns.SecureReload
+local asks = {}
+local function BuildAsk(kind)
+    local reload = kind == "reload"
+    local name = reload and "DQF_ConfirmReload" or "DQF_Confirm"
+    local ask = CreateFrame("Frame", name, UIParent)
+    ask:SetFrameStrata("FULLSCREEN_DIALOG")
+    ask:SetToplevel(true)
+    ask:SetPoint("CENTER", 0, 120)
+    ask:EnableMouse(true)
+    M.Window(ask, 14)
+    ask.text = M.FS(ask, 13)
+    ask.text:SetPoint("TOP", 0, -24); ask.text:SetWidth(340)
+    ask.text:SetWordWrap(true); ask.text:SetJustifyH("CENTER")
+    if reload then
+        ask.yes = M.Button(ask, "", 130, 28, nil, nil, "primary", nil, "SecureActionButtonTemplate")
+        ns.SecureReload(ask.yes, ask)
+    else
         ask.yes = M.Button(ask, "", 130, 28, function()
             local d = ask.info
             ask:Hide()
-            if d and d.OnAccept then d.OnAccept(ask, ask.data) end
+            if d and d.reload then ask.save(); ns.ReloadHint() -- in combat only
+            elseif d and d.OnAccept then d.OnAccept(ask, ask.data) end
         end, nil, "primary")
-        ask.yes:SetPoint("BOTTOMRIGHT", ask, "BOTTOM", -6, 18)
-        ask.no = M.Button(ask, "", 130, 28, function() ask:Hide() end)
-        ask.no:SetPoint("BOTTOMLEFT", ask, "BOTTOM", 6, 18)
-        tinsert(UISpecialFrames, "DQF_Confirm")
-        ns.Anim.Window(ask, true)
     end
+    ask.yes:SetPoint("BOTTOMRIGHT", ask, "BOTTOM", -6, 18)
+    ask.no = M.Button(ask, "", 130, 28, function() ask:Hide() end)
+    ask.no:SetPoint("BOTTOMLEFT", ask, "BOTTOM", 6, 18)
+    ask:Hide()
+    tinsert(UISpecialFrames, name)
+    ns.Anim.Window(ask, true)
+    return ask
+end
+local function Confirm(which, data)
+    local info = StaticPopupDialogs[which]
+    if not info then return end
+    local kind = info.reload and not InCombatLockdown() and "reload" or "plain"
+    for k, other in pairs(asks) do if k ~= kind and other:IsShown() then other:Hide() end end
+    local ask = asks[kind]
+    if not ask then ask = BuildAsk(kind); asks[kind] = ask end
     ask.info, ask.data = info, data
+    ask.save = function() if info.save then info.save(data) end end
     ask.text:SetText(info.text)
     ask.yes:SetLabel(info.button1); ask.no:SetLabel(info.button2)
     ask:SetSize(400, 24 + math.ceil(ask.text:GetStringHeight()) + 24 + 28 + 18)

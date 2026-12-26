@@ -354,4 +354,6 @@ ns.Translate("ko", {
     ["All settings are in the addon window. You can also open it with /dqf options."] = "모든 설정은 애드온 창에 있습니다. /dqf options 로도 열 수 있습니다.",
     ["the new theme ran into an error. To go back to the Classic theme: /dqf theme classic"] = "새 테마에서 오류가 발생했습니다. 클래식 테마로 돌아가기: /dqf theme classic",
     ["arrow hidden. It comes back when you follow a guide, or with /dqf arrow."] = "화살표를 숨겼습니다. 가이드를 따라가거나 /dqf arrow 를 입력하면 다시 나타납니다.",
+    ["Reload"] = "다시 불러오기",
+    ["choice saved: type /reload to apply it."] = "선택을 저장했습니다. /reload 를 입력하면 적용됩니다.",
 })

@@ -245,7 +245,7 @@ function O:Build()
             DQF_DB.theme = v
             Apply()
             -- the Blizzard theme rebuilds the windows: reload to switch to/from it
-            if (v == "blizzard") ~= (ns.BLIZZ and true or false) then StaticPopup_Show("DQF_RELOAD_THEME") end
+            if (v == "blizzard") ~= (ns.BLIZZ and true or false) then ns.Confirm("DQF_RELOAD_THEME") end
         end,
         L("Le thème Blizzard (jeu) reprend les fenêtres du jeu : le choisir ou le quitter recharge l'interface.",
           "The Blizzard (game) theme uses the game's own windows: choosing it or leaving it reloads the UI."))
@@ -256,7 +256,7 @@ function O:Build()
     end
     Selector(look, L("Langue", "Language"), langs,
         function() return DQF_DB.lang or "auto" end,
-        function(v) DQF_DB.lang = v; StaticPopup_Show("DQF_RELOAD") end,
+        function(v) DQF_DB.lang = v; ns.Confirm("DQF_RELOAD") end,
         L("Changer la langue recharge l'interface.\nLes textes des guides non traduits restent en anglais.\n"
             .. "Le coréen et le chinois ne s'affichent que sur un client dans ces langues.",
           "Changing the language reloads the UI.\nGuide texts not translated yet stay in English.\n"
@@ -336,25 +336,21 @@ function O:Init()
     StaticPopupDialogs.DQF_RELOAD = {
         text = L("Dungeon Quests Forever : recharger l'interface pour appliquer la langue ?",
                  "Dungeon Quests Forever: reload the UI to apply the language?"),
-        button1 = ACCEPT, button2 = CANCEL,
-        OnAccept = ReloadUI,
+        button1 = L("Recharger", "Reload"), button2 = CANCEL, reload = true,
+        save = function(lang) if lang then DQF_DB.lang = lang end end,
         timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
     }
     StaticPopupDialogs.DQF_RELOAD_THEME = {
         text = L("Dungeon Quests Forever : recharger l'interface pour appliquer le thème ?",
                  "Dungeon Quests Forever: reload the UI to apply the theme?"),
-        button1 = ACCEPT, button2 = CANCEL,
-        OnAccept = ReloadUI,
+        button1 = L("Recharger", "Reload"), button2 = CANCEL, reload = true,
         timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
     }
     -- new interface / Classic theme (ns.SetUITheme): data = chosen theme
     StaticPopupDialogs.DQF_UITHEME = {
         text = StaticPopupDialogs.DQF_RELOAD_THEME.text,
-        button1 = ACCEPT, button2 = CANCEL,
-        OnAccept = function(_, data)
-            DQF_DB.uiTheme = data
-            ReloadUI()
-        end,
+        button1 = L("Recharger", "Reload"), button2 = CANCEL, reload = true,
+        save = function(theme) DQF_DB.uiTheme = theme end,
         timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
     }
     StaticPopupDialogs.DQF_RESET = {

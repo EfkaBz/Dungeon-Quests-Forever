@@ -25,9 +25,9 @@ function J.LangItems()
     local items = { { L("Langue", "Language"), isTitle = true } }
     local function Add(code, name)
         items[#items + 1] = { name, function()
-            if (DQF_DB.lang or "auto") == code then return end
-            DQF_DB.lang = code
-            ns.Confirm("DQF_RELOAD")
+            -- saved only once the reload is accepted
+            if code == (DQF_DB.lang or "auto") and code == ns.loadedLang then return end
+            ns.Confirm("DQF_RELOAD", code)
         end, checked = function() return (DQF_DB.lang or "auto") == code end }
     end
     Add("auto", L("Auto (jeu)", "Auto (game)"))

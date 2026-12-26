@@ -354,4 +354,6 @@ ns.Translate("pt", {
     ["All settings are in the addon window. You can also open it with /dqf options."] = "Todas as configurações estão na janela do addon. Você também pode abri-la com /dqf options.",
     ["the new theme ran into an error. To go back to the Classic theme: /dqf theme classic"] = "o novo tema encontrou um erro. Para voltar ao tema Clássico: /dqf theme classic",
     ["arrow hidden. It comes back when you follow a guide, or with /dqf arrow."] = "seta oculta. Ela volta quando você segue um guia, ou com /dqf arrow.",
+    ["Reload"] = "Recarregar",
+    ["choice saved: type /reload to apply it."] = "escolha salva: digite /reload para aplicá-la.",
 })

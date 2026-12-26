@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.5.0"
+ns.VERSION = "0.5.1"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -630,6 +630,7 @@ ns:On("ADDON_LOADED", function(name)
     -- set by the last file of UI\Modern: after an update, the new files are only
     -- loaded once the game was restarted, until then the Classic theme is used.
     ns.MODERN = ns.ModernReady and DQF_DB.uiTheme ~= "classic" or false
+    ns.loadedLang = DQF_DB.lang or "auto" -- language of the texts on screen
     ns.BLIZZ = not ns.MODERN and DQF_DB.theme == "blizzard"
     DQF_Cache = DQF_Cache or {}
     for k in pairs(CACHE_DEFAULTS) do DQF_Cache[k] = DQF_Cache[k] or {} end
@@ -661,8 +662,79 @@ ns:On("UPDATE_FACTION", function() ns.RequestUpdate(1) end) -- reputation steps 
 ----------------------------------------------------------------------
 -- Themes of the interface: "default" (UI\Modern) or "classic"
 ----------------------------------------------------------------------
--- Confirmation box: the game's popup, or our own one in the default theme
-function ns.Confirm(which, data) StaticPopup_Show(which, nil, nil, data) end
+-- The game blocks ReloadUI() called by an addon, even from a click. The "Reload"
+-- button of a box is therefore itself a secure button (SecureActionButtonTemplate)
+-- that runs the game's /reload; box.save() is called just before. A box holding
+-- such a button cannot be shown or hidden in combat: it closes when combat
+-- starts, and in combat a box with a plain button saves and asks to type /reload.
+function ns.SecureReload(b, box)
+    box.dqfSecure = true
+    b:SetAttribute("type", "macro")
+    b:SetAttribute("macrotext", SLASH_RELOAD1 or "/reload")
+    b:SetAttribute("useOnKeyDown", false) -- on release, whatever the player's setting
+    b:RegisterForClicks("AnyUp")
+    b:SetScript("PreClick", function() box.save() end)
+    b:SetScript("PostClick", function()
+        -- still here a moment later: the reload did not start, say what to do
+        C_Timer.After(1, function()
+            if box:IsShown() and not InCombatLockdown() then box:Hide() end
+            ns.ReloadHint()
+        end)
+    end)
+    local ev = CreateFrame("Frame")
+    ev:RegisterEvent("PLAYER_REGEN_DISABLED")
+    ev:SetScript("OnEvent", function() if box:IsShown() and not InCombatLockdown() then box:Hide() end end)
+end
+function ns.ReloadHint()
+    DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99DQF|r " .. L("choix enregistré : tape /reload pour l'appliquer.",
+        "choice saved: type /reload to apply it."))
+end
+
+-- Reload box of the Classic theme, with the look of the game's popup
+local boxes = {}
+local function BuildReloadBox(secure)
+    local name = secure and "DQF_ReloadBox" or "DQF_ReloadBoxCombat"
+    local box = CreateFrame("Frame", name, UIParent, "BackdropTemplate")
+    box:SetFrameStrata("DIALOG"); box:SetToplevel(true); box:EnableMouse(true)
+    box:SetPoint("TOP", UIParent, "TOP", 0, -135)
+    box:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border", tile = true, tileSize = 32, edgeSize = 32,
+        insets = { left = 11, right = 12, top = 12, bottom = 11 } })
+    box.text = box:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    box.text:SetPoint("TOP", 0, -18); box.text:SetWidth(290)
+    local function Button(x, template)
+        local b = CreateFrame("Button", nil, box, template)
+        b:SetSize(128, 21); b:SetPoint("BOTTOM", x, 18)
+        return b
+    end
+    box.yes = Button(-70, secure and "SecureActionButtonTemplate, UIPanelButtonTemplate" or "UIPanelButtonTemplate")
+    box.no = Button(70, "UIPanelButtonTemplate")
+    if secure then ns.SecureReload(box.yes, box)
+    else box.yes:SetScript("OnClick", function() box.save(); box:Hide(); ns.ReloadHint() end) end
+    box.no:SetScript("OnClick", function() box:Hide() end)
+    box:Hide()
+    tinsert(UISpecialFrames, name)
+    return box
+end
+function ns.ReloadBox(which, data)
+    local info = StaticPopupDialogs[which]
+    local secure = not InCombatLockdown()
+    for k, b in pairs(boxes) do if k ~= secure and b:IsShown() then b:Hide() end end
+    local box = boxes[secure]
+    if not box then box = BuildReloadBox(secure); boxes[secure] = box end
+    box.save = function() if info.save then info.save(data) end end
+    box.text:SetText(info.text)
+    box.yes:SetText(info.button1); box.no:SetText(info.button2)
+    box:SetSize(320, math.ceil(box.text:GetStringHeight()) + 70)
+    box:Show()
+end
+
+-- Confirmation box: the game's popup, or our own one in the default theme.
+-- Boxes with `reload` reload the UI, after save(data).
+function ns.Confirm(which, data)
+    local info = StaticPopupDialogs[which]
+    if info and info.reload then ns.ReloadBox(which, data) else StaticPopup_Show(which, nil, nil, data) end
+end
 
 function ns.UIThemeName(key)
     if key == "classic" then return L("Classique", "Classic") end
@@ -767,8 +839,10 @@ SlashCmdList.DQF = function(msg)
         -- /dqf theme classic|default: changes the theme and reloads the UI
         local arg = msg:match("^theme%s+(%S+)")
         if arg == "classic" or arg == "default" then
+            -- saved at once: this also is the way out of a broken theme
             DQF_DB.uiTheme = arg
-            ReloadUI()
+            ns.ReloadHint()
+            ns.ReloadBox("DQF_RELOAD_THEME")
         else
             DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99DQF|r /dqf theme default||classic")
         end

@@ -354,4 +354,6 @@ ns.Translate("tw", {
     ["All settings are in the addon window. You can also open it with /dqf options."] = "所有設定都在插件視窗中，也可以用 /dqf options 開啟。",
     ["the new theme ran into an error. To go back to the Classic theme: /dqf theme classic"] = "新主題發生錯誤。恢復經典主題：/dqf theme classic",
     ["arrow hidden. It comes back when you follow a guide, or with /dqf arrow."] = "箭頭已隱藏。跟隨指南或輸入 /dqf arrow 即可重新顯示。",
+    ["Reload"] = "重載",
+    ["choice saved: type /reload to apply it."] = "選擇已儲存：輸入 /reload 以套用。",
 })

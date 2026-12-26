@@ -303,6 +303,7 @@ function JM.CreateView(parent, onBossClick)
             p.ring:SetPoint("TOPLEFT", -3, 3); p.ring:SetPoint("BOTTOMRIGHT", 3, -3)
             p.ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
             p.ring:SetTexCoord(0, 0.6, 0, 0.6)
+            if ns.MODERN then ns.Modern.PinRing(p.ring) end
         end
         p.label = p:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         p.label:SetPoint("TOP", p, "BOTTOM", 0, -1)

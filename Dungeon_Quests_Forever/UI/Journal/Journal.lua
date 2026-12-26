@@ -20,6 +20,21 @@ function J:AddPage(name, page) self.pages[name] = page end
 
 local function State() return DQF_DB.journal end
 
+-- Language menu (title bar)
+function J.LangItems()
+    local items = { { L("Langue", "Language"), isTitle = true } }
+    local function Add(code, name)
+        items[#items + 1] = { name, function()
+            if (DQF_DB.lang or "auto") == code then return end
+            DQF_DB.lang = code
+            ns.Confirm("DQF_RELOAD")
+        end, checked = function() return (DQF_DB.lang or "auto") == code end }
+    end
+    Add("auto", L("Auto (jeu)", "Auto (game)"))
+    for _, l in ipairs(ns.LANGS) do Add(l[1], l[3]) end
+    return items
+end
+
 ----------------------------------------------------------------------
 -- Window
 ----------------------------------------------------------------------
@@ -138,20 +153,14 @@ function J:Build()
     top.search = box
 
     -- language (the change needs a UI reload)
-    top.lang = W.Button(top, "", 44, 22, function(b)
-        local items = { { L("Langue", "Language"), isTitle = true } }
-        local function Add(code, name)
-            items[#items + 1] = { name, function()
-                if (DQF_DB.lang or "auto") == code then return end
-                DQF_DB.lang = code
-                StaticPopup_Show("DQF_RELOAD")
-            end, checked = function() return (DQF_DB.lang or "auto") == code end }
-        end
-        Add("auto", L("Auto (jeu)", "Auto (game)"))
-        for _, l in ipairs(ns.LANGS) do Add(l[1], l[3]) end
-        ns.ShowMenu(b, items)
+    top.lang = W.Button(top, "", 44, 22, function(b) ns.ShowMenu(b, J.LangItems())
     end, function() return L("Langue de l'addon (recharge l'interface)", "Addon language (reloads the UI)") end)
     top.lang:SetPoint("RIGHT", box, "LEFT", ns.BLIZZ and -12 or -6, 0)
+    -- theme: new interface (default) or Classic (needs a UI reload)
+    top.theme = W.Button(top, ns.UIThemeName("classic"), 84, 22, function(b) ns.ShowMenu(b, ns.UIThemeItems()) end,
+        function() return L("Thème de l'addon (recharge l'interface)", "Addon theme (reloads the UI)") end)
+    top.theme:SetPoint("RIGHT", top.lang, "LEFT", -6, 0)
+    top.theme:FitText(20)
     self.top = top
 
     -- Dungeon header: art, name, levels, actions, tabs

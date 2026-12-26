@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.4.5"
+ns.VERSION = "0.5.0"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -12,7 +12,8 @@ local DEFAULTS = {
     shown = true, arrowShown = true, arrowScale = 1, minimapShown = true, minimapAngle = 200,
     targetsShown = true, mapPins = true, minimapPins = true,
     hideDone = false, autoFollow = true, locked = false,
-    scale = 1, alpha = 1, theme = "blizzard", -- new installs start with the game look
+    scale = 1, alpha = 1, theme = "blizzard", -- style of the Classic theme
+    uiTheme = "default", -- "default" = the new interface (UI\Modern), "classic" = the first one
     manual = {},
     -- journal window, map and group features
     journal = {}, hiddenDungeons = {}, lootFilter = {},
@@ -625,13 +626,18 @@ ns:On("ADDON_LOADED", function(name)
     end
     -- "Blizzard (game)" theme: windows are built with the game's components
     -- (fixed for the session, changing it reloads the UI)
-    ns.BLIZZ = DQF_DB.theme == "blizzard"
+    -- new interface (UI\Modern, default theme) or Classic theme. ModernReady is
+    -- set by the last file of UI\Modern: after an update, the new files are only
+    -- loaded once the game was restarted, until then the Classic theme is used.
+    ns.MODERN = ns.ModernReady and DQF_DB.uiTheme ~= "classic" or false
+    ns.BLIZZ = not ns.MODERN and DQF_DB.theme == "blizzard"
     DQF_Cache = DQF_Cache or {}
     for k in pairs(CACHE_DEFAULTS) do DQF_Cache[k] = DQF_Cache[k] or {} end
     DQF_Cache.display = nil -- old portrait cache (could hold wrong values), replaced by 3D portraits
     for _, b in ipairs(builders) do BuildDungeon(b[1], b[2]) end
     AttachBosses()
     ns.BuildLocalized()
+    if ns.MODERN then ns.StartModern() end
     if not ns.dungeons[DQF_DB.dungeon] then DQF_DB.dungeon = ns.dungeonOrder[1] end
 end)
 
@@ -651,6 +657,29 @@ ns:On("ZONE_CHANGED_NEW_AREA", function() ns.RequestUpdate() end)
 ns:On("BAG_UPDATE_DELAYED", function() ns.RequestUpdate() end)
 ns:On("GET_ITEM_INFO_RECEIVED", function() ns.RequestUpdate(0.5) end)
 ns:On("UPDATE_FACTION", function() ns.RequestUpdate(1) end) -- reputation steps (attunements)
+
+----------------------------------------------------------------------
+-- Themes of the interface: "default" (UI\Modern) or "classic"
+----------------------------------------------------------------------
+-- Confirmation box: the game's popup, or our own one in the default theme
+function ns.Confirm(which, data) StaticPopup_Show(which, nil, nil, data) end
+
+function ns.UIThemeName(key)
+    if key == "classic" then return L("Classique", "Classic") end
+    return L("Par défaut", "Default")
+end
+-- saved only once the reload is accepted
+function ns.SetUITheme(key)
+    if key ~= (ns.MODERN and "default" or "classic") then ns.Confirm("DQF_UITHEME", key) end
+end
+function ns.UIThemeItems()
+    local items = { { L("Thème", "Theme"), isTitle = true } }
+    for _, key in ipairs({ "default", "classic" }) do
+        items[#items + 1] = { ns.UIThemeName(key), function() ns.SetUITheme(key) end,
+            checked = function() return key == (ns.MODERN and "default" or "classic") end }
+    end
+    return items
+end
 
 ----------------------------------------------------------------------
 -- Navigation helpers (used by bindings, slash, menus)
@@ -734,6 +763,15 @@ SlashCmdList.DQF = function(msg)
         DEFAULT_CHAT_FRAME:AddMessage(("|cff33ff99DQF|r v%s : " .. L("alerte de nouvelle version %s (/dqf version on||off)", "new version alert %s (/dqf version on||off)"))
             :format(ns.VERSION, DQF_DB.versionCheck and L("activée", "on") or L("désactivée", "off")))
         if ns.Options and ns.Options.Refresh then ns.Options.Refresh() end
+    elseif msg == "theme" or msg:match("^theme ") then
+        -- /dqf theme classic|default: changes the theme and reloads the UI
+        local arg = msg:match("^theme%s+(%S+)")
+        if arg == "classic" or arg == "default" then
+            DQF_DB.uiTheme = arg
+            ReloadUI()
+        else
+            DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99DQF|r /dqf theme default||classic")
+        end
     elseif msg == "perf" or msg:match("^perf ") then PerfCommand(msg:match("^perf%s+(%S+)"))
     elseif msg == "entrances" or msg == "entrees" then
         DQF_DB.entrancePins = not DQF_DB.entrancePins

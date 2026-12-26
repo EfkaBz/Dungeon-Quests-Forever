@@ -292,4 +292,5 @@ function B:RefreshLoot()
     if self.highlight then ns.Widgets.FlashItem(self.loot.child, self.highlight) end
 end
 
+B.EntryName, B.EntryLoot = EntryName, EntryLoot -- also used by UI\Modern
 J:AddPage("bosses", B)

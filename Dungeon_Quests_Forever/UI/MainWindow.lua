@@ -164,21 +164,25 @@ ns.OnLocalize(function()
     TAG.accept, TAG.turnin = L("ACCEPTER", "ACCEPT"), L("RENDRE", "TURN IN")
     TAG["do"], TAG.talk = L("OBJECTIF", "OBJECTIVE"), L("PARLER", "TALK")
 end)
+-- where a step is in the run (Core\GuideOrder.lua phases), or nil
+function ns.StepWhere(step)
+    local ph = step.phase
+    if not ph then return end
+    if ph == 0 then return L("avant le donjon", "before the dungeon")
+    elseif ph == 1 then return L("dans le donjon", "in the dungeon")
+    elseif ph == 2 then return L("après le donjon", "after the dungeon")
+    elseif ph == 3 then return L("2e passage dans le donjon", "second run in the dungeon")
+    elseif ph == 4 then return L("après le 2e passage", "after the second run")
+    elseif ph % 2 == 1 then return L("passage %d dans le donjon", "run %d in the dungeon"):format((ph + 1) / 2) end
+    return L("après le passage %d", "after run %d"):format(ph / 2)
+end
+
 local function TagText(step, pos)
     local c = TYPE_COLOR[step.type] or { 1, 1, 1 }
     local num = pos and ("|cff777777%02d|r  "):format(pos) or ""
     local tag = num .. ("|cff%02x%02x%02x%s|r"):format(c[1] * 255, c[2] * 255, c[3] * 255, TAG[step.type] or "")
-    -- where the step is in the run (Core\GuideOrder.lua phases)
-    local ph = step.phase
-    if ph then
-        local where
-        if ph == 0 then where = L("avant le donjon", "before the dungeon")
-        elseif ph == 1 then where = L("dans le donjon", "in the dungeon")
-        elseif ph == 2 then where = L("après le donjon", "after the dungeon")
-        elseif ph % 2 == 1 then where = L("2e passage dans le donjon", "second run in the dungeon")
-        else where = L("après le 2e passage", "after the second run") end
-        tag = tag .. "  |cff8a8a8a" .. where .. "|r"
-    end
+    local where = ns.StepWhere(step)
+    if where then tag = tag .. "  |cff8a8a8a" .. where .. "|r" end
     if step.skipped then tag = tag .. "  |cff8a8a8a(" .. L("passée", "skipped") .. ")|r" end
     return tag
 end
@@ -192,6 +196,7 @@ local function CheckTooltip(self)
     GameTooltip:AddLine(L("Cliquer pour valider/annuler l'étape", "Click to check/uncheck this step"), 1, 1, 1)
     GameTooltip:Show()
 end
+ns.CheckTooltip = CheckTooltip
 
 -- Small square checkbox (used on the objective card)
 local function CheckBox(parent, size)
@@ -802,7 +807,7 @@ function UI:MainMenu(anchor)
     items[#items + 1] = { L("Scanner mes quêtes", "Scan my quests"), function() ns.Progress.Scan(true) end }
     items[#items + 1] = { L("Étape suivante", "Next step"), ns.NextStep }
     items[#items + 1] = { L("Étape précédente", "Previous step"), ns.PrevStep }
-    items[#items + 1] = { L("Réinitialiser la progression...", "Reset progress..."), function() StaticPopup_Show("DQF_RESET") end }
+    items[#items + 1] = { L("Réinitialiser la progression...", "Reset progress..."), function() ns.Confirm("DQF_RESET") end }
     items[#items + 1] = { " ", isTitle = true }
     items[#items + 1] = { L("Options...", "Options..."), function() ns.Options:Toggle(true) end }
     items[#items + 1] = { L("Cacher la fenêtre", "Hide window"), function() UI:Toggle(false) end }

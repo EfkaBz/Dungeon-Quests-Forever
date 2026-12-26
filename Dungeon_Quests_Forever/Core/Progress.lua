@@ -309,7 +309,8 @@ end
 -- Automatic detection. A step is done when:
 --  accept : quest in log or already turned in
 --  do     : objectives complete or turned in
---  talk / turnin : quest turned in
+--  turnin : quest turned in
+--  talk   : objectives complete (quests with objectives) or turned in
 -- Reputation with a faction: standing (1 hated .. 8 exalted, 0 unknown),
 -- value inside the standing, size of the standing
 function P.Reputation(factionID)
@@ -363,6 +364,8 @@ function P.IsAutoDone(step)
     local st = P.QuestState(step.quest)
     if st == 3 then return true end
     if step.type == "accept" then return st >= 1 end
+    -- talking to the NPC was the objective of the quest
+    if step.type == "talk" then return st == 2 and #(P.Objectives(step.quest) or {}) > 0 end
     if step.type == "do" then
         if st == 2 then return true end
         -- only one objective of the quest (e.g. one boss per Scarlet Monastery wing)
@@ -481,6 +484,53 @@ local function PhaseSkip(s, inside, turnInsPending)
     for q in pairs(s.needQuests or {}) do
         if P.QuestState(q) == 0 then return true end
     end
+    -- ... or none of the quests that open it
+    if s.needAny then
+        for _, q in ipairs(s.needAny) do
+            if P.QuestState(q) > 0 then return end
+        end
+        return true
+    end
+end
+
+-- The player left the area of the dungeon (another zone than its entrance).
+-- A ghost running back to the dungeon has not left it.
+local function LeftDungeon(d)
+    local e = d.entrance
+    if not (e and e.map and C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo) then return false end
+    if UnitIsDeadOrGhost and UnitIsDeadOrGhost("player") then return false end
+    local map = Try(C_Map.GetBestMapForUnit, "player")
+    local info = map and Try(C_Map.GetMapInfo, map)
+    if not info or (info.mapType or 0) < 3 then return false end -- unknown, world or continent
+    for _ = 1, 5 do
+        if map == e.map then return false end
+        map = info and info.parentMapID
+        if not map or map == 0 then break end
+        info = Try(C_Map.GetMapInfo, map)
+    end
+    return true
+end
+
+-- Out of the dungeon with finished quests to hand in (back = phase of these
+-- turn-ins): the quests left unfinished in there, and what follows them, wait.
+-- waiting = quests already found waiting in this pass
+local function WaitsNextRun(s, back, waiting)
+    if not s.phase or s.phase < back - 1 or (s.quest or 0) == 0 then return false end
+    local wait = waiting[s.quest]
+    if not wait and s.runQuest and P.QuestState(s.quest) == 1 then wait = true end
+    if not wait and s.type == "accept" then
+        for q in pairs(s.needQuests or {}) do
+            if waiting[q] then wait = true end
+        end
+        if not wait and s.needAny then
+            wait = true
+            for _, q in ipairs(s.needAny) do
+                if not waiting[q] and P.QuestState(q) > 0 then wait = false end
+            end
+        end
+    end
+    if wait then waiting[s.quest] = true end
+    return wait and true or false
 end
 
 -- Weekly guides (d.weekly): the checks made by hand last week are dropped
@@ -507,15 +557,19 @@ function P.Evaluate(d)
     local faction = UnitFactionGroup("player")
     local _, class = UnitClass("player")
     local inside = ns.GuideOrder and ns.GuideOrder.InDungeon(d)
-    local pending = false
+    local pending, back = false, nil
     for _, s in ipairs(d.steps) do
-        if s.phase and s.phase >= 2 and s.type == "turnin" and (s.quest or 0) > 0
+        if s.runTurnIn
             and (not s.faction or s.faction == faction) and (not s.class or s.class == class)
             and P.QuestState(s.quest) == 2 then
             pending = true
-            break
+            if s.nextTurnIn and (not back or s.phase < back) then back = s.phase end
         end
     end
+    -- out of the dungeon with finished quests: they are handed in first, the
+    -- quests left unfinished in there wait for the next run
+    if back and (inside or not LeftDungeon(d)) then back = nil end
+    local waiting = {}
     for _, s in ipairs(d.steps) do
       -- steps of the other faction or another class are never shown (they cannot
       -- be done); quests started by a random drop only once they are started
@@ -529,7 +583,10 @@ function P.Evaluate(d)
         local skipped
         if not s.done then
             if (s.optional or s.routeOptional) and not Started(s, manual) then skipped = true
-            elseif manual[s.uid] == nil and PhaseSkip(s, inside, pending) then skipped = true end
+            elseif manual[s.uid] == nil and (PhaseSkip(s, inside, pending)
+                or (back and WaitsNextRun(s, back, waiting))) then
+                skipped = true
+            end
         end
         s.skipped = skipped
         d.list[#d.list + 1] = s

@@ -5,16 +5,14 @@ ns.GuideOrder = R
 ----------------------------------------------------------------------
 -- Guide order. The guide files list their steps by kind (pre-quests,
 -- pick-ups, dungeon, turn-ins) and the quest updates add whole quests at
--- the end, so the raw list sends the player from one continent to the other
--- and back into the dungeon after the turn-ins. Here every dungeon guide is
--- put back in the order a player would follow:
---   phase 0  before the dungeon: pre-quests and pick-ups, zone by zone
+-- the end. Every dungeon guide is put back in the order a player would follow:
+--   phase 0  before the dungeon: pre-quests and pick-ups
 --   phase 1  in the dungeon: quest objectives in boss order
---   phase 2  after the dungeon: turn-ins and follow-ups, zone by zone
---   phase 3+ a second run (quests given inside the dungeon that send you
---            back in), and so on.
--- A step's phase comes from where it is done (world zone or inside the
--- dungeon) and from the steps it needs first (same quest, quest chain).
+--   phase 2  after the dungeon: turn-ins and follow-ups
+--   phase 3+ a second run (quests that can only be taken after the first one)
+-- The order itself is in Data\GuideRoutes.lua: computed offline with the real
+-- quest prerequisites, NPC positions and travel times (R.Route below). Guides
+-- without a computed order fall back on R.Organize's own sort: zone by zone.
 -- Quests owned by another guide (Data\GuidePlan.lua, "x") are left out;
 -- breadcrumbs, follow-ups and long attunement-like chains become optional:
 -- skipped until the player starts them.
@@ -91,6 +89,132 @@ local function Visible(s, faction, class)
     return (not s.faction or s.faction == faction) and (not s.class or s.class == class)
 end
 
+----------------------------------------------------------------------
+-- Computed order (Data\GuideRoutes.lua)
+----------------------------------------------------------------------
+local KIND = { a = "accept", t = "turnin", d = "do", k = "talk" }
+
+-- "a155.1" -> "accept:155:1" (step added by an update); "12" -> 12 (guide file)
+local function Uid(token)
+    local kind, q, n = token:match("^(%a)(%d+)%.(%d+)$")
+    if kind then return KIND[kind] .. ":" .. q .. ":" .. n end
+    return tonumber(token) or token
+end
+
+-- places the guide files do not have, or that are wrong on the Forever maps
+local function ApplyPlaces(route, src, faction)
+    if not route.at then return end
+    local byUid = {}
+    for _, s in ipairs(src) do byUid[s.uid] = s end
+    for token, p in pairs(route.at) do
+        local s = byUid[Uid(token)]
+        if p[faction] or p.Alliance or p.Horde then p = p[faction] end
+        if s and p then
+            s.map, s.x, s.y = p[1], p[2], p[3]
+            if #p > 3 then -- several camps, or a trainer in each capital
+                s.spots = {}
+                for i = 1, #p, 3 do s.spots[#s.spots + 1] = { map = p[i], x = p[i + 1], y = p[i + 2] } end
+            end
+        end
+    end
+end
+
+-- Puts d.steps in the computed order; returns false when the guide has none
+function R.Route(d, faction, class)
+    local route = ns.GUIDE_ROUTES and ns.GUIDE_ROUTES[d.key]
+    if not route or not route[faction] then return false end
+    local plan = (ns.GUIDE_PLAN and ns.GUIDE_PLAN[d.key]) or {}
+    local src = d.rawSteps
+    ApplyPlaces(route, src, faction)
+
+    local rank, phaseOf, n, phase = {}, {}, 0, 0
+    for token in route[faction]:gmatch("%S+") do
+        local p = token:match("^@(%d+)$")
+        if p then phase = tonumber(p)
+        else
+            local uid = Uid(token)
+            n = n + 1
+            rank[uid], phaseOf[uid] = n, phase
+        end
+    end
+
+    local groupOf = {}
+    for _, g in ipairs(route.opt or {}) do
+        for _, q in ipairs(g) do groupOf[q] = g end
+    end
+
+    local out, hidden, unknown = {}, {}, {}
+    for i, s in ipairs(src) do
+        s.order = i
+        s.phase, s.optGroup, s.routeOptional, s.needQuests, s.needAny = nil, nil, nil, nil, nil
+        if plan[s.quest] ~= "x" then
+            if not Visible(s, faction, class) then
+                hidden[#hidden + 1] = s
+            else
+                local g = groupOf[s.quest]
+                if g then s.routeOptional, s.optGroup = true, g end
+                local need = route.need and route.need[s.quest]
+                if need and s.type == "accept" then
+                    if need.all then
+                        s.needQuests = {}
+                        for _, q in ipairs(need.all) do s.needQuests[q] = true end
+                    end
+                    s.needAny = need.any
+                end
+                if rank[s.uid] then
+                    s.phase = phaseOf[s.uid]
+                    out[#out + 1] = s
+                else
+                    unknown[#unknown + 1] = s
+                end
+            end
+        end
+    end
+    table.sort(out, function(a, b) return rank[a.uid] < rank[b.uid] end)
+
+    -- steps added to a guide after its order was computed: after the previous
+    -- step of their quest, else at the end of the pick-ups / of the guide
+    for _, s in ipairs(unknown) do
+        local at
+        for i, o in ipairs(out) do
+            if o.quest == s.quest and (s.quest or 0) > 0 and (o.order < s.order or s.type == "turnin") then at = i end
+        end
+        if not at then
+            at = #out
+            if s.type == "accept" then
+                at = 0
+                for i, o in ipairs(out) do if o.phase == 0 then at = i end end
+            end
+        end
+        s.phase = out[at] and out[at].phase or 0
+        if s.type == "turnin" and s.phase % 2 == 1 and NpcMap(s.npcKey) ~= INSIDE then s.phase = s.phase + 1 end
+        table.insert(out, at + 1, s)
+    end
+
+    for _, s in ipairs(hidden) do out[#out + 1] = s end
+    d.steps = out
+    return true
+end
+
+-- Turn-ins that wait after a run: only quests with something to do inside
+-- (a quest finished in the world must not end the pick-ups)
+local function MarkRunTurnIns(d)
+    local inside, work = {}, {}
+    for _, s in ipairs(d.steps) do
+        if s.phase and s.phase % 2 == 1 and (s.quest or 0) > 0 then
+            inside[s.quest] = math.max(inside[s.quest] or 0, s.phase)
+            if s.type == "do" then work[s.quest] = true end
+        end
+    end
+    for _, s in ipairs(d.steps) do
+        local last = inside[s.quest]
+        s.runQuest = work[s.quest] -- has an objective in the dungeon
+        s.runTurnIn = s.type == "turnin" and s.phase and s.phase >= 2 and last and true or nil
+        -- to hand in right after the run that completes the quest
+        s.nextTurnIn = s.runTurnIn and s.phase == last + 1 or nil
+    end
+end
+
 function R.Organize(d)
     if d.overworld or d.attunement or d.raid or d.comingSoon or not d.steps or not d.steps[1] then return end
     local faction = UnitFactionGroup("player")
@@ -103,6 +227,7 @@ function R.Organize(d)
         d.rawSteps = {}
         for i, s in ipairs(d.steps) do d.rawSteps[i] = s end
     end
+    if R.Route(d, faction, class) then MarkRunTurnIns(d) return end
     local plan = (ns.GUIDE_PLAN and ns.GUIDE_PLAN[d.key]) or {}
     local src = d.rawSteps
 
@@ -308,6 +433,7 @@ function R.Organize(d)
 
     for _, s in ipairs(hidden) do out[#out + 1] = s end
     d.steps = out
+    MarkRunTurnIns(d)
 end
 
 -- The player is inside this guide's dungeon (wings sharing one instance count)

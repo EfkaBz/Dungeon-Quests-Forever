@@ -441,4 +441,6 @@ function Q:RefreshDetail(keepScroll)
     flow:Finish()
 end
 
+-- also used by UI\Modern
+Q.StateText, Q.LevelLine, Q.ClassIcons, Q.WhereText, Q.Entry = StateText, LevelLine, ClassIcons, WhereText, Entry
 J:AddPage("quests", Q)

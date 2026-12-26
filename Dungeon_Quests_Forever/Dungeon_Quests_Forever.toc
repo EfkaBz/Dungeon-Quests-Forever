@@ -4,7 +4,7 @@
 ## Title-frFR: Dungeon Quests (Forever)
 ## Notes-frFR: Suit toutes les quêtes et préquêtes de donjon, étape par étape, avec Dungeon Home (boss, butin, cartes)
 ## Author: Daeler
-## Version: 0.4.5
+## Version: 0.5.0
 ## Category: Daeler Addons
 ## X-Category: Quests
 ## IconTexture: Interface\AddOns\Dungeon_Quests_Forever\Media\icon_small
@@ -76,6 +76,7 @@ Guides\QuestChains.lua
 Guides\QuestUpdatesLaunch.lua
 Guides\QuestUpdates208.lua
 Guides\QuestUpdates041.lua
+Guides\QuestUpdates046.lua
 
 # Over World guides (world quests with unique rewards)
 Guides\Over World\10-60_NightWatchmansTorch.lua
@@ -105,6 +106,7 @@ Data\QuestRewards.lua
 Data\QuestUpdates.lua
 Data\QuestLevels.lua
 Data\GuidePlan.lua
+Data\GuideRoutes.lua
 Data\QuestData.lua
 Data\NpcData.lua
 Data\BossFacts.lua
@@ -180,3 +182,13 @@ Core\Group.lua
 Core\Automation.lua
 Core\LootLearn.lua
 UI\Options.lua
+
+# Default theme (new interface); without it the Classic theme above is used.
+# Options.lua must stay last: it tells Core that every file is there.
+UI\Modern\Kit.lua
+UI\Modern\Tracker.lua
+UI\Modern\Journal.lua
+UI\Modern\Home.lua
+UI\Modern\Quests.lua
+UI\Modern\Bosses.lua
+UI\Modern\Options.lua

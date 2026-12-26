@@ -422,4 +422,5 @@ function Home:Refresh()
     self.area:SetContentHeight(top + rows * (CARD_H + GAP) + SHADOW)
 end
 
+Home.LevelRange, Home.FirstLevel, Home.RecReason = LevelRange, FirstLevel, RecReason -- also used by UI\Modern
 J:AddPage("home", Home)

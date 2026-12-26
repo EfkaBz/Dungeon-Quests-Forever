@@ -757,9 +757,9 @@ ns:AddGuideSteps("SCHOLO", function() return {
             A(7667, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
             D(7667, L("Si vous voulez aider Sagorne Crestrider de la vallée de la Sagesse d'Orgrimmar, apportez-lui un Diamant d’Azeroth et un Diamant noir en parfait état.", "If you are interested in helping Sagorne Crestrider in Orgrimmar's Valley of Wisdom, bring him an Azerothian Diamond and a Pristine Black Diamond."), { faction = "Horde", ["class"] = "SHAMAN", map = 1454, x = 38.4, y = 36 }),
             T(7667, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
-            A(7668, "qu_sagorne_creststrider", { faction = "Horde" }),
-            D(7668, L("Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le. Ramenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar.", "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar."), { faction = "Horde" }),
-            T(7668, "qu_sagorne_creststrider", { faction = "Horde" }),
+            A(7668, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
+            D(7668, L("Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le. Ramenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar.", "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar."), { faction = "Horde", ["class"] = "SHAMAN" }),
+            T(7668, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
         } },
     },
 } end)

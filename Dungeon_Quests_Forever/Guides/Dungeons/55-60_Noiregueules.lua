@@ -7,14 +7,20 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- Blackmaw Hold (55-60) - WoW Forever, Azshara
 -- New Forever dungeon. Quests, chains, bosses and loot from
 -- DungeonJournal 2.0.4 (Wowhead Forever and players, Nov 2026).
--- NPC IDs are unknown (id = 0): the coordinates come from the journal.
+-- NPCs with id = 0 are unknown: their coordinates come from the journal. The others
+-- (givers, Ursolan) come from the Forever quest database.
 -- ===================================================================
 
 -- NPCs (map = uiMapID; forever = coordinates from DungeonJournal, kept as they are)
 N.ql_ekkal = { id = 0, name = "Ekkal", map = 1447, x = 41.8, y = 38.8, forever = true }
-N.ql_gatekeeper_rageroar = { id = 0, name = "Gatekeeper Rageroar" }
+N.ql_gatekeeper_rageroar = { id = 236573, name = "Gatekeeper Rageroar", map = 1447, x = 42.3, y = 20.1, forever = true }
 N.ql_jediga = { id = 0, name = "Jediga", map = 1447, x = 22.5, y = 51.4, forever = true }
-N.ql_lorekeeper_nok = { id = 0, name = "Lorekeeper Nok" }
+N.ql_lorekeeper_nok = { id = 249853, name = "Lorekeeper Nok", map = 1447, x = 41.3, y = 20.1, forever = true }
+N.ql_truesong = { id = 239822, name = "Commander Truesong", map = 1447, x = 11.8, y = 78.4, forever = true }
+N.ql_timear = { id = 31439, name = "Archmage Timear", map = 1416, x = 15.4, y = 74.1, forever = true }
+N.ql_muln = { id = 259118, name = "Muln Earthfury", map = 1412, x = 33.4, y = 22.6, forever = true }
+N.ql_unele = { id = 249855, name = "Unele", map = 1447, x = 43.2, y = 18.1, forever = true }
+N.ql_lasher = { id = 249717, name = "Flesh-Eating Lasher" } -- inside Blackmaw Hold
 
 ns:RegisterDungeon("NOIREG", function() return {
     name = L("Repaire des Noiregueules", "Blackmaw Hold"),
@@ -42,18 +48,18 @@ ns:RegisterDungeon("NOIREG", function() return {
         A(92346, "ql_jediga", { faction = "Horde" }),
         T(92346, "nara", { faction = "Horde" }),
         A(92343, "nara", { faction = "Horde" }),
-        A(92345, nil, { faction = "Alliance", text = L("Southern Azshara (giver not known yet)", "Southern Azshara (giver not known yet)") }),
+        A(92345, "ql_truesong", { faction = "Alliance" }),
         T(92345, "mathrengyl", { faction = "Alliance" }),
         A(92344, "mathrengyl", { faction = "Alliance" }),
-        A(97173, nil, { faction = "Alliance", text = L("Not known yet (probably a mage in Dalaran)", "Not known yet (probably a mage in Dalaran)") }),
-        A(97198, nil, { faction = "Horde", text = L("Not known yet (perhaps Alaana Stormwalker, Mulgore)", "Not known yet (perhaps Alaana Stormwalker, Mulgore)") }),
+        A(97173, "ql_timear", { faction = "Alliance" }),
+        A(97198, "ql_muln", { faction = "Horde" }),
         A(92069, "qu_ogtinc"),
         A(92070, nil, { onlyIfStarted = true, text = L("Item start: Feathered Charm Necklace, looted in Blackmaw Hold", "Item start: Feathered Charm Necklace, looted in Blackmaw Hold") }),
         A(97327, "ql_ekkal"),
-        A(92066, "ql_lorekeeper_nok", { text = L("Lorekeeper Nok, Ursolan (probably; he takes the totems)", "Lorekeeper Nok, Ursolan (probably; he takes the totems)") }),
-        A(92065, "ql_gatekeeper_rageroar", { text = L("Gatekeeper Rageroar, Ursolan (probably; he takes the head)", "Gatekeeper Rageroar, Ursolan (probably; he takes the head)") }),
+        A(92066, "ql_lorekeeper_nok"),
+        A(92065, "ql_gatekeeper_rageroar"),
         A(96246, "ql_ekkal"),
-        A(92067, nil, { text = L("Not known yet", "Not known yet") }),
+        A(92067, "ql_lasher"),
         -- Inside the dungeon
         D(92343, L("Collect 10 Nordrassil Root Caps in Blackmaw Hold.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Horde" }),
         D(92344, L("Collect 10 Nordrassil Root Caps in Blackmaw Hold.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Alliance" }),
@@ -68,14 +74,14 @@ ns:RegisterDungeon("NOIREG", function() return {
         -- Turn-ins
         T(92343, "nara", { faction = "Horde" }),
         T(92344, "mathrengyl", { faction = "Alliance" }),
-        T(97173, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
-        T(97198, nil, { faction = "Horde", text = L("Not known yet", "Not known yet") }),
+        T(97173, "ql_timear", { faction = "Alliance" }),
+        T(97198, "ql_muln", { faction = "Horde" }),
         T(92069, "qu_ogtinc"),
-        T(92070, nil, { text = L("The necklace's original Blackmaw owner (location not yet confirmed)", "The necklace's original Blackmaw owner (location not yet confirmed)") }),
+        T(92070, "ql_unele"),
         T(97327, "ql_ekkal"),
-        T(92066, "ql_lorekeeper_nok", { text = L("Lorekeeper Nok, Ursolan", "Lorekeeper Nok, Ursolan") }),
-        T(92065, "ql_gatekeeper_rageroar", { text = L("Gatekeeper Rageroar, Ursolan", "Gatekeeper Rageroar, Ursolan") }),
+        T(92066, "ql_lorekeeper_nok"),
+        T(92065, "ql_gatekeeper_rageroar"),
         T(96246, "ql_ekkal"),
-        T(92067, nil, { text = L("Not known yet", "Not known yet") }),
+        T(92067, "ql_lasher"),
     },
 } end)

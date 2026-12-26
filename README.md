@@ -40,7 +40,7 @@ Dungeon Quests tracks every dungeon quest and pre-quest step by step, with an ar
 - **Group preparation:** see which members lack your guide quests and share them all in one click.
 - **Recommended for you:** Dungeon Home suggests the dungeons worth a run now (quests to turn in, in progress, to pick up, your level).
 - **Optional automation:** accept and turn in guide quests, pick the reward with the highest vendor price, take flight paths and skip single-option gossip. Hold Shift while talking to an NPC to turn it all off.
-- **Six themes:** Midnight, Dark, Horde, Alliance, Gold/Black and Blizzard, with adjustable scale and opacity.
+- **Two interfaces:** the new default theme, or the Classic one with six styles: Midnight, Dark, Horde, Alliance, Gold/Black and Blizzard, with adjustable scale and opacity.
 - **Ten languages:** English, French, German, Spanish, Italian, Portuguese, Russian, Korean, Simplified Chinese and Traditional Chinese. Guide texts that are not translated yet stay in English.
 
 ### Screenshots
@@ -140,7 +140,7 @@ Dungeon Quests suit toutes les quêtes et préquêtes de donjon, étape par éta
 - **Préparation de groupe :** voyez quels membres n'ont pas les quêtes de votre guide et partagez-les toutes en un clic.
 - **Recommandé pour toi :** Dungeon Home propose les donjons à faire maintenant (quêtes à rendre, en cours, à prendre, votre niveau).
 - **Automatisation au choix :** accepter et rendre les quêtes des guides, choisir la récompense qui se revend le plus cher, prendre les vols et passer les dialogues à une seule option. Maintenez Maj en parlant à un PNJ pour tout désactiver.
-- **Six thèmes :** Bleu nuit, Sombre, Horde, Alliance, Or/Noir et Blizzard, avec taille et opacité réglables.
+- **Deux interfaces :** le nouveau thème par défaut, ou le thème Classique et ses six styles : Bleu nuit, Sombre, Horde, Alliance, Or/Noir et Blizzard, avec taille et opacité réglables.
 - **Dix langues :** anglais, français, allemand, espagnol, italien, portugais, russe, coréen, chinois simplifié et chinois traditionnel. Les textes des guides pas encore traduits restent en anglais.
 
 ### Captures

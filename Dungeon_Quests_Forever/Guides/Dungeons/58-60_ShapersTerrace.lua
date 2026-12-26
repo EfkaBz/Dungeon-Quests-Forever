@@ -7,10 +7,13 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- Shaper's Terrace (58-60) - WoW Forever, Un'Goro Crater
 -- New Forever dungeon. Quests, chains, bosses and loot from
 -- DungeonJournal 2.0.4 (Wowhead Forever and players, Nov 2026).
--- NPC IDs are unknown (id = 0): the coordinates come from the journal.
+-- NPCs with id = 0 are not known yet: their coordinates come from the journal.
 -- ===================================================================
 
 -- NPCs (map = uiMapID; forever = coordinates from DungeonJournal, kept as they are)
+N.ql_fuely = { id = 10136, name = "Chemist Fuely", map = 1458, x = 47.5, y = 73.4, forever = true }
+N.ql_faranell = { id = 2055, name = "Master Apothecary Faranell", map = 1458, x = 48.8, y = 69.3, forever = true }
+N.ql_thorius = { id = 8256, name = "Curator Thorius", map = 1455, x = 71.5, y = 15.7, forever = true }
 N.ql_mayena_earthseeker = { id = 0, name = "Mayena Earthseeker", map = 1412, x = 34.8, y = 22.2, forever = true }
 
 ns:RegisterDungeon("SHAPER", function() return {
@@ -30,11 +33,11 @@ ns:RegisterDungeon("SHAPER", function() return {
     steps = {
         -- Quests to pick up before the dungeon (and their pre-quests)
         A(95928, "ql_mayena_earthseeker", { faction = "Horde" }),
-        A(97049, nil, { faction = "Horde", text = L("Not known yet", "Not known yet") }),
-        A(95926, nil, { faction = "Horde", text = L("Not known yet", "Not known yet") }),
-        A(95924, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
-        A(95925, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
-        A(95790, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
+        A(97049, "ql_fuely", { faction = "Horde" }),
+        A(95926, "ql_faranell", { faction = "Horde" }),
+        A(95924, "ql_thorius", { faction = "Alliance" }),
+        A(95925, "ql_thorius", { faction = "Alliance" }),
+        A(95790, "ql_thorius", { faction = "Alliance" }),
         -- Inside the dungeon
         D(95928, L("Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace.", "Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace."), { faction = "Horde" }),
         D(97049, L("Gather 8 Seeping Slime Essence in the Shaper's Terrace.", "Gather 8 Seeping Slime Essence in the Shaper's Terrace."), { faction = "Horde" }),
@@ -44,10 +47,10 @@ ns:RegisterDungeon("SHAPER", function() return {
         D(95790, L("Collect 15 Partially Digested Journal Pages in Shaper's Terrace.", "Collect 15 Partially Digested Journal Pages in Shaper's Terrace."), { faction = "Alliance" }),
         -- Turn-ins
         T(95928, "ql_mayena_earthseeker", { faction = "Horde" }),
-        T(97049, nil, { faction = "Horde", text = L("Not known yet", "Not known yet") }),
-        T(95926, nil, { faction = "Horde", text = L("Not known yet", "Not known yet") }),
-        T(95924, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
-        T(95925, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
-        T(95790, nil, { faction = "Alliance", text = L("Not known yet", "Not known yet") }),
+        T(97049, "ql_fuely", { faction = "Horde" }),
+        T(95926, "ql_faranell", { faction = "Horde" }),
+        T(95924, "ql_thorius", { faction = "Alliance" }),
+        T(95925, "ql_thorius", { faction = "Alliance" }),
+        T(95790, "ql_thorius", { faction = "Alliance" }),
     },
 } end)

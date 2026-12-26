@@ -157,6 +157,7 @@ local function Selector(card, label, values, get, set, tip)
 end
 
 local function Button(parent, text, w)
+    if ns.MODERN then return ns.Modern.Button(parent, text, w or 150, 26) end
     local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
     b:SetSize(w or 150, 24)
     b:SetText(text)
@@ -344,6 +345,16 @@ function O:Init()
                  "Dungeon Quests Forever: reload the UI to apply the theme?"),
         button1 = ACCEPT, button2 = CANCEL,
         OnAccept = ReloadUI,
+        timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
+    }
+    -- new interface / Classic theme (ns.SetUITheme): data = chosen theme
+    StaticPopupDialogs.DQF_UITHEME = {
+        text = StaticPopupDialogs.DQF_RELOAD_THEME.text,
+        button1 = ACCEPT, button2 = CANCEL,
+        OnAccept = function(_, data)
+            DQF_DB.uiTheme = data
+            ReloadUI()
+        end,
         timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
     }
     StaticPopupDialogs.DQF_RESET = {

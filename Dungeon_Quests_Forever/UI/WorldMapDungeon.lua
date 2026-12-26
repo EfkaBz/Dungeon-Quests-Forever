@@ -25,6 +25,7 @@ local function GetPin(canvas, i)
         p.ring:SetPoint("TOPLEFT", -3, 3); p.ring:SetPoint("BOTTOMRIGHT", 3, -3)
         p.ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
         p.ring:SetTexCoord(0, 0.6, 0, 0.6)
+        if ns.MODERN then ns.Modern.PinRing(p.ring) end
         p:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
         p:SetScript("OnEnter", function(s)
             GameTooltip:SetOwner(s, "ANCHOR_RIGHT")

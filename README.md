@@ -49,17 +49,22 @@ Dungeon Quests tracks every dungeon quest and pre-quest step by step, with an ar
 
 <img src=".github/illustrations/1_dungeon_home.jpg" alt="Dungeon Home">
 
+**Recommended dungeons**
+
+<img src=".github/illustrations/2_recommended.jpg" alt="Recommended dungeons">
+
 **Step tracker**
 
-<img src=".github/illustrations/2_step_tracker.jpg" alt="Step tracker">
+<img src=".github/illustrations/3_step_tracker.jpg" alt="Step tracker">
 
-**World guides**
+**Raid attunements**
 
-<img src=".github/illustrations/3_over_world.jpg" alt="World guides">
+<img src=".github/illustrations/4_attunements.jpg" alt="Raid attunements">
 
-**Options**
+**Two themes**
 
-<img src=".github/illustrations/4_options.jpg" alt="Options">
+<img src=".github/illustrations/5_two_themes.jpg" alt="Two themes">
+
 ### Installation
 
 Copy the `Dungeon_Quests_Forever` folder into `Interface\AddOns`, then restart the game or reload your interface.
@@ -149,17 +154,22 @@ Dungeon Quests suit toutes les quêtes et préquêtes de donjon, étape par éta
 
 <img src=".github/illustrations/1_dungeon_home.jpg" alt="Dungeon Home">
 
+**Donjons recommandés**
+
+<img src=".github/illustrations/2_recommended.jpg" alt="Donjons recommandés">
+
 **Suivi des étapes**
 
-<img src=".github/illustrations/2_step_tracker.jpg" alt="Suivi des étapes">
+<img src=".github/illustrations/3_step_tracker.jpg" alt="Suivi des étapes">
 
-**Guides du monde**
+**Accès aux raids**
 
-<img src=".github/illustrations/3_over_world.jpg" alt="Guides du monde">
+<img src=".github/illustrations/4_attunements.jpg" alt="Accès aux raids">
 
-**Options**
+**Deux thèmes**
 
-<img src=".github/illustrations/4_options.jpg" alt="Options">
+<img src=".github/illustrations/5_two_themes.jpg" alt="Deux thèmes">
+
 ### Installation
 
 Copiez le dossier `Dungeon_Quests_Forever` dans `Interface\AddOns`, puis redémarrez le jeu ou rechargez l'interface.

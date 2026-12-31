@@ -1,5 +1,5 @@
 local ADDON, ns = ...
-ns.VERSION = "0.5.2"
+ns.VERSION = "0.5.3"
 ns.dungeons, ns.dungeonOrder, ns.NPCS = {}, {}, {}
 -- Language functions (ns.L, ns.Lang, ns.IsFR...) live in Core\Locale.lua.
 -- Saved variables are only available after ADDON_LOADED, so every text
@@ -805,6 +805,7 @@ SlashCmdList.DQF = function(msg)
         end
     elseif msg == "arrow" or msg == "fleche" then ns.Arrow:Toggle()
     elseif msg == "options" or msg == "config" then ns.Options:Toggle()
+    elseif msg == "bug" then ns.ReportBug()
     elseif msg == "scan" then ns.Progress.Scan(true)
     elseif msg == "next" then ns.NextStep()
     elseif msg == "prev" then ns.PrevStep()

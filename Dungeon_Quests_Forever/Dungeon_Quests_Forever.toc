@@ -4,7 +4,7 @@
 ## Title-frFR: Dungeon Quests (Forever)
 ## Notes-frFR: Suit toutes les quêtes et préquêtes de donjon, étape par étape, avec Dungeon Home (boss, butin, cartes)
 ## Author: Daeler
-## Version: 0.5.2
+## Version: 0.5.3
 ## Category: Daeler Addons
 ## X-Category: Quests
 ## IconTexture: Interface\AddOns\Dungeon_Quests_Forever\Media\icon_small
@@ -165,6 +165,7 @@ UI\Items.lua
 
 # Dungeon journal (big window)
 UI\Journal\Widgets.lua
+UI\Bug.lua
 UI\Journal\Journal.lua
 UI\Journal\Home.lua
 UI\Journal\Quests.lua

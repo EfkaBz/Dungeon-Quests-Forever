@@ -225,8 +225,10 @@ local function BuildTop(f)
     top.theme = M.Dropdown(top, 120, 26, "palette", ns.UIThemeItems,
         function() return L("Thème de l'addon (recharge l'interface)", "Addon theme (reloads the UI)") end)
     top.theme:SetPoint("RIGHT", top.lang, "LEFT", -8, 0)
+    top.bug = ns.BugButton(top)
+    top.bug:SetPoint("RIGHT", top.theme, "LEFT", -8, 0)
     top.search = SearchBox(top)
-    top.search:SetPoint("RIGHT", top.theme, "LEFT", -10, 0)
+    top.search:SetPoint("RIGHT", top.bug, "LEFT", -10, 0)
     return top
 end
 

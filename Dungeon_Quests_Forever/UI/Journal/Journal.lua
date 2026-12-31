@@ -161,6 +161,8 @@ function J:Build()
         function() return L("Thème de l'addon (recharge l'interface)", "Addon theme (reloads the UI)") end)
     top.theme:SetPoint("RIGHT", top.lang, "LEFT", -6, 0)
     top.theme:FitText(20)
+    top.bug = ns.BugButton(top)
+    top.bug:SetPoint("RIGHT", top.theme, "LEFT", -6, 0)
     self.top = top
 
     -- Dungeon header: art, name, levels, actions, tabs

@@ -11,14 +11,14 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- ===================================================================
 
 -- NPCs (map = uiMapID; forever = coordinates from DungeonJournal, kept as they are)
-N.ql_abra_cadabra = { id = 0, name = "Abra Cadabra", map = 1416, x = 13.2, y = 69.6, forever = true }
-N.ql_archmage_timear = { id = 0, name = "Archmage Timear", map = 1416, x = 15.4, y = 74.0, forever = true }
-N.ql_brother_nimetz = { id = 0, name = "Brother Nimetz", map = 1434, x = 37.8, y = 3.6, forever = true }
-N.ql_commander_aggro_gosh = { id = 0, name = "Commander Aggro'gosh", map = 1434, x = 32.2, y = 28.8, forever = true }
-N.ql_kin_weelay = { id = 0, name = "Kin'weelay", map = 1434, x = 32.3, y = 27.7, forever = true }
-N.ql_loremaster_dibbs = { id = 0, name = "Loremaster Dibbs", map = 1424, x = 50.6, y = 57.1, forever = true }
-N.ql_mazu_kon = { id = 0, name = "Mazu'kon", map = 1412, x = 32.5, y = 20.6, forever = true }
-N.ql_sergeant_yohwa = { id = 0, name = "Sergeant Yohwa", map = 1434, x = 38.0, y = 3.4, forever = true }
+N.ql_abra_cadabra = { id = 252019, name = "Abra Cadabra", map = 1416, x = 12.0, y = 70.5, forever = true }
+N.ql_archmage_timear = { id = 31439, name = "Archmage Timear", map = 1416, x = 15.4, y = 74.0, forever = true }
+N.ql_brother_nimetz = { id = 739, name = "Brother Nimetz", map = 1434, x = 37.8, y = 3.6, forever = true }
+N.ql_commander_aggro_gosh = { id = 2464, name = "Commander Aggro'gosh", map = 1434, x = 32.2, y = 28.8, forever = true }
+N.ql_kin_weelay = { id = 2519, name = "Kin'weelay", map = 1434, x = 32.3, y = 27.7, forever = true }
+N.ql_loremaster_dibbs = { id = 2277, name = "Loremaster Dibbs", map = 1424, x = 50.6, y = 57.1, forever = true }
+N.ql_mazu_kon = { id = 264074, name = "Mazu'kon", map = 1412, x = 32.5, y = 20.6, forever = true }
+N.ql_sergeant_yohwa = { id = 733, name = "Sergeant Yohwa", map = 1434, x = 38.0, y = 3.4, forever = true }
 
 ns:RegisterDungeon("SUNKEN", function() return {
     name = L("La cité Submergée", "The Drowned City"),

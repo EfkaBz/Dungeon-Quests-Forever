@@ -11,8 +11,8 @@ local Accept, TurnIn, Do = ns.Accept, ns.TurnIn, ns.Do
 -- Eastern Plaguelands points converted to the Forever map. To verify in game.
 -- ===================================================================
 
-N.n16013 = N.n16013 or { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
-N.n16012 = N.n16012 or { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16013 = N.n16013 or { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16012 = N.n16012 or { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n16016 = N.n16016 or { id = 16016, name = "Anthion Harmon", map = 1423, x = 26.1, y = 11.3 }
 N.n16031 = N.n16031 or { id = 16031, name = "Ysida Harmon" }
 N.n16032 = N.n16032 or { id = 16032, name = "Falrin Treeshaper" }

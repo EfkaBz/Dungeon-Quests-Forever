@@ -11,9 +11,9 @@ local A, T, K, D = ns.Accept, ns.TurnIn, ns.Talk, ns.Do
 -- Wing assignment: Immol'thar, Prince Tortheldrin, the Shen'dralar library.
 -- ===================================================================
 
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16016 = { id = 16016, name = "Anthion Harmon", map = 1423, x = 26.1, y = 11.3 }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n16031 = { id = 16031, name = "Ysida Harmon" }
 N.n14358 = { id = 14358, name = "Shen'dralar Ancient" }
 N.n14373 = { id = 14373, name = "Sage Korolusk", map = 1444, x = 75.2, y = 43.8 }
@@ -67,7 +67,7 @@ ns:RegisterDungeon("DMW", function() return {
         A(8946, "n16031"),
         T(8946, "n16016"),
         A(8947, "n16016"),
-        D(8947, L("Remettre 3 Barres de sombre fer, 20 Cuirs enchantés, 3 Etoffes lunaires et 4 Peaux robustes traitées à Anth...", "Bring 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides to Anthion Harmon in the...")),
+        D(8947, L("Remettre 3 barres de sombrefer, 20 cuirs enchantés, 3 étoffes lunaires et 4 peaux robustes traitées à Anthion Harmon.", "Bring 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides to Anthion Harmon.")),
         T(8947, "n16016"),
         -- Accept the dungeon quests
         A(7461, "n14358"),
@@ -76,7 +76,7 @@ ns:RegisterDungeon("DMW", function() return {
         A(7507, nil, { onlyIfStarted = true, text = L("Objet de quête : Le guide de Nostro du tueur de dragons", "Quest item: Foror's Compendium of Dragon Slaying") }),
         A(8948, "n16016"),
         -- Inside the dungeon
-        D(7461, L("Vous devez détruire les gardiens qui protègent les 5 Pylônes qui alimentent la Prison d’Immol’thar. Une foi...", "You must destroy the guardians surrounding the 5 Pylons that power the Prison of Immol'thar. Once the Pylon..."), { targets = { "n11496", "n11486" } }),
+        D(7461, L("Détruire les gardiens des 5 pylônes, tuer Immol'thar dans sa prison, puis affronter le prince Tortheldrin dans l'Athenaeum.", "Destroy the guardians of the 5 pylons, slay Immol'thar in his prison, then confront Prince Tortheldrin in the Athenaeum."), { targets = { "n11496", "n11486" } }),
         -- Turn-ins
         T(7461, "n14358"),
         T(7481, "n14373", { faction = "Horde" }),
@@ -91,10 +91,10 @@ ns:RegisterDungeon("DMW", function() return {
         A(7877, "n14358", { faction = "Horde" }),
         T(7877, nil, { text = L("Objet : Trésor des Shen'dralar", "Object: Treasure of the Shen'dralar"), faction = "Horde" }),
         A(8949, "n16032"),
-        D(8949, L("Collecter 25 Perles de guerre ogres à l’intérieur de Hache-Tripes ou du Pic Rochenoire, puis revenir voir F...", "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper ins..."), { targets = { "n9196", "n9197", "n9198", "n9199" } }),
+        D(8949, L("Collecter 25 perles de guerre ogres (Hache-tripes ou pic Rochenoire) pour Falrin Sculpteflore, à l'Athenaeum de Hache-tripes.", "Collect 25 Ogre Warbeads (Dire Maul or Blackrock Spire) for Falrin Treeshaper in the Athenaeum of Dire Maul."), { targets = { "n9196", "n9197", "n9198", "n9199" } }),
         T(8949, "n16032"),
         A(8950, "n16032"),
-        D(8950, L("Apportez les choses suivantes à Falrin Sculpteflore dans Hache-Tripes : 1 Essence de spectre railleur, 4 Ru...", "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 ..."), { targets = { "n11470", "n11471", "n11472", "n11473", "n10477", "n10502" } }),
+        D(8950, L("Apporter 1 essence de spectre railleur, 4 runes ténébreuses et 8 gros éclats brillants à Falrin Sculpteflore, dans Hache-tripes.", "Bring 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards to Falrin Treeshaper in Dire Maul."), { targets = { "n11470", "n11471", "n11472", "n11473", "n10477", "n10502" } }),
         T(8950, "n16032"),
     },
 } end)

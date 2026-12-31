@@ -8,7 +8,7 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- Jereman (inside, after Bandalar) gives a chain of three quests.
 -- Source: DungeonJournal 3.0.12 (QUEST_PREREQ_CHAINS / DETAILS).
 -- ===================================================================
-N.hs_jereman  = { id = 0, name = "Jereman" } -- inside the raid, after Bandalar
+N.hs_jereman  = { id = 278025, name = "Jereman" } -- inside the raid, after Bandalar
 N.hs_wildking = { id = 256409, name = "The Wild King", enemy = true, boss = true }
 
 ns:RegisterDungeon("RAID_HYJAL", function() return {

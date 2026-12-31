@@ -32,9 +32,9 @@ N.n8565 = { id = 8565, name = "Pathstrider", map = 1423, x = 47.6, y = 13.3 }
 N.n8564 = { id = 8564, name = "Ranger", map = 1423, x = 45.6, y = 12.7 }
 N.n8563 = { id = 8563, name = "Woodsman", map = 1423, x = 47.9, y = 13.3 }
 N.n11897 = { id = 11897, name = "Duskwing", map = 1423, x = 26.1, y = 59.9 }
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16016 = { id = 16016, name = "Anthion Harmon", map = 1423, x = 26.1, y = 11.3 }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n16033 = { id = 16033, name = "Bodley" }
 N.n9017 = { id = 9017, name = "Lord Incendius" }
 N.n9816 = { id = 9816, name = "Pyroguard Emberseer" }
@@ -65,7 +65,7 @@ N.n10381 = { id = 10381, name = "Ravaged Cadaver" }
 N.n10382 = { id = 10382, name = "Mangled Cadaver" }
 N.n10405 = { id = 10405, name = "Plague Ghoul" }
 N.n10406 = { id = 10406, name = "Ghoul Ravener" }
-N.n11058 = { id = 11058, name = "Fras Siabi" }
+N.n11058 = { id = 11058, name = "Ezra Grimm" }
 N.n10811 = { id = 10811, name = "Archivist Galford" }
 N.n11122 = { id = 11122, name = "Restless Soul" }
 N.n10439 = { id = 10439, name = "Ramstein the Gorger" }
@@ -130,43 +130,43 @@ ns:RegisterDungeon("STRAT", function() return {
         A(5281, "n11038"),
         T(5281, "n11140"),
         A(5382, "n11216"),
-        D(5382, L("Trouver le docteur Theolen Krastinov à l’intérieur de la Scholomance. Le tuer, puis brûler le Cadavre d’Eva...", "Find Doctor Theolen Krastinov inside the Scholomance. Destroy him, then burn the Remains of Eva Sarkhoff an..."), { targets = { "n11261" } }),
+        D(5382, L("Tuer le docteur Theolen Krastinov, puis brûler les restes d'Eva Sarkhoff et de Lucien Sarkhoff.", "Slay Doctor Theolen Krastinov, then burn the Remains of Eva Sarkhoff and of Lucien Sarkhoff."), { targets = { "n11261" } }),
         T(5382, "n11216"),
         A(5515, "n11216"),
-        D(5515, L("Trouver Jandice Barov dans Scholomance et la tuer. Sur son cadavre, récupérer le Sac des horreurs de Krasti...", "Locate Jandice Barov in the Scholomance and destroy her. From her corpse recover Krastinov's Bag of Horrors..."), { targets = { "n10503" } }),
+        D(5515, L("Tuer Jandice Barov et prendre le Sac des horreurs de Krastinov sur son cadavre.", "Slay Jandice Barov and take Krastinov's Bag of Horrors from her corpse."), { targets = { "n10503" } }),
         T(5515, "n11216"),
         A(5384, "n11216"),
-        D(5384, L("Revenir à Scholomance avec le Sang des innocents. Trouver le porche et placer le Sang des innocents dans le...", "Return to the Scholomance with the Blood of Innocents. Find the porch and place the Blood of Innocents in t..."), { targets = { "n10506" } }),
+        D(5384, L("Placer le Sang des innocents dans le brasero du porche pour invoquer Kirtonos, puis le tuer.", "Place the Blood of Innocents in the brazier of the porch to summon Kirtonos, then slay him."), { targets = { "n10506" } }),
         T(5384, "n11216"),
         A(5461, "n11286"),
-        D(5461, L("Voyager jusqu’aux hautes-terres d'Arathi, et aller aux ruines de Stromgarde. Fouiller Stromgarde pour trouv...", "Travel to the Arathi Highlands, to the ruins of Stromgarde. Search Stromgarde for a Keepsake of Remembrance...")),
+        D(5461, L("Chercher un Souvenir de mémoire dans les ruines de Stromgarde (hautes-terres d'Arathi) et le rapporter au magistrat Marduke.", "Search the ruins of Stromgarde (Arathi Highlands) for a Keepsake of Remembrance and bring it to Magistrate Marduke.")),
         T(5461, "n11286"),
         A(5462, "n11286"),
         T(5462, "n11036"),
         A(5542, "n1855"),
-        D(5542, L("Tuer 20 Chiens pestiférés chétifs, 5 Chiens pestiférés et 5 Chiens pestiférés frénétiques. Retourner voir T...", "Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds. Return to Tirion Fordring when the t..."), { targets = { "n8596", "n8597", "n8598" } }),
+        D(5542, L("Tuer 20 Chiens pestiférés chétifs, 5 Chiens pestiférés et 5 Chiens pestiférés frénétiques, puis retourner voir Tirion Fordring.", "Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds, then return to Tirion Fordring."), { targets = { "n8596", "n8597", "n8598" } }),
         T(5542, "n1855"),
         A(5543, "n1855"),
         D(5543, L("Tuer 30 Chauves-souris pestiférées, puis retourner voir Tirion Fordring.", "Slay 30 Plaguebats and return to Tirion Fordring."), { targets = { "n8600" } }),
         T(5543, "n1855"),
         A(5544, "n1855"),
-        D(5544, L("Chercher les Larves putrides et les Dévoreurs de la région. Les tuer et récupérer leur viande. Retourner vo...", "Seek out the Carrion Grubs and Devourers of the region. Slay them and harvest their meat. Return to Tirion ..."), { targets = { "n8603", "n8605" } }),
+        D(5544, L("Récupérer 15 tranches de viande de ver sur les larves putrides et les dévoreurs, puis retourner voir Tirion Fordring.", "Collect 15 Slabs of Carrion Worm Meat from the carrion grubs and devourers, then return to Tirion Fordring."), { targets = { "n8603", "n8605" } }),
         T(5544, "n1855"),
         A(5742, "n1855"),
         T(5742, "n1855"),
         A(5781, "n1855"),
-        D(5781, L("Aller au caveau de Zaeldarr - situé dans la section la plus au sud des Maleterres de l’est - et récupérer l...", "Travel to the Undercroft - at the southernmost section of the Eastern Plaguelands - and recover Taelan's Ha..."), { targets = { "n11886" } }),
+        D(5781, L("Récupérer le marteau de Taelan dans le caveau, tout au sud des Maleterres de l'est, puis retourner voir Tirion Fordring.", "Recover Taelan's Hammer in the Undercroft, at the southern end of the Eastern Plaguelands, then return to Tirion Fordring."), { targets = { "n11886" } }),
         T(5781, "n1855"),
         A(5845, "n1855"),
-        D(5845, L("Se rendre à Valnord, dans la région nord-est des Maleterres de l’est, et récupérer le Symbole de l’honneur ...", "Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost ...")),
+        D(5845, L("Récupérer le Symbole de l'honneur perdu à Valnord (nord-est des Maleterres de l'est), puis retourner voir Tirion Fordring.", "Recover the Symbol of Lost Honor in Northdale (north-east of the Eastern Plaguelands), then return to Tirion Fordring.")),
         T(5845, "n1855"),
         A(5846, "n1855"),
         T(5846, "n11936"),
         A(6133, "n11878", { faction = "Horde" }),
-        D(6133, L("Aller vers la frontière nord des Maleterres de l’est et récupérer le Registre de Quel'Thalas. L’objet se tr...", "Travel to the northern borders of the Eastern Plaguelands and recover the Quel'Thalas Registry. The item is..."), { faction = "Horde", targets = { "n8565", "n8564", "n8563" } }),
+        D(6133, L("Récupérer le registre de Quel'Thalas dans le pavillon de Quel'Lithien, et tuer 8 forestiers, 8 éclaireurs et 8 sylvains.", "Recover the Quel'Thalas Registry in the Quel'Lithien lodge, and slay 8 Rangers, 8 Pathstriders and 8 Woodsmen."), { faction = "Horde", targets = { "n8565", "n8564", "n8563" } }),
         T(6133, "n11878", { faction = "Horde" }),
         A(6135, "n11878", { faction = "Horde" }),
-        D(6135, L("Trouver Crépuscaile et la tuer. Récupérer une Touffe de fourrure de Crépuscaile sur son cadavre, puis l’app...", "Find Duskwing and slay him. From the corpse, recover a Patch of Duskwing's Fur and return it to Nathanos Bl..."), { faction = "Horde", targets = { "n11897" } }),
+        D(6135, L("Tuer Crépuscaile, au nord de la ferme des Marris, et rapporter une touffe de sa fourrure à Nathanos Blightcaller.", "Slay Duskwing, north of Marris Stead, and bring a Patch of Duskwing's Fur to Nathanos Blightcaller."), { faction = "Horde", targets = { "n11897" } }),
         T(6135, "n11878", { faction = "Horde" }),
         A(8929, "n16013", { faction = "Alliance" }),
         T(8929, "n16016", { faction = "Alliance" }),
@@ -177,7 +177,7 @@ ns:RegisterDungeon("STRAT", function() return {
         A(9032, "n16012", { faction = "Horde" }),
         T(9032, "n16033", { faction = "Horde" }),
         A(8961, "n16033"),
-        D(8961, L("Récupérez l’Incendicite d’Incendius, la Braise du prophète ardent sur le pyrogarde Prophète ardent et les C...", "Gather the Incendicite of Incendius, the Ember of Emberseer and the Cinder of Cynders, along with a Hallowe..."), { targets = { "n9017", "n9816", "n15206" } }),
+        D(8961, L("Récupérer l'incendicite d'Incendius (Profondeurs de Rochenoire), la braise de Prophète ardent (sommet du pic Rochenoire), les cendres d'Asharell (Steppes ardentes, 72.3 68.3) et un brasero béni pour Bodley.", "Gather the Incendicite of Incendius (Blackrock Depths), the Ember of Emberseer (Upper Blackrock Spire), the Ash of Asharell (Burning Steppes, 72.3 68.3) and a Hallowed Brazier for Bodley."), { targets = { "n9017", "n9816" } }),
         T(8961, "n16033"),
         A(8962, "n16033"),
         D(8962, L("Procurez-vous des Restes druidiques et rapportez-les à Bodley, à l’intérieur du mont Rochenoire.", "Acquire Druidical Remains and return them to Bodley inside Blackrock Mountain."), { targets = { "n11730", "n11731", "n11732", "n11733" } }),
@@ -192,13 +192,13 @@ ns:RegisterDungeon("STRAT", function() return {
         D(8965, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8965, "n16033"),
         A(8966, "n16033"),
-        D(8966, L("Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez vo...", "Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him. Return to Bodley insi..."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
+        D(8966, L("Utiliser le Brasero de signal pour invoquer Mor Sabot-gris et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Mor Grayhoof and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
         T(8966, "n16033"),
         A(8967, "n16033"),
-        D(8967, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
+        D(8967, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the amulet and the brazier back to Bodley."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
         T(8967, "n16033"),
         A(8969, "n16033"),
-        D(8969, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
+        D(8969, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
         T(8969, "n16033"),
         A(8970, "n16033"),
         D(8970, L("Récupérez 20 Varechs de sang sur les nagas Strashaz, puis retournez voir Bodley au mont Rochenoire.", "Gather 20 Bloodkelp from the Strashaz naga and then return to Bodley inside Blackrock Mountain."), { targets = { "n4364", "n4366", "n4370", "n4371" } }),
@@ -219,16 +219,16 @@ ns:RegisterDungeon("STRAT", function() return {
         A(8968, "n16033"),
         A(8991, "n16033"),
         -- Inside the dungeon
-        D(5212, L("Récupérer 20 Echantillons de chair pestiférée à Stratholme puis les rapporter à Betina Bigglezink. Vous pen...", "Recover 10 Plagued Flesh Samples from Stratholme and return them to Betina Bigglezink. You suspect that any..."), { targets = { "n10381", "n10382", "n10405", "n10406" } }),
-        D(5214, L("Trouver le magasin de tabac d’Ezra Grimm à Stratholme et récupérer une boîte de Tabac d’Ezra. Retourner aup...", "Find Fras Siabi's smoke shop in Stratholme and recover a box of Siabi's Premium Tobacco. Return to Smokey L..."), { targets = { "n11058" } }),
-        D(5243, L("Se rendre à Stratholme, au nord. Fouiller les caisses de fournitures qui encombrent la cité et récupérer 5 ...", "Travel to Stratholme, in the north. Search the supply crates that litter the city and recover 5 Stratholme ...")),
-        D(5251, L("Voyager jusqu’à Stratholme et trouver l’Archiviste Galford de la Croisade écarlate. L’abattre et brûler les...", "Travel to Stratholme and find Archivist Galford of the Scarlet Crusade. Destroy him and burn down the Scarl..."), { targets = { "n10811" } }),
-        D(5282, L("Se servir du Libérateur d'Egan sur les citoyens fantomatiques et spectraux de Stratholme. Quand les esprits...", "Use Egan's Blaster on the ghostly and spectral citizens of Stratholme. When the restless souls break free f..."), { targets = { "n11122" } }),
-        D(5848, L("Se rendre à Stratholme, dans la partie nord des Maleterres. C’est dans le Bastion écarlate que se trouve le...", "Travel to Stratholme, in the northern part of the Plaguelands. It is in the Scarlet Bastion that you will f...")),
+        D(5212, L("Récupérer 20 échantillons de chair pestiférée sur les créatures de Stratholme.", "Collect 20 Plagued Flesh Samples from the creatures of Stratholme."), { targets = { "n10381", "n10382", "n10405", "n10406" } }),
+        D(5214, L("Prendre une boîte de tabac dans la boutique d'Ezra Grimm, à Stratholme, pour Smokey LaRue.", "Take a box of Grimm's Premium Tobacco in Ezra Grimm's smoke shop, in Stratholme, for Smokey LaRue."), { targets = { "n11058" } }),
+        D(5243, L("Fouiller les caisses de fournitures de la ville pour trouver 5 eaux bénites de Stratholme.", "Search the supply crates of the city for 5 Stratholme Holy Water.")),
+        D(5251, L("Tuer l'archiviste Galford et brûler les archives écarlates.", "Slay Archivist Galford and burn down the Scarlet Archive."), { targets = { "n10811" } }),
+        D(5282, L("Utiliser le Libérateur d'Egan sur les fantômes de la ville, puis une seconde fois sur l'âme qui en sort : 15 âmes à libérer.", "Use Egan's Blaster on the ghosts of the city, then again on the soul that breaks free: 15 Restless Souls to free."), { targets = { "n11122" } }),
+        D(5848, L("Trouver le tableau « Amour et famille » dans le Bastion écarlate, caché derrière un tableau des deux lunes.", "Find the painting \"Of Love and Family\" in the Scarlet Bastion, hidden behind a painting of the twin moons.")),
         D(6163, L("Aller à Stratholme et tuer Ramstein Grandgosier. Prendre sa tête, et l’apporter à Nathanos.", "Travel to Stratholme and slay Ramstein the Gorger. Take his head as a souvenir for Nathanos."), { faction = "Horde", targets = { "n10439" } }),
         D(8945, L("Entrez à Stratholme et sauvez Ysida Harmon du baron Vaillefendre.", "Go into Stratholme and rescue Ysida Harmon from Baron Rivendare."), { targets = { "n16031" } }),
-        D(8968, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos et les tuer. Retournez voir Bodley, à l'intéri...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
-        D(8991, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos, puis tuez-les. Retournez voir Bodley, à l'int...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102" } }),
+        D(8968, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
+        D(8991, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102" } }),
         -- Turn-ins
         T(5212, "n11035"),
         T(5214, "n11033"),
@@ -245,12 +245,12 @@ ns:RegisterDungeon("STRAT", function() return {
         A(5125, "n10917"),
         T(5125, "n10917"),
         A(5213, "n11035"),
-        D(5213, L("Se rendre jusqu’à Stratholme et fouiller les ziggourats. Trouver et ramener de nouvelles informations sur l...", "Travel to Stratholme and search the ziggurats. Find and return new Scourge Data to Betina Bigglezink.")),
+        D(5213, L("Fouiller les ziggourats pour trouver les nouvelles données du Fléau.", "Search the ziggurats for the new Scourge Data.")),
         T(5213, "n11035"),
         A(5262, nil, { text = L("Objet de quête : Tête de Balnazzar", "Quest item: Head of Balnazzar"), targets = { "n10813" } }),
         T(5262, "n11039"),
         A(5263, "n11039"),
-        D(5263, L("S’aventurer dans Stratholme et tuer le baron Rivendare. Prendre sa tête et retourner auprès du duc Nicholas...", "Venture to Stratholme and destroy Baron Rivendare. Take his head and return to Duke Nicholas Zverenhoff."), { targets = { "n10440" } }),
+        D(5263, L("Tuer le baron Rivendare et prendre sa tête.", "Slay Baron Rivendare and take his head."), { targets = { "n10440" } }),
         T(5263, "n11039"),
     },
 } end)

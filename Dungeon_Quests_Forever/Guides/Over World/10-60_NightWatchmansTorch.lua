@@ -9,7 +9,7 @@ local A, T = ns.Accept, ns.TurnIn
 -- biggest house of Raven Hill, next to the outhouse. The corpse is not
 -- always there: wait for it to respawn. Reward: Night Watchman's Torch
 -- (toy, item 280612). Coordinates approximate, to verify in game.
-local SPOT = { map = 1431, x = 18.0, y = 58.5 }
+local SPOT = { map = 1431, x = 17.0, y = 54.8 }
 
 ns:RegisterDungeon("TORCH", function() return {
     name = L("Torche du veilleur de nuit", "Night Watchman's Torch"),

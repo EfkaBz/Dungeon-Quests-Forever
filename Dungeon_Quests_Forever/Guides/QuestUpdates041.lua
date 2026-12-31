@@ -10,18 +10,18 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- story before them only show once started.
 -- ===================================================================
 
-N.q41_bena      = { id = 0, name = "Bena Winterhoof", map = 1456, x = 46.8, y = 33.4, forever = true }
+N.q41_bena      = { id = 3009, name = "Bena Winterhoof", map = 1456, x = 46.6, y = 33.2, forever = true }
 N.q41_fahrad    = { id = 6707, name = "Fahrad", map = 1416, x = 84.5, y = 80.3 }
-N.q41_knight    = { id = 0, name = "Knight of Mourning", map = 1420, x = 17.6, y = 67.4, forever = true }
+N.q41_knight    = { id = 276110, name = "Knight of Mourning", map = 1420, x = 17.6, y = 67.6, forever = true }
 N.q41_bloodmane = { id = 247209, name = "Elder Shaman Bloodmane", enemy = true, boss = true }
-N.q41_eldrun    = { id = 0, name = "Eldrun Stormbreaker", map = 1455, x = 47.1, y = 13.8, forever = true }
-N.q41_elrick    = { id = 0, name = "Elrick", map = 1445, x = 66.4, y = 45.4, forever = true }
-N.q41_janene    = { id = 0, name = "Innkeeper Janene", map = 1445, x = 66.6, y = 45.2, forever = true }
-N.q41_aeonas    = { id = 0, name = "Aeonas the Vindicated", map = 1448, x = 45.0, y = 52.0, forever = true }
-N.q41_gregory   = { id = 0, name = "Gregory", map = 1448, x = 44.6, y = 52.0, forever = true }
+N.q41_eldrun    = { id = 258098, name = "Eldrun Stormbreaker", map = 1455, x = 47.1, y = 13.8, forever = true }
+N.q41_elrick    = { id = 221575, name = "Elrick", map = 1445, x = 66.4, y = 45.4, forever = true }
+N.q41_janene    = { id = 6272, name = "Innkeeper Janene", map = 1445, x = 66.6, y = 45.2, forever = true }
+N.q41_aeonas    = { id = 221587, name = "Aeonas the Vindicated", map = 1448, x = 45.0, y = 52.0, forever = true }
+N.q41_gregory   = { id = 221636, name = "Gregory", map = 1448, x = 44.6, y = 52.0, forever = true }
 N.q41_maleki    = { id = 10438, name = "Maleki the Pallid", enemy = true, boss = true }
 N.q41_plugger   = { id = 9499, name = "Plugger Spazzring" } -- Grim Guzzler, inside Blackrock Depths
-N.q41_corpse    = { id = 0, name = "Rotting Dwarf Corpse", map = 1423, x = 23.0, y = 73.5, forever = true }
+N.q41_corpse    = { id = 229018, name = "Rotting Dwarf Corpse", map = 1423, x = 23.0, y = 73.5, forever = true }
 
 local function H(t) t = t or {}; t.faction = "Horde"; return t end
 local function AL(t) t = t or {}; t.faction = "Alliance"; return t end
@@ -97,7 +97,7 @@ ns:AddGuideSteps("MARA", function() return {
         [81790] = L("Matériaux d'importance", "Materials of Significance"),
     },
     groups = { { before = nil, steps = {
-        A(81762, "q8_aeonas", AL(C("PALADIN", At({ text = L("Aeonas, Cathédrale de la Lumière (Hurlevent)", "Aeonas, Cathedral of Light (Stormwind)") }, CATHEDRAL)))),
+        A(81762, "q8_aeonas_sw", AL(C("PALADIN", At({ text = L("Aeonas, Cathédrale de la Lumière (Hurlevent)", "Aeonas, Cathedral of Light (Stormwind)") }, CATHEDRAL)))),
         T(81762, "q8_katherine", AL(C("PALADIN"))),
         A(81764, "q8_katherine", AL(C("PALADIN"))),
         T(81764, "q41_elrick", AL(C("PALADIN"))),

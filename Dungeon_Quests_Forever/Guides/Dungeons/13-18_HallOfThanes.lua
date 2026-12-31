@@ -14,20 +14,20 @@ local function AL(extra) local t = extra or {}; t.faction = "Alliance"; return t
 -- NPCs (map = uiMapID: 1455 Ironforge, 1426 Dun Morogh)
 N.farsen   = { id = 264936, name = "Earthseer Farsen",       map = 1426, x = 64.8, y = 58.5 }
 N.magni    = { id = 2784,   name = "King Magni Bronzebeard", map = 1455, x = 39.1, y = 55.8 }
-N.afadra   = { id = 0,      name = "Afadra Dunwall",         map = 1455, x = 32.8, y = 48.0 }
-N.thom     = { id = 0,      name = "Thom Filch",             map = 1455, x = 43.5, y = 52.0 }
-N.attendant = { id = 0,     name = "Ghostly Attendant" }     -- first room of the dungeon
+N.afadra   = { id = 264943, name = "Afadra Dunwall",         map = 1455, x = 33.0, y = 48.2 }
+N.thom     = { id = 265003, name = "Thom Filch",             map = 1455, x = 32.2, y = 44.5 }
+N.attendant = { id = 265002, name = "Ghostly Attendant" }     -- first room of the dungeon
 
-N.darkspy  = { id = 0, name = "Dark Iron Spy",                              enemy = true }
-N.faldrim  = { id = 0, name = L("Faldrim Courbenclume", "Faldrim Anvilmar"), enemy = true, boss = true }
-N.durgen   = { id = 0, name = L("Durgen Mornemartel", "Durgen Dirgehammer"), enemy = true, boss = true }
+N.darkspy  = { id = 6123, name = "Dark Iron Spy",                              enemy = true }
+N.faldrim  = { id = 261306, name = "Faldrim Anvilmar", enemy = true, boss = true }
+N.durgen   = { id = 261319, name = "Durgen Dirgehammer", enemy = true, boss = true }
 
 ns:RegisterDungeon("THANES", function() return {
     name = L("La salle des Thanes", "The Hall of Thanes"),
     levels = "13-20",
     new = true, -- new in Forever
     icon = "Interface\\Icons\\INV_Hammer_05",
-    entrance = { map = 1455, x = 43.5, y = 52.0 }, -- Great Forge, corridor left of Magni's throne
+    entrance = { map = 1455, x = 32.2, y = 44.5 }, -- Great Forge, corridor left of Magni's throne
     titles = {
         [96390] = L("Tuer dans l'œuf", "Nip 'Em in the Bud"),
         [96391] = L("Carte souterraine", "Underground Map"),

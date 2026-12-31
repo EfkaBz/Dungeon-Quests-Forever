@@ -41,9 +41,9 @@ N.n10664 = { id = 10664, name = "Scryer", map = 1452, x = 52.7, y = 55.9 }
 N.n12900 = { id = 12900, name = "Somnus", map = 1435, x = 74.1, y = 68.3 }
 N.n8197 = { id = 8197, name = "Chronalis", map = 1446, x = 64.2, y = 48.5 }
 N.n12899 = { id = 12899, name = "Axtroz", map = 1437, x = 81.8, y = 48.2 }
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16033 = { id = 16033, name = "Bodley" }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n9017 = { id = 9017, name = "Lord Incendius" }
 N.n9816 = { id = 9816, name = "Pyroguard Emberseer" }
 N.n15206 = { id = 15206, name = "The Duke of Cynders" }
@@ -70,7 +70,7 @@ N.n9044 = { id = 9044, name = "Scarshield Sentry" }
 N.n9045 = { id = 9045, name = "Scarshield Acolyte" }
 N.n9097 = { id = 9097, name = "Scarshield Legionnaire" }
 N.n9098 = { id = 9098, name = "Scarshield Spellbinder" }
-N.n10776 = { id = 10776, name = "Finkle Einhorn" }
+N.n10776 = { id = 10776, name = "Pip Quickwit" }
 N.n9568 = { id = 9568, name = "Overlord Wyrmthalak" }
 N.n10740 = { id = 10740, name = "Awbee" }
 N.n9196 = { id = 9196, name = "Highlord Omokk" }
@@ -160,7 +160,7 @@ ns:RegisterDungeon("UBRS", function() return {
     steps = {
         -- Pre-quests
         A(4182, "n9562", { faction = "Alliance" }),
-        D(4182, L("Tuer 15 Rejetons noirs, 10 Draconides noirs, 4 Wyrmides noirs et 1 Drake noir. Retrouver Helendis Riverhorn...", "Slay 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake. Return to Helendis River..."), { faction = "Alliance", targets = { "n7047", "n7040", "n7044", "n7041" } }),
+        D(4182, L("Tuer 15 Rejetons noirs, 10 Draconides noirs, 4 Wyrmides noirs et 1 Drake noir, puis retourner voir Helendis Riverhorn.", "Slay 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake, then return to Helendis Riverhorn."), { faction = "Alliance", targets = { "n7047", "n7040", "n7044", "n7041" } }),
         T(4182, "n9562", { faction = "Alliance" }),
         A(4183, "n9562", { faction = "Alliance" }),
         T(4183, "n344", { faction = "Alliance" }),
@@ -186,7 +186,7 @@ ns:RegisterDungeon("UBRS", function() return {
         A(4322, "n9023", { faction = "Alliance" }),
         T(4322, "n9560", { faction = "Alliance" }),
         A(4726, "n10267"),
-        D(4726, L("Apporter 8 Essences de Rejeton et le Draco-Incarcinatrix 900 à Tinkee Steamboil à la Corniche des flammes d...", "Bring 8 Broodling Essence and the Draco-Incarcinatrix 900 to Tinkee Steamboil at the Flame Crest in the Bur...")),
+        D(4726, L("Rapporter 8 essences de rejeton (à prendre avec le Draco-Incarcinatrix 900) à Tinkee Steamboil, à la corniche des flammes.", "Bring 8 Broodling Essence (taken with the Draco-Incarcinatrix 900) to Tinkee Steamboil at Flame Crest.")),
         T(4726, "n10267"),
         A(4808, "n10267"),
         T(4808, "n10468"),
@@ -206,7 +206,7 @@ ns:RegisterDungeon("UBRS", function() return {
         A(9032, "n16012", { faction = "Horde" }),
         T(9032, "n16033", { faction = "Horde" }),
         A(8961, "n16033"),
-        D(8961, L("Récupérez l’Incendicite d’Incendius, la Braise du prophète ardent sur le pyrogarde Prophète ardent et les C...", "Gather the Incendicite of Incendius, the Ember of Emberseer and the Cinder of Cynders, along with a Hallowe..."), { targets = { "n9017", "n9816", "n15206" } }),
+        D(8961, L("Récupérer l'incendicite d'Incendius (Profondeurs de Rochenoire), la braise de Prophète ardent (sommet du pic Rochenoire), les cendres d'Asharell (Steppes ardentes, 72.3 68.3) et un brasero béni pour Bodley.", "Gather the Incendicite of Incendius (Blackrock Depths), the Ember of Emberseer (Upper Blackrock Spire), the Ash of Asharell (Burning Steppes, 72.3 68.3) and a Hallowed Brazier for Bodley."), { targets = { "n9017", "n9816" } }),
         T(8961, "n16033"),
         A(8962, "n16033"),
         D(8962, L("Procurez-vous des Restes druidiques et rapportez-les à Bodley, à l’intérieur du mont Rochenoire.", "Acquire Druidical Remains and return them to Bodley inside Blackrock Mountain."), { targets = { "n11730", "n11731", "n11732", "n11733" } }),
@@ -221,13 +221,13 @@ ns:RegisterDungeon("UBRS", function() return {
         D(8965, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8965, "n16033"),
         A(8967, "n16033"),
-        D(8967, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
+        D(8967, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the amulet and the brazier back to Bodley."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
         T(8967, "n16033"),
         A(8968, "n16033"),
-        D(8968, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos et les tuer. Retournez voir Bodley, à l'intéri...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
+        D(8968, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
         T(8968, "n16033"),
         A(8969, "n16033"),
-        D(8969, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
+        D(8969, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
         T(8969, "n16033"),
         -- Accept the dungeon quests
         A(4734, "n10267"),
@@ -239,9 +239,9 @@ ns:RegisterDungeon("UBRS", function() return {
         A(6502, "n10929", { faction = "Alliance" }),
         A(8966, "n16033"),
         -- Inside the dungeon
-        D(4903, L("Tuer le généralissime Omokk, le maître de guerre Voone et le seigneur Wyrmthalak. Récupérer les Importants ...", "Slay Highlord Omokk, War Master Voone, and Overlord Wyrmthalak. Recover Important Blackrock Documents. Retu..."), { faction = "Horde", targets = { "n9568", "n9196", "n9237", "n335", "n9197", "n9198" } }),
-        D(6502, L("Récupérer le Sang du Champion des dragons noirs sur le général Drakkisath. Il se trouve dans sa salle du tr...", "You must retrieve the Blood of the Black Dragon Champion from General Drakkisath. Drakkisath can be found i..."), { faction = "Alliance", targets = { "n10363" } }),
-        D(8966, L("Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez vo...", "Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him. Return to Bodley insi..."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
+        D(4903, L("Tuer le généralissime Omokk, le maître de guerre Voone et le seigneur Wyrmthalak, et récupérer les importants documents Rochenoire.", "Slay Highlord Omokk, War Master Voone and Overlord Wyrmthalak, and recover the Important Blackrock Documents."), { faction = "Horde", targets = { "n9568", "n9196", "n9237" } }),
+        D(6502, L("Prendre le Sang du champion des dragons noirs sur le général Drakkisath, dans la salle du trône.", "Take the Blood of the Black Dragon Champion from General Drakkisath, in the throne room."), { faction = "Alliance", targets = { "n10363" } }),
+        D(8966, L("Utiliser le Brasero de signal pour invoquer Mor Sabot-gris et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Mor Grayhoof and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
         -- Turn-ins
         T(4734, "n10267"),
         T(4903, "n9077", { faction = "Horde" }),
@@ -258,7 +258,7 @@ ns:RegisterDungeon("UBRS", function() return {
         A(6568, "n10182", { faction = "Horde" }),
         T(6568, "n11872", { faction = "Horde" }),
         A(6569, "n11872", { faction = "Horde" }),
-        D(6569, L("Aller au Pic Blackrock et collecter 20 Yeux de draconide noir. Retourner voir Myranda la Mégère, quand la t...", "Travel to Blackrock Spire and collect 20 Black Dragonspawn Eyes. Return to Myranda the Hag when the task is..."), { faction = "Horde", targets = { "n9096", "n9568", "n10083", "n10258" } }),
+        D(6569, L("Collecter 20 yeux de draconide noir au pic Rochenoire pour Myranda la Mégère.", "Collect 20 Black Dragonspawn Eyes in Blackrock Spire for Myranda the Hag."), { faction = "Horde", targets = { "n9096", "n9568", "n10083", "n10258" } }),
         T(5047, "n10637"),
         T(5089, "n9560", { faction = "Alliance" }),
         T(5160, "n10929"),
@@ -267,16 +267,16 @@ ns:RegisterDungeon("UBRS", function() return {
         A(6570, "n11872", { faction = "Horde" }),
         T(6570, "n10321", { faction = "Horde" }),
         A(6582, "n10321", { faction = "Horde" }),
-        D(6582, L("Vous devez trouver Clairvoyant, le drake champion du Vol bleu, et le tuer. Arracher son crâne à son cadavre...", "You must find the blue dragonflight drake champion, Scryer, and slay him. Pry his skull from his corpse and..."), { faction = "Horde", targets = { "n10664" } }),
+        D(6582, L("Tuer Clairvoyant, champion du Vol bleu (Berceau-de-l'Hiver), et rapporter son crâne à Brandeguerre.", "Slay Scryer, champion of the Blue Flight (Winterspring), and bring his skull to Emberstrife."), { faction = "Horde", targets = { "n10664" } }),
         T(6582, "n10321", { faction = "Horde" }),
         A(6583, "n10321", { faction = "Horde" }),
-        D(6583, L("Détruire le Champion drake du Vol vert, Somnus. Arracher son crâne à son cadavre, puis le rapporter à Brand...", "Destroy the drake champion of the Green Flight, Somnus. Take his skull and return it to Emberstrife."), { faction = "Horde", targets = { "n12900" } }),
+        D(6583, L("Tuer Somnus, champion du Vol vert, et rapporter son crâne à Brandeguerre.", "Slay Somnus, champion of the Green Flight, and bring his skull to Emberstrife."), { faction = "Horde", targets = { "n12900" } }),
         T(6583, "n10321", { faction = "Horde" }),
         A(6584, "n10321", { faction = "Horde" }),
-        D(6584, L("Chronalis, enfant de Nozdormu, garde les Grottes du temps, dans le Désert de Tanaris. Tuez-le et rapportez ...", "Guarding the Caverns of Time in the Tanaris Desert is Chronalis, child of Nozdormu. Destroy him and return ..."), { faction = "Horde", targets = { "n8197" } }),
+        D(6584, L("Tuer Chronalis, devant les Grottes du temps (Tanaris), et rapporter son crâne à Brandeguerre.", "Slay Chronalis, outside the Caverns of Time (Tanaris), and bring his skull to Emberstrife."), { faction = "Horde", targets = { "n8197" } }),
         T(6584, "n10321", { faction = "Horde" }),
         A(6585, "n10321", { faction = "Horde" }),
-        D(6585, L("Aller à Grim Batol et traquer Axtroz, le Champion drake du Vol rouge. Le tuer et arracher son crâne, puis l...", "Travel to Grim Batol and track down Axtroz, drake champion of the Red Flight. Destroy him and take his skul..."), { faction = "Horde", targets = { "n12899" } }),
+        D(6585, L("Tuer Axtroz, champion du Vol rouge (Grim Batol), et rapporter son crâne à Brandeguerre.", "Slay Axtroz, champion of the Red Flight (Grim Batol), and bring his skull to Emberstrife."), { faction = "Horde", targets = { "n12899" } }),
         T(6585, "n10321", { faction = "Horde" }),
         A(6601, "n10321", { faction = "Horde" }),
         T(6601, "n10182", { faction = "Horde" }),
@@ -300,26 +300,26 @@ ns:RegisterDungeon("UBRS", function() return {
         D(8988, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8988, "n16033"),
         A(8990, "n16033"),
-        D(8990, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097" } }),
+        D(8990, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16097" } }),
         T(8990, "n16033"),
         A(8991, "n16033"),
-        D(8991, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos, puis tuez-les. Retournez voir Bodley, à l'int...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102" } }),
+        D(8991, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102" } }),
         T(8991, "n16033"),
         A(8992, "n16033"),
-        D(8992, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118" } }),
+        D(8992, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16118" } }),
         T(8992, "n16033"),
         A(8989, "n16033"),
-        D(8989, L("Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez vo...", "Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him. Return to Bodley insi..."), { targets = { "n16080" } }),
+        D(8989, L("Utiliser le Brasero de signal pour invoquer Mor Sabot-gris et le tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Mor Grayhoof and slay him, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16080" } }),
         T(8989, "n16033"),
         A(8994, "n16033"),
-        D(8994, L("Collectez 40 Brassards rochenoire et un Flacon de pouvoir suprême. Ensuite, retournez voir Bodley au mont R...", "Gather 40 Blackrock Bracers and acquire a Flask of Supreme Power. Return them to Bodley inside Blackrock Mo..."), { targets = { "n9044", "n9045", "n9097", "n9098" } }),
+        D(8994, L("Collecter 40 brassards Rochenoire et un flacon de pouvoir suprême pour Bodley.", "Gather 40 Blackrock Bracers and a Flask of Supreme Power for Bodley."), { targets = { "n9044", "n9045", "n9097", "n9098" } }),
         T(8994, "n16033"),
         A(8995, "n16033"),
-        D(8995, L("Utilisez le Brasero de signal pour invoquer le seigneur Valthalak. Tuez-le, puis utilisez l’Amulette du sei...", "Use the Brazier of Beckoning to summon Lord Valthalak. Dispatch him, and use Lord Valthalak's Amulet on the..."), { targets = { "n16042" } }),
+        D(8995, L("Utiliser le Brasero de signal pour invoquer le seigneur Valthalak et le tuer, puis utiliser l'amulette sur son cadavre et la rendre à son esprit.", "Use the Brazier of Beckoning to summon Lord Valthalak and slay him, then use the amulet on his corpse and give it to his spirit."), { targets = { "n16042" } }),
         T(8995, "n16073"),
         -- Follow-ups started in the dungeon
         A(4735, "n10267"),
-        D(4735, L("Apporter 8 Oeufs de dragon collectés et le Module collectronique à Tinkee Steamboil à la Corniche des flamm...", "Bring 8 Collected Dragon Eggs and the Collectronic Module to Tinkee Steamboil at Flame Crest in the Burning...")),
+        D(4735, L("Rapporter 8 œufs de dragon collectés et le Module collectronique à Tinkee Steamboil, à la corniche des flammes.", "Bring 8 Collected Dragon Eggs and the Collectronic Module to Tinkee Steamboil at Flame Crest.")),
         T(4735, "n10267"),
         A(5102, "n9560", { faction = "Alliance" }),
         D(5102, L("Rendez-vous au Pic Blackrock et tuez le général Drakkisath, puis retournez voir le maréchal Maxwell.", "Travel to Blackrock Spire and destroy General Drakkisath. Return to Marshal Maxwell when the job is done."), { faction = "Alliance", targets = { "n10363" } }),

@@ -24,27 +24,27 @@ N.wordeen   = { id = 2410, name = "Magus Wordeen Voidglare", map = 1424, x = 61.
 N.belvaril  = { id = 2437, name = "Keeper Bel'varil",        map = 1424, x = 61.5, y = 20.7 } -- next to Wordeen
 N.melisara  = { id = 2278,    name = "Melisara",                map = 1424, x = 62.6, y = 20.6 } -- Tarren Mill
 N.felben    = { id = 11044,    name = "Doctor Martin Felben",    map = 1458, x = 46.6, y = 74.1 }
-N.rexxie    = { id = 0,    name = "Rexxie Copperclutch" }    -- inside the dungeon, near the sewer entrance
-N.jacques   = { id = 0,    name = "Emissary Jacques",        map = 1424, x = 48.4, y = 60.2 } -- Southshore (approximate)
-N.shylamiir = { id = 0,    name = "Shylamiir",               map = 1453, x = 31.4, y = 62.8 } -- The Park
-N.andromath = { id = 0,    name = "High Sorcerer Andromath", map = 1453, x = 48.8, y = 87.6 } -- Wizard's Sanctum
+N.rexxie    = { id = 268743, name = "Rexxie Copperclutch" }    -- inside the dungeon, near the sewer entrance
+N.jacques   = { id = 247264, name = "Emissary Jacques",        map = 1424, x = 48.3, y = 60.0 } -- Southshore (approximate)
+N.shylamiir = { id = 5502, name = "Shylamiir",               map = 1453, x = 31.5, y = 62.6 } -- The Park
+N.andromath = { id = 5694, name = "High Sorcerer Andromath", map = 1453, x = 48.8, y = 87.6 } -- Wizard's Sanctum
 N.imodera   = { id = 269127, name = "Image of Archmage Modera", map = 1416, x = 9.2, y = 60.0 } -- Lordamere Lake shore
 N.footlocker = { id = 0,   name = "Warden's Footlocker" }
 
-N.ricter    = { id = 0, name = "Ricter",          enemy = true }
-N.alina     = { id = 0, name = "Alina",           enemy = true }
-N.dermot    = { id = 0, name = "Dermot",          enemy = true }
-N.kegan     = { id = 0, name = "Kegan Darkmar",   enemy = true }
-N.dsummoner = { id = 0, name = "Dalaran Summoner", enemy = true }
-N.eslave    = { id = 0, name = "Elemental Slave", enemy = true }
+N.ricter    = { id = 2411, name = "Ricter",          enemy = true }
+N.alina     = { id = 2412, name = "Alina",           enemy = true }
+N.dermot    = { id = 2413, name = "Dermot",          enemy = true }
+N.kegan     = { id = 2414, name = "Kegan Darkmar",   enemy = true }
+N.dsummoner = { id = 2358, name = "Dalaran Summoner", enemy = true }
+N.eslave    = { id = 2359, name = "Elemental Slave", enemy = true }
 N.atrexis   = { id = 247126, name = "Atrexis the Grave Knight", enemy = true, boss = true }
 N.enigma    = { id = 246016, name = "Arcanic Enigma",  enemy = true, boss = true }
 N.lyn       = { id = 247032, name = "Lyn the Ignored", enemy = true, boss = true }
 N.shade     = { id = 246020, name = "Shade of the Archmage", enemy = true, boss = true }
 N.sentinel  = { id = 246017, name = "Unstable Sentinel", enemy = true, boss = true }
-N.seeking   = { id = 0, name = "Seeking Remnant",  enemy = true }
-N.saturated = { id = 0, name = "Saturated Remnant", enemy = true }
-N.echo      = { id = 0, name = "Mana Echo",        enemy = true }
+N.seeking   = { id = 247003, name = "Seeking Remnant",  enemy = true }
+N.saturated = { id = 247001, name = "Saturated Remnant", enemy = true }
+N.echo      = { id = 246600, name = "Mana Echo",        enemy = true }
 
 ns:RegisterDungeon("DALARAN", function() return {
     name = L("Cité de Dalaran", "City of Dalaran"),

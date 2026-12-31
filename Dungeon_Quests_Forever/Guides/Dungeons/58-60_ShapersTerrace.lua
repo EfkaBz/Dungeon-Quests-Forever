@@ -14,7 +14,7 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 N.ql_fuely = { id = 10136, name = "Chemist Fuely", map = 1458, x = 47.5, y = 73.4, forever = true }
 N.ql_faranell = { id = 2055, name = "Master Apothecary Faranell", map = 1458, x = 48.8, y = 69.3, forever = true }
 N.ql_thorius = { id = 8256, name = "Curator Thorius", map = 1455, x = 71.5, y = 15.7, forever = true }
-N.ql_mayena_earthseeker = { id = 0, name = "Mayena Earthseeker", map = 1412, x = 34.8, y = 22.2, forever = true }
+N.ql_mayena_earthseeker = { id = 263445, name = "Mayena Earthseeker", map = 1412, x = 35.0, y = 22.1, forever = true }
 
 ns:RegisterDungeon("SHAPER", function() return {
     name = L("La terrasse du Façonneur", "Shaper's Terrace"),
@@ -39,12 +39,12 @@ ns:RegisterDungeon("SHAPER", function() return {
         A(95925, "ql_thorius", { faction = "Alliance" }),
         A(95790, "ql_thorius", { faction = "Alliance" }),
         -- Inside the dungeon
-        D(95928, L("Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace.", "Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace."), { faction = "Horde" }),
-        D(97049, L("Gather 8 Seeping Slime Essence in the Shaper's Terrace.", "Gather 8 Seeping Slime Essence in the Shaper's Terrace."), { faction = "Horde" }),
-        D(95926, L("Gather a colorless Drained Crystal Fragment near the Achromatic Crystal in the Shaper's Terrace.", "Gather a colorless Drained Crystal Fragment near the Achromatic Crystal in the Shaper's Terrace."), { faction = "Horde" }),
-        D(95924, L("Slay Venomridge, 6 Ravasaur Matriarchs and 8 Ironhide Ravasaurs in Shaper's Terrace.", "Slay Venomridge, 6 Ravasaur Matriarchs and 8 Ironhide Ravasaurs in Shaper's Terrace."), { faction = "Alliance" }),
-        D(95925, L("Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each: the Pillar of Assimilation, the Achromatic Crystal, the Western Gates, the Regrowth Vestibule and the Unearthed Stone Watcher.", "Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each: the Pillar of Assimilation, the Achromatic Crystal, the Western Gates, the Regrowth Vestibule and the Unearthed Stone Watcher."), { faction = "Alliance" }),
-        D(95790, L("Collect 15 Partially Digested Journal Pages in Shaper's Terrace.", "Collect 15 Partially Digested Journal Pages in Shaper's Terrace."), { faction = "Alliance" }),
+        D(95928, L("Rapporter un cristal humide, un cristal chargé, un cristal nocif et un cristal ardent de la terrasse du Façonneur à Mayena Earthseeker.", "Bring Mayena Earthseeker a Moist Crystal, a Charged Crystal, a Noxious Crystal and a Fiery Crystal from Shaper's Terrace."), { faction = "Horde" }),
+        D(97049, L("Récupérer 8 Seeping Slime Essence dans la terrasse du Façonneur.", "Gather 8 Seeping Slime Essence in the Shaper's Terrace."), { faction = "Horde" }),
+        D(95926, L("Ramasser un fragment de cristal drainé, incolore, près de l'Achromatic Crystal, dans la terrasse du Façonneur.", "Gather a colorless Drained Crystal Fragment near the Achromatic Crystal in the Shaper's Terrace."), { faction = "Horde" }),
+        D(95924, L("Tuer Venomridge, 6 matriarches ravasaures et 8 ravasaures peau-de-fer dans la terrasse du Façonneur.", "Slay Venomridge, 6 Ravasaur Matriarchs and 8 Ironhide Ravasaurs in Shaper's Terrace."), { faction = "Alliance" }),
+        D(95925, L("Remplir la carte d'exploration à 5 endroits de la terrasse du Façonneur : Pillar of Assimilation, Achromatic Crystal, Western Gates, Regrowth Vestibule et Unearthed Stone Watcher.", "Find Interesting Landmarks in Shaper's Terrace and fill out the explorer's map at each: the Pillar of Assimilation, the Achromatic Crystal, the Western Gates, the Regrowth Vestibule and the Unearthed Stone Watcher."), { faction = "Alliance" }),
+        D(95790, L("Ramasser 15 pages de journal à moitié digérées dans la terrasse du Façonneur.", "Collect 15 Partially Digested Journal Pages in Shaper's Terrace."), { faction = "Alliance" }),
         -- Turn-ins
         T(95928, "ql_mayena_earthseeker", { faction = "Horde" }),
         T(97049, "ql_fuely", { faction = "Horde" }),

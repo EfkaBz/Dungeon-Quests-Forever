@@ -27,7 +27,8 @@ N.thelwater  = { id = 1719, name = "Warden Thelwater",    map = 1453, x = 51.8, 
 -- to check in game.
 N.alba       = { id = 253092, name = "Alba Fairmoon",       map = 1436, x = 53.0, y = 53.3, forever = true } -- Sentinel Hill inn
 N.sprite     = { id = 11026, name = "Sprite Jumpsprocket", map = 1453, x = 62.3, y = 30.4, forever = true } -- Dwarven District
-N.swintel    = { id = 0,     name = "Stormwind Intelligence", map = 1453, x = 78.9, y = 70.6 } -- SI:7, Old Town (approximate)
+N.alba_exit  = { id = 253279, name = "Alba Fairmoon",       map = 1436, x = 38.7, y = 83.7, forever = true } -- Deadmines exit
+N.swintel    = { id = 1325,  name = "Jasper Fel", map = 1453, x = 80.3, y = 70.1 } -- SI:7, Old Town
 
 N.messenger  = { id = 550, name = "Defias Messenger",      enemy = true }
 N.vancleef   = { id = 639, name = "Edwin VanCleef",        enemy = true, boss = true }
@@ -112,7 +113,7 @@ ns:RegisterDungeon("DM", function() return {
         D(92749, L("10 dynamites grossières (ingénierie, échange ou hôtel des ventes)", "10 Coarse Dynamite (Engineering, trade or Auction House)"), AL()),
         T(92749, "sprite", AL()),
         A(92750, "sprite", AL()),
-        T(92750, "swintel", AL({ text = L("Renseignements de Hurlevent (SI:7, vieille ville)", "Stormwind Intelligence (SI:7, Old Town)") })),
+        T(92750, "swintel", AL({ text = L("Jasper Fel (SI:7, vieille ville)", "Jasper Fel (SI:7, Old Town)") })),
         A(92751, "swintel", AL()),
         T(92751, "sprite", AL()),
         A(92752, "sprite", AL()),
@@ -134,11 +135,11 @@ ns:RegisterDungeon("DM", function() return {
         A(373, nil, AL({ text = L("VanCleef : ramasser la lettre (lance « La lettre jamais envoyée »)", "VanCleef: loot the letter (starts The Unsent Letter)"),
             targets = { "vancleef" } })),
         -- Turn-ins
-        T(92753, "alba", AL({ text = L("Alba vous attend à la sortie des Mortemines (sinon à l'auberge de Sentinel Hill)", "Alba waits at the Deadmines exit (otherwise at the Sentinel Hill inn)"),
-            map = 1436, x = 42.5, y = 71.7 })),
-        A(92819, "alba", AL({ map = 1436, x = 42.5, y = 71.7 })),
-        D(92819, L("Utiliser le détonateur", "Use the detonator"), AL({ map = 1436, x = 42.5, y = 71.7 })),
-        T(92819, "alba", AL({ map = 1436, x = 42.5, y = 71.7 })),
+        T(92753, "alba_exit", AL({ text = L("Alba vous attend à la sortie des Mortemines (sinon à l'auberge de Sentinel Hill)", "Alba waits at the Deadmines exit (otherwise at the Sentinel Hill inn)"),
+            map = 1436, x = 38.7, y = 83.7 })),
+        A(92819, "alba_exit", AL({ map = 1436, x = 38.7, y = 83.7 })),
+        D(92819, L("Utiliser le détonateur", "Use the detonator"), AL({ map = 1436, x = 38.7, y = 83.7 })),
+        T(92819, "alba_exit", AL({ map = 1436, x = 38.7, y = 83.7 })),
         T(214, "riell", AL()),
         T(166, "gryan", AL()),
         T(373, "baros", AL()),

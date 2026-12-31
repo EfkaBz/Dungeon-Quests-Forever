@@ -10,7 +10,7 @@ local A, T, K, D = ns.Accept, ns.TurnIn, ns.Talk, ns.Do
 -- Forever changes will be added as they are known. Verify in game.
 -- ===================================================================
 
-N.n8479 = { id = 8479, name = "Kalaran Windblade", map = 1427, x = 39.1, y = 39.0 }
+N.n8479 = { id = 8479, name = "Velarok Windblade", map = 1427, x = 39.1, y = 39.0 }
 N.n5850 = { id = 5850, name = "Blazing Elemental", map = 1427, x = 58.3, y = 77.0 }
 N.n5852 = { id = 5852, name = "Inferno Elemental", map = 1427, x = 39.7, y = 58.6 }
 N.n5855 = { id = 5855, name = "Magma Elemental", map = 1427, x = 30.1, y = 59.7 }
@@ -45,9 +45,9 @@ N.n344 = { id = 344, name = "Magistrate Solomon", map = 1433, x = 30.0, y = 44.5
 N.n1748 = { id = 1748, name = "Highlord Bolvar Fordragon", map = 1453, x = 79.6, y = 39.5 }
 N.n9560 = { id = 9560, name = "Marshal Maxwell", map = 1428, x = 84.7, y = 69.0 }
 N.n9561 = { id = 9561, name = "Jalinda Sprig", map = 1428, x = 85.4, y = 70.1 }
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16016 = { id = 16016, name = "Anthion Harmon", map = 1423, x = 26.1, y = 11.3 }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n16031 = { id = 16031, name = "Ysida Harmon" }
 N.n16032 = { id = 16032, name = "Falrin Treeshaper" }
 N.n9196 = { id = 9196, name = "Highlord Omokk" }
@@ -194,13 +194,13 @@ ns:RegisterDungeon("BRD", function() return {
         A(3441, "n8479"),
         T(3441, "n8479"),
         A(3442, "n8479"),
-        D(3442, L("Réunir 4 Cœurs des flammes et 4 globes d'Huile de golem puis rapporter ces objets à Kalaran Windblade.", "Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Kalaran Windblade."), { targets = { "n5850", "n5852", "n5855", "n5853", "n5854" } }),
+        D(3442, L("Réunir 4 Cœurs des flammes et 4 globes d'Huile de golem puis rapporter ces objets à Velarok Windblade.", "Collect 4 Hearts of Flame and 4 globes of Golem Oil and return the items to Velarok Windblade."), { targets = { "n5850", "n5852", "n5855", "n5853", "n5854" } }),
         T(3442, "n8479"),
         A(3443, "n8479"),
-        D(3443, L("Apporter 8 Dagues plaquées en thorium à Kalaran Windblade.", "Bring 8 Thorium Plated Daggers to Kalaran Windblade."), { targets = { "n5839", "n5840", "n5843", "n5844" } }),
+        D(3443, L("Apporter 8 Dagues plaquées en thorium à Velarok Windblade.", "Bring 8 Thorium Plated Daggers to Velarok Windblade."), { targets = { "n5839", "n5840", "n5843", "n5844" } }),
         T(3443, "n8479"),
         A(3452, "n8479"),
-        D(3452, L("Trouver et apporter un Symbole de Ragnaros à Kalaran Windblade.", "Find and return a Symbol of Ragnaros to Kalaran Windblade."), { targets = { "n5860", "n5861", "n5862", "n8419" } }),
+        D(3452, L("Trouver et apporter un Symbole de Ragnaros à Velarok Windblade.", "Find and return a Symbol of Ragnaros to Velarok Windblade."), { targets = { "n5860", "n5861", "n5862", "n8419" } }),
         T(3452, "n8479"),
         A(3453, "n8479"),
         T(3453, "n8479"),
@@ -209,31 +209,31 @@ ns:RegisterDungeon("BRD", function() return {
         A(3462, "n8479"),
         T(3462, "n8509"),
         A(3463, "n8509"),
-        D(3463, L("Mettre le feu aux Tours de garde nord, sud, est, et ouest en utilisant la Torche de vindicte à l'intérieur ...", "Set the North, South, East, and West Sentry Towers on fire by using the Torch of Retribution inside each of...")),
+        D(3463, L("Mettre le feu aux tours de garde nord, sud, est et ouest avec la Torche de vindicte (à l'intérieur de chaque tour).", "Set the North, South, East and West Sentry Towers on fire with the Torch of Retribution (inside each tower).")),
         T(3463, "n8509"),
         A(3481, nil, { text = L("Objet : Trésor du Vol noir", "Object: Hoard of the Black Dragonflight") }),
         T(3481, nil, { text = L("Objet : Trésor du Vol noir", "Object: Hoard of the Black Dragonflight") }),
         A(3702, "n8879", { faction = "Alliance" }),
         T(3702, "n8879", { faction = "Alliance" }),
         A(3701, "n8879", { faction = "Alliance" }),
-        D(3701, L("Aller dans les ruines de Thaurissan, dans les Steppes ardentes. Récupérer des informations sur les Reliques...", "Venture to the Ruins of Thaurissan in the Burning Steppes and recover information from the Thaurissan Relic..."), { faction = "Alliance" }),
+        D(3701, L("Ruines de Thaurissan (Steppes ardentes) : lire les reliques de Thaurissan, puis retourner voir l'historien royal Archesonus.", "Ruins of Thaurissan (Burning Steppes): read the Thaurissan Relics, then return to Royal Historian Archesonus."), { faction = "Alliance" }),
         T(3701, "n8879", { faction = "Alliance" }),
         A(3906, "n9084", { faction = "Horde" }),
-        D(3906, L("Partir pour la carrière dans le mont Blackrock et tuer le Grand maître Pyron. Retourner voir Thunderheart u...", "Travel to the quarry in Blackrock Mountain and slay Overmaster Pyron. Return to Thunderheart when you have ..."), { faction = "Horde", targets = { "n9026" } }),
+        D(3906, L("Tuer le Grand maître Pyron dans la carrière du mont Rochenoire, puis retourner voir Thunderheart.", "Slay Overmaster Pyron in the quarry of Blackrock Mountain, then return to Thunderheart."), { faction = "Horde", targets = { "n9026" } }),
         T(3906, "n9084", { faction = "Horde" }),
         A(4022, "n9459"),
-        D(4022, L("Montrer à Cyrus Therepentous l'Ecaille des dragons noirs que vous avez reçue de Kalaran Windblade.", "Show Cyrus Therepentous the Black Dragonflight Molt you received from Kalaran Windblade."), { targets = { "n5846", "n5854", "n9461" } }),
+        D(4022, L("Montrer à Cyrus Therepentous l'Ecaille des dragons noirs que vous avez reçue de Velarok Windblade.", "Show Cyrus Therepentous the Black Dragonflight Molt you received from Velarok Windblade.")),
         T(4022, "n9459"),
         A(4023, "n9459"),
-        D(4023, L("Montrer à Cyrus Therepentous une preuve de votre valeur.", "Show Cyrus Therepentous proof of your worth."), { targets = { "n5846", "n5854", "n9461" } }),
+        D(4023, L("Montrer à Cyrus Therepentous une preuve de votre valeur.", "Show Cyrus Therepentous proof of your worth."), { targets = { "n9461" } }),
         T(4023, "n9459"),
         A(4061, "n9079", { faction = "Horde" }),
-        D(4061, L("S'aventurer dans les Steppes ardentes et récupérer 10 Fragments d'élémentaires cassés pour la Hiérophante T...", "Venture to the Burning Steppes and recover 10 Fractured Elemental Shards for Hierophant Theodora Mulvadania."), { faction = "Horde", targets = { "n7032", "n7039", "n8981" } }),
+        D(4061, L("Récupérer 10 Fragments d'élémentaires cassés sur les golems et les élémentaires des Steppes ardentes.", "Collect 10 Fractured Elemental Shards from the golems and elementals of the Burning Steppes."), { faction = "Horde", targets = { "n7032", "n7039", "n8981" } }),
         T(4061, "n9079", { faction = "Horde" }),
         A(4062, "n9079", { faction = "Horde" }),
         T(4062, "n2921", { faction = "Horde" }),
         A(4182, "n9562", { faction = "Alliance" }),
-        D(4182, L("Tuer 15 Rejetons noirs, 10 Draconides noirs, 4 Wyrmides noirs et 1 Drake noir. Retrouver Helendis Riverhorn...", "Slay 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake. Return to Helendis River..."), { faction = "Alliance", targets = { "n7047", "n7040", "n7044", "n7041" } }),
+        D(4182, L("Tuer 15 Rejetons noirs, 10 Draconides noirs, 4 Wyrmides noirs et 1 Drake noir, puis retourner voir Helendis Riverhorn.", "Slay 15 Black Broodlings, 10 Black Dragonspawn, 4 Black Wyrmkin and 1 Black Drake, then return to Helendis Riverhorn."), { faction = "Alliance", targets = { "n7047", "n7040", "n7044", "n7041" } }),
         T(4182, "n9562", { faction = "Alliance" }),
         A(4183, "n9562", { faction = "Alliance" }),
         T(4183, "n344", { faction = "Alliance" }),
@@ -260,15 +260,15 @@ ns:RegisterDungeon("BRD", function() return {
         A(8946, "n16031"),
         T(8946, "n16016"),
         A(8947, "n16016"),
-        D(8947, L("Remettre 3 Barres de sombre fer, 20 Cuirs enchantés, 3 Etoffes lunaires et 4 Peaux robustes traitées à Anth...", "Bring 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides to Anthion Harmon in the...")),
+        D(8947, L("Remettre 3 barres de sombrefer, 20 cuirs enchantés, 3 étoffes lunaires et 4 peaux robustes traitées à Anthion Harmon.", "Bring 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides to Anthion Harmon.")),
         T(8947, "n16016"),
         A(8948, "n16016"),
         T(8948, "n16032"),
         A(8949, "n16032"),
-        D(8949, L("Collecter 25 Perles de guerre ogres à l’intérieur de Hache-Tripes ou du Pic Rochenoire, puis revenir voir F...", "Collect 25 Ogre Warbeads from Ogres inside Dire Maul or Blackrock Spire and return to Falrin Treeshaper ins..."), { targets = { "n9196", "n9197", "n9198", "n9199" } }),
+        D(8949, L("Collecter 25 perles de guerre ogres (Hache-tripes ou pic Rochenoire) pour Falrin Sculpteflore, à l'Athenaeum de Hache-tripes.", "Collect 25 Ogre Warbeads (Dire Maul or Blackrock Spire) for Falrin Treeshaper in the Athenaeum of Dire Maul."), { targets = { "n9196", "n9197", "n9198", "n9199" } }),
         T(8949, "n16032"),
         A(8950, "n16032"),
-        D(8950, L("Apportez les choses suivantes à Falrin Sculpteflore dans Hache-Tripes : 1 Essence de spectre railleur, 4 Ru...", "Bring the following to Falrin Treeshaper inside Dire Maul: 1 Jeering Spectre's Essence, 4 Dark Runes and 8 ..."), { targets = { "n11470", "n11471", "n11472", "n11473", "n10477", "n10502" } }),
+        D(8950, L("Apporter 1 essence de spectre railleur, 4 runes ténébreuses et 8 gros éclats brillants à Falrin Sculpteflore, dans Hache-tripes.", "Bring 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards to Falrin Treeshaper in Dire Maul."), { targets = { "n11470", "n11471", "n11472", "n11473", "n10477", "n10502" } }),
         T(8950, "n16032"),
         -- Accept the dungeon quests
         A(3801, "n8888"),
@@ -292,17 +292,17 @@ ns:RegisterDungeon("BRD", function() return {
         A(7201, "n9078", { faction = "Horde" }),
         A(9015, "n16032"),
         -- Inside the dungeon
-        D(3907, L("Pénétrer dans les Profondeurs de Blackrock et traquer le Seigneur Incendius. Le tuer puis donner tous les r...", "Enter Blackrock Depths and track down Lord Incendius. Slay him and return any source of information you may..."), { faction = "Horde", targets = { "n9017" } }),
+        D(3907, L("Tuer le seigneur Incendius et rapporter à Thunderheart les informations trouvées sur lui.", "Slay Lord Incendius and bring the information you find on him to Thunderheart."), { faction = "Horde", targets = { "n9017" } }),
         D(4024, L("Partir pour les Profondeurs de Blackrock et tuer Bael'Gar.", "Travel to Blackrock Depths and slay Bael'Gar.")),
-        D(4063, L("Trouver et tuer le seigneur des golems Argelmach. Rapporter sa tête à Lotwil. Collecter également 10 Noyaux...", "Find and slay Golem Lord Argelmach. Return his head to Lotwil. You will also need to collect 10 Intact Elem..."), { faction = "Horde", targets = { "n8983", "n8905", "n8906", "n8907", "n8908" } }),
+        D(4063, L("Tuer le seigneur des golems Argelmach et prendre sa tête, puis 10 noyaux élémentaires intacts sur les golems qui le protègent.", "Slay Golem Lord Argelmach and take his head, plus 10 Intact Elemental Cores from the golems protecting him."), { faction = "Horde", targets = { "n8983", "n8905", "n8906", "n8907", "n8908" } }),
         D(4081, L("Pénétrer dans les Profondeurs de Blackrock et tuer les vils agresseurs !", "Venture to Blackrock Depths and destroy the vile aggressors!"), { faction = "Horde", targets = { "n8891", "n8890", "n8892" } }),
         D(4083, L("Le Calice spectral", "The Spectral Chalice"), {}),
         D(4123, L("Apporter le Cœur de la montagne à Maxwort Uberglint dans les Steppes ardentes.", "Bring the Heart of the Mountain to Maxwort Uberglint in the Burning Steppes.")),
-        D(4201, L("Apporter 4 Gromsang, 10 Veines d'argent de géant et la Fiole de Nagmara remplie à la gouvernante Nagmara da...", "Bring 4 Gromsblood, 10 Giant Silver Veins and Nagmara's Filled Vial to Mistress Nagmara in Blackrock Depths."), { targets = { "n659", "n741", "n1012", "n1211", "n6146", "n6147" } }),
+        D(4201, L("Apporter 4 Gromsang, 10 veines d'argent de géant (géants d'Azshara) et la Fiole de Nagmara remplie à la gouvernante Nagmara.", "Bring 4 Gromsblood, 10 Giant Silver Veins (giants of Azshara) and Nagmara's Filled Vial to Mistress Nagmara."), { targets = { "n6146", "n6147" } }),
         D(4263, L("Trouver le Seigneur Incendius dans les Profondeurs de Blackrock et le détruire !", "Find Lord Incendius in Blackrock Depths and destroy him!"), { faction = "Alliance", targets = { "n9017" } }),
-        D(4286, L("Se rendre dans les Profondeurs de Blackrock et trouver 20 Sacoches Sombrefer. Retourner voir Oralius lorsqu...", "Travel to Blackrock Depths and recover 20 Dark Iron Fanny Packs. Return to Oralius when you have completed ..."), { faction = "Alliance", targets = { "n8889", "n8890", "n8891", "n8892" } }),
-        D(7201, L("Partir pour les Profondeurs de Blackrock et trouver 10 Essences des éléments. Commencer vos recherches par ...", "Travel to Blackrock Depths and recover 10 Essence of the Elements. Your first inclination is to search the ..."), { faction = "Horde", targets = { "n8281", "n8905", "n8906", "n8908" } }),
-        D(9015, L("Rendez-vous dans le Cercle de la loi, dans les profondeurs de Rochenoire, et placez la Bannière de provocat...", "Travel to the Ring of the Law in Blackrock Depths and place the Banner of Provocation in its center as you ..."), { targets = { "n16059" } }),
+        D(4286, L("Trouver 20 sacoches sombrefer sur les nains Sombrefer, puis retourner voir Oralius.", "Collect 20 Dark Iron Fanny Packs from the Dark Iron dwarves, then return to Oralius."), { faction = "Alliance", targets = { "n8889", "n8890", "n8891", "n8892" } }),
+        D(7201, L("Trouver 10 essences des éléments sur les golems et les élémentaires du donjon.", "Collect 10 Essence of the Elements from the golems and elementals of the dungeon."), { faction = "Horde", targets = { "n8905", "n8906", "n8908" } }),
+        D(9015, L("Placer la Bannière de provocation au centre du Cercle de la loi pendant la sentence du juge Mornepierre, puis tuer Theldren et ses gladiateurs.", "Place the Banner of Provocation in the center of the Ring of the Law while High Justice Grimstone sentences you, then slay Theldren and his gladiators."), { targets = { "n16059" } }),
         -- Turn-ins
         T(3801, "n8888"),
         T(3907, "n9084", { faction = "Horde" }),
@@ -326,7 +326,7 @@ ns:RegisterDungeon("BRD", function() return {
         T(9015, "n16016"),
         -- Follow-ups started in the dungeon
         A(3802, "n8888"),
-        D(3802, L("Tuer Fineous Darkvire et récupérer le grand marteau, Souillefer. Apporter Souillefer au sanctuaire de Thaur...", "Slay Fineous Darkvire and recover the great hammer, Ironfel. Take Ironfel to the Shrine of Thaurissan and p..."), { targets = { "n9056" } }),
+        D(3802, L("Tuer Fineous Darkvire, prendre son marteau Souillefer et le poser sur la statue de Franclorn Forgewright, au sanctuaire de Thaurissan.", "Slay Fineous Darkvire, take his hammer Ironfel and place it on the statue of Franclorn Forgewright in the Shrine of Thaurissan."), { targets = { "n9056" } }),
         T(3802, nil, { text = L("Objet : Monument de Franclorn Forgewright", "Object: Monument of Franclorn Forgewright") }),
         A(4001, "n9020", { faction = "Horde" }),
         T(4001, "n4949", { faction = "Horde" }),
@@ -341,13 +341,13 @@ ns:RegisterDungeon("BRD", function() return {
         D(4082, L("Pénétrer dans les Profondeurs de Blackrock et tuer les vils agresseurs !", "Venture to Blackrock Depths and destroy the vile aggressors!"), { faction = "Horde", targets = { "n8894", "n8893", "n8895" } }),
         T(4082, "n9077", { faction = "Horde" }),
         A(4121, "n9520", { faction = "Horde" }),
-        D(4121, L("Escortez votre prisonnier, Grark Lorkrub, au-delà des Steppes ardentes et du mont Blackrock, jusqu'à la gor...", "Escort your prisoner, Grark Lorkrub, through Burning Steppes and through Blackrock Mountain to the Searing ..."), { faction = "Horde" }),
+        D(4121, L("Escorter le prisonnier Grark Lorkrub par les Steppes ardentes et le mont Rochenoire jusqu'à la gorge des Vents brûlants.", "Escort the prisoner Grark Lorkrub through the Burning Steppes and Blackrock Mountain to the Searing Gorge."), { faction = "Horde" }),
         T(4121, "n9080", { faction = "Horde" }),
         A(4126, "n1267", { faction = "Alliance" }),
         D(4126, L("Apporter la Recette perdue de la Thunderbrew à Ragnar Thunderbrew à Kharanos.", "Bring the Lost Thunderbrew Recipe to Ragnar Thunderbrew in Kharanos."), { faction = "Alliance", targets = { "n9537", "n9541" } }),
         T(4126, "n1267", { faction = "Alliance" }),
         A(4132, "n9077", { faction = "Horde" }),
-        D(4132, L("Voyagez jusqu'aux Profondeurs de Blackrock et tuez le général Forgehargne ! Une fois votre mission accompli...", "Travel to Blackrock Depths and slay General Angerforge! Return to Warlord Goretooth when the task is complete."), { faction = "Horde", targets = { "n9033" } }),
+        D(4132, L("Tuer le général Forgehargne, puis retourner voir le seigneur de guerre Goretooth.", "Slay General Angerforge, then return to Warlord Goretooth."), { faction = "Horde", targets = { "n9033" } }),
         T(4132, "n9077", { faction = "Horde" }),
         A(4134, "n9078", { faction = "Horde" }),
         D(4134, L("Apporter la Recette perdue de la Thunderbrew à Vivian Lagrave à Kargath.", "Bring the Lost Thunderbrew Recipe to Vivian Lagrave in Kargath."), { faction = "Horde", targets = { "n9537", "n9541" } }),
@@ -367,7 +367,7 @@ ns:RegisterDungeon("BRD", function() return {
         A(4361, "n9021", { faction = "Alliance" }),
         T(4361, "n2784", { faction = "Alliance" }),
         A(4362, "n2784", { faction = "Alliance" }),
-        D(4362, L("Retourner dans les Profondeurs de Blackrock et secourir la Princesse Moira Bronzebeard, prisonnière de l'Em...", "Return to Blackrock Depths and rescue Princess Moira Bronzebeard from the evil clutches of Emperor Dagran T..."), { faction = "Alliance", targets = { "n9019" } }),
+        D(4362, L("Secourir la princesse Moira Bronzebeard : tuer l'empereur Dagran Thaurissan sans la tuer, elle.", "Rescue Princess Moira Bronzebeard: slay Emperor Dagran Thaurissan without killing her."), { faction = "Alliance", targets = { "n9019" } }),
         T(4362, "n8929", { faction = "Alliance" }),
         A(4363, "n8929", { faction = "Alliance" }),
         T(4363, "n2784", { faction = "Alliance" }),

@@ -12,7 +12,7 @@ local A, T, K, D = ns.Accept, ns.TurnIn, ns.Talk, ns.Do
 
 N.n1443 = { id = 1443, name = "Fel'zerul", map = 1435, x = 47.9, y = 54.8 }
 N.n5598 = { id = 5598, name = "Atal'ai Exile", map = 1425, x = 33.8, y = 75.2 }
-N.n5384 = { id = 5384, name = "Brohann Caskbelly", map = 1453, x = 66.8, y = 43.4, forever = true } -- Dwarven District, Forever Stormwind (the classic spawn is wrong on the new map)
+N.n5384 = { id = 5384, name = "Brohann Caskbelly", map = 1453, x = 69.5, y = 40.4, forever = true } -- Dwarven District, Forever Stormwind (the classic spawn is wrong on the new map)
 N.n5635 = { id = 5635, name = "Falstad Wildhammer", map = 1425, x = 11.8, y = 46.8 }
 N.n5636 = { id = 5636, name = "Gryphon Master Talonaxe", map = 1425, x = 9.8, y = 44.5 }
 N.n5634 = { id = 5634, name = "Rhapsody Shindigger", map = 1425, x = 26.9, y = 48.6 }
@@ -101,7 +101,7 @@ ns:RegisterDungeon("ST", function() return {
         A(1451, "n5636", { faction = "Alliance" }),
         T(1451, "n5634", { faction = "Alliance" }),
         A(1452, "n5634", { faction = "Alliance" }),
-        D(1452, L("Rhapsody Shindigger dans les Hinterlands veut que vous lui rameniez 3 Gésiers de roc, 3 Foies de Groddoc et...", "Rhapsody Shindigger in The Hinterlands wants you to bring him 3 Roc Gizzards, 3 Groddoc Livers and 3 Ironfu..."), { faction = "Alliance", targets = { "n5428", "n5429", "n5430", "n5268", "n5272", "n5274" } }),
+        D(1452, L("Rapporter 3 gésiers de roc, 3 foies de Groddoc et 3 foies de Ferpoil à Rhapsody Shindigger, dans les Hinterlands.", "Bring 3 Roc Gizzards, 3 Groddoc Livers and 3 Ironfur Livers to Rhapsody Shindigger in the Hinterlands."), { faction = "Alliance", targets = { "n5428", "n5429", "n5430", "n5268", "n5272", "n5274" } }),
         T(1452, "n5634", { faction = "Alliance" }),
         A(1469, "n5634", { faction = "Alliance" }),
         T(1469, "n5384", { faction = "Alliance" }),
@@ -117,7 +117,7 @@ ns:RegisterDungeon("ST", function() return {
         D(4787, L("Apporter l'Oeuf antique à Yeh'kinya à Tanaris.", "Bring the Ancient Egg to Yeh'kinya in Tanaris.")),
         T(4787, "n8579"),
         A(4145, "n9118", { faction = "Horde" }),
-        D(4145, L("Chasser 5 Flagellants Pétale-de-sang, 5 Batteurs Pétale-de-sang, 5 Ecorcheurs Pétale-de-sang et 5 Trappeurs...", "Hunt 5 Bloodpetal Lashers, 5 Bloodpetal Threshers, 5 Bloodpetal Flayers and 5 Bloodpetal Trappers for Lario..."), { faction = "Horde", targets = { "n6509", "n6512", "n6510", "n6511" } }),
+        D(4145, L("Tuer 5 Flagellants, 5 Batteurs, 5 Écorcheurs et 5 Trappeurs pétale-de-sang pour Larion, au refuge des Marshal.", "Kill 5 Bloodpetal Lashers, 5 Threshers, 5 Flayers and 5 Trappers for Larion at Marshal's Refuge."), { faction = "Horde", targets = { "n6509", "n6512", "n6510", "n6511" } }),
         T(4145, "n9118", { faction = "Horde" }),
         A(4147, "n9118", { faction = "Horde" }),
         T(4147, "n8496", { faction = "Horde" }),

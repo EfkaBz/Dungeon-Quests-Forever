@@ -45,8 +45,8 @@ for _, key in ipairs({ "DM", "SFK" }) do
     ns:AddGuideSteps(key, function() return {
         groups = { { steps = {
             D(95036, key == "DM"
-                and L("Bois de chêne de blanchepierre (Mortemines) pour Trevan Rol", "Whitestone Oak Lumber (Deadmines) for Trevan Rol")
-                or L("Lingot d'argent enchanté (donjon d'Ombrecroc) pour Trevan Rol", "Enchanted Silver Ingot (Shadowfang Keep) for Trevan Rol"),
+                and L("Bois de chêne de blanchepierre pour Trevan Rol : gobelins de la salle de Sneed", "Whitestone Oak Lumber for Trevan Rol: goblins of Sneed's room")
+                or L("Lingot d'argent enchanté pour Trevan Rol : sur la table à côté d'Arugal", "Enchanted Silver Ingot for Trevan Rol: on the table next to Arugal"),
                 H(C("PALADIN"))),
         } } },
     } end)

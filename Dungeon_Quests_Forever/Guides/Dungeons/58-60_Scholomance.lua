@@ -17,9 +17,9 @@ N.n7448 = { id = 7448, name = "Chillwind Chimaera", map = 1452, x = 68.5, y = 52
 N.n7449 = { id = 7449, name = "Chillwind Ravager", map = 1452, x = 60.4, y = 21.8 }
 N.n11036 = { id = 11036, name = "Leonid Barthalomew the Revered", map = 1423, x = 73.9, y = 49.0 }
 N.n11286 = { id = 11286, name = "Magistrate Marduke", map = 1422, x = 70.6, y = 74.1 }
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16033 = { id = 16033, name = "Bodley" }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n9017 = { id = 9017, name = "Lord Incendius" }
 N.n9816 = { id = 9816, name = "Pyroguard Emberseer" }
 N.n15206 = { id = 15206, name = "The Duke of Cynders" }
@@ -98,7 +98,7 @@ ns:RegisterDungeon("SCHOLO", function() return {
     steps = {
         -- Pre-quests
         A(4726, "n10267"),
-        D(4726, L("Apporter 8 Essences de Rejeton et le Draco-Incarcinatrix 900 à Tinkee Steamboil à la Corniche des flammes d...", "Bring 8 Broodling Essence and the Draco-Incarcinatrix 900 to Tinkee Steamboil at the Flame Crest in the Bur...")),
+        D(4726, L("Rapporter 8 essences de rejeton (à prendre avec le Draco-Incarcinatrix 900) à Tinkee Steamboil, à la corniche des flammes.", "Bring 8 Broodling Essence (taken with the Draco-Incarcinatrix 900) to Tinkee Steamboil at Flame Crest.")),
         T(4726, "n10267"),
         A(4808, "n10267"),
         T(4808, "n10468"),
@@ -110,7 +110,7 @@ ns:RegisterDungeon("SCHOLO", function() return {
         A(4734, "n10267"),
         T(4734, "n10267"),
         A(4735, "n10267"),
-        D(4735, L("Apporter 8 Oeufs de dragon collectés et le Module collectronique à Tinkee Steamboil à la Corniche des flamm...", "Bring 8 Collected Dragon Eggs and the Collectronic Module to Tinkee Steamboil at Flame Crest in the Burning...")),
+        D(4735, L("Rapporter 8 œufs de dragon collectés et le Module collectronique à Tinkee Steamboil, à la corniche des flammes.", "Bring 8 Collected Dragon Eggs and the Collectronic Module to Tinkee Steamboil at Flame Crest.")),
         T(4735, "n10267"),
         A(5522, "n10267"),
         T(5522, "n11036"),
@@ -119,7 +119,7 @@ ns:RegisterDungeon("SCHOLO", function() return {
         A(9032, "n16012", { faction = "Horde" }),
         T(9032, "n16033", { faction = "Horde" }),
         A(8961, "n16033"),
-        D(8961, L("Récupérez l’Incendicite d’Incendius, la Braise du prophète ardent sur le pyrogarde Prophète ardent et les C...", "Gather the Incendicite of Incendius, the Ember of Emberseer and the Cinder of Cynders, along with a Hallowe..."), { targets = { "n9017", "n9816", "n15206" } }),
+        D(8961, L("Récupérer l'incendicite d'Incendius (Profondeurs de Rochenoire), la braise de Prophète ardent (sommet du pic Rochenoire), les cendres d'Asharell (Steppes ardentes, 72.3 68.3) et un brasero béni pour Bodley.", "Gather the Incendicite of Incendius (Blackrock Depths), the Ember of Emberseer (Upper Blackrock Spire), the Ash of Asharell (Burning Steppes, 72.3 68.3) and a Hallowed Brazier for Bodley."), { targets = { "n9017", "n9816" } }),
         T(8961, "n16033"),
         A(8962, "n16033"),
         D(8962, L("Procurez-vous des Restes druidiques et rapportez-les à Bodley, à l’intérieur du mont Rochenoire.", "Acquire Druidical Remains and return them to Bodley inside Blackrock Mountain."), { targets = { "n11730", "n11731", "n11732", "n11733" } }),
@@ -134,13 +134,13 @@ ns:RegisterDungeon("SCHOLO", function() return {
         D(8965, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8965, "n16033"),
         A(8966, "n16033"),
-        D(8966, L("Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez vo...", "Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him. Return to Bodley insi..."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
+        D(8966, L("Utiliser le Brasero de signal pour invoquer Mor Sabot-gris et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Mor Grayhoof and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
         T(8966, "n16033"),
         A(8967, "n16033"),
-        D(8967, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
+        D(8967, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the amulet and the brazier back to Bodley."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
         T(8967, "n16033"),
         A(8968, "n16033"),
-        D(8968, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos et les tuer. Retournez voir Bodley, à l'intéri...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
+        D(8968, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
         T(8968, "n16033"),
         -- Accept the dungeon quests
         A(5531, "n11036"),
@@ -150,11 +150,11 @@ ns:RegisterDungeon("SCHOLO", function() return {
         A(5529, "n11035"),
         A(8969, "n16033"),
         -- Inside the dungeon
-        D(5341, L("S’aventurer jusqu’à Scholomance et récupérer la fortune de la famille Barov. Cette fortune se compose de qu...", "Venture to the Scholomance and recover the Barov family fortune. Four deeds make up this fortune: The Deed ..."), { faction = "Horde" }),
-        D(5343, L("S’aventurer jusqu’à la Scholomance et récupérer la fortune de la famille Barov. Cette fortune se compose de...", "Venture to the Scholomance and recover the Barov family fortune. Four deeds make up this fortune: The Deed ..."), { faction = "Alliance" }),
-        D(5382, L("Trouver le docteur Theolen Krastinov à l’intérieur de la Scholomance. Le tuer, puis brûler le Cadavre d’Eva...", "Find Doctor Theolen Krastinov inside the Scholomance. Destroy him, then burn the Remains of Eva Sarkhoff an..."), { targets = { "n11261" } }),
+        D(5341, L("Récupérer les quatre titres de propriété de la famille Barov : Caer Darrow, Brill, Moulin-de-Tarren et Austrivage.", "Recover the four deeds of the Barov family: Caer Darrow, Brill, Tarren Mill and Southshore."), { faction = "Horde" }),
+        D(5343, L("Récupérer les quatre titres de propriété de la famille Barov : Caer Darrow, Brill, Moulin-de-Tarren et Austrivage.", "Recover the four deeds of the Barov family: Caer Darrow, Brill, Tarren Mill and Southshore."), { faction = "Alliance" }),
+        D(5382, L("Tuer le docteur Theolen Krastinov, puis brûler les restes d'Eva Sarkhoff et de Lucien Sarkhoff.", "Slay Doctor Theolen Krastinov, then burn the Remains of Eva Sarkhoff and of Lucien Sarkhoff."), { targets = { "n11261" } }),
         D(5529, L("Tuer 20 Jeunes pestiférés, puis retourner auprès de Betina Bigglezink à la Chapelle de l’Espoir de Lumière.", "Kill 20 Plagued Hatchlings, then return to Betina Bigglezink at the Light's Hope Chapel."), { targets = { "n10678" } }),
-        D(8969, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
+        D(8969, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
         -- Turn-ins
         T(5531, "n11035"),
         T(5341, "n11022", { faction = "Horde" }),
@@ -169,20 +169,20 @@ ns:RegisterDungeon("SCHOLO", function() return {
         D(8988, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8988, "n16033"),
         A(8992, "n16033"),
-        D(8992, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118" } }),
+        D(8992, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16118" } }),
         T(8992, "n16033"),
         -- Follow-ups started in the dungeon
         A(4771, "n11035"),
-        D(4771, L("Placer le Gambit de l'aube dans la Chambre des visions de Scholomance. Vaincre Vectus, puis retourner auprè...", "Place Dawn's Gambit in the Viewing Room of the Scholomance. Defeat Vectus, then return to Betina Bigglezink."), { targets = { "n10432" } }),
+        D(4771, L("Placer le Gambit de l'aube dans la Chambre des visions et vaincre Vectus, puis retourner voir Betina Bigglezink.", "Place Dawn's Gambit in the Viewing Room and defeat Vectus, then return to Betina Bigglezink."), { targets = { "n10432" } }),
         T(4771, "n11035"),
         A(5515, "n11216"),
-        D(5515, L("Trouver Jandice Barov dans Scholomance et la tuer. Sur son cadavre, récupérer le Sac des horreurs de Krasti...", "Locate Jandice Barov in the Scholomance and destroy her. From her corpse recover Krastinov's Bag of Horrors..."), { targets = { "n10503" } }),
+        D(5515, L("Tuer Jandice Barov et prendre le Sac des horreurs de Krastinov sur son cadavre.", "Slay Jandice Barov and take Krastinov's Bag of Horrors from her corpse."), { targets = { "n10503" } }),
         T(5515, "n11216"),
         A(5384, "n11216"),
-        D(5384, L("Revenir à Scholomance avec le Sang des innocents. Trouver le porche et placer le Sang des innocents dans le...", "Return to the Scholomance with the Blood of Innocents. Find the porch and place the Blood of Innocents in t..."), { targets = { "n10506" } }),
+        D(5384, L("Placer le Sang des innocents dans le brasero du porche pour invoquer Kirtonos, puis le tuer.", "Place the Blood of Innocents in the brazier of the porch to summon Kirtonos, then slay him."), { targets = { "n10506" } }),
         T(5384, "n11216"),
         A(5461, "n11286"),
-        D(5461, L("Voyager jusqu’aux hautes-terres d'Arathi, et aller aux ruines de Stromgarde. Fouiller Stromgarde pour trouv...", "Travel to the Arathi Highlands, to the ruins of Stromgarde. Search Stromgarde for a Keepsake of Remembrance...")),
+        D(5461, L("Chercher un Souvenir de mémoire dans les ruines de Stromgarde (hautes-terres d'Arathi) et le rapporter au magistrat Marduke.", "Search the ruins of Stromgarde (Arathi Highlands) for a Keepsake of Remembrance and bring it to Magistrate Marduke.")),
         T(5461, "n11286"),
         A(5462, "n11286"),
         T(5462, "n11036"),
@@ -193,7 +193,7 @@ ns:RegisterDungeon("SCHOLO", function() return {
         A(5465, "n11036"),
         T(5465, "n11286"),
         A(5466, "n11286"),
-        D(5466, L("Trouver Ras Murmegivre dans Scholomance. Après l’avoir trouvé, utiliser le Souvenir lié sur son visage mort...", "Find Ras Frostwhisper in the Scholomance. When you have found him, use the Soulbound Keepsake on his undead..."), { targets = { "n10508" } }),
+        D(5466, L("Utiliser le Souvenir lié sur Ras Murmegivre pour lui rendre sa forme humaine, le tuer et prendre sa tête.", "Use the Soulbound Keepsake on Ras Frostwhisper to turn him back into a human, slay him and take his head."), { targets = { "n10508" } }),
         T(5466, "n11286"),
     },
 } end)

@@ -9,22 +9,23 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- (type:quest:n), so they can go anywhere without moving saved checks.
 -- ===================================================================
 
-N.q8_katherine = { id = 0, name = "Katherine the Pure", map = 1453, x = 48.5, y = 49.1, forever = true } -- Cathedral of Light
-N.q8_aeonas    = { id = 0, name = "Aeonas" } -- rear chamber of the Cathedral, then the Cathedral of Light
-N.q8_delgren   = { id = 0, name = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, forever = true } -- Astranaar
-N.q8_ursula    = { id = 0, name = "Ursula Deline", map = 1453, x = 38.4, y = 84.5, forever = true } -- Mage Quarter (converted from Classic)
+N.q8_katherine = { id = 5492, name = "Katherine the Pure", map = 1453, x = 48.5, y = 49.1, forever = true } -- Cathedral of Light
+N.q8_aeonas    = { id = 217996, name = "Aeonas" } -- rear chamber of the Cathedral (dungeon)
+N.q8_aeonas_sw = { id = 218160, name = "Aeonas the Vindicated", map = 1453, x = 48.7, y = 49.1, forever = true } -- Cathedral of Light
+N.q8_delgren   = { id = 3663, name = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, forever = true } -- Astranaar
+N.q8_ursula    = { id = 5495, name = "Ursula Deline", map = 1453, x = 39.9, y = 84.2, forever = true } -- Mage Quarter (converted from Classic)
 N.q8_orb       = { id = 0, name = "Strange Orb", map = 1439, x = 56.2, y = 26.4, forever = true }
 N.q8_spear     = { id = 0, name = "Spear of Mannoroth", map = 1440, x = 89.0, y = 77.0, forever = true }
 N.q8_hammer    = { id = 0, name = "Broken Warhammer", map = 1443, x = 52.7, y = 84.8, forever = true }
 
 -- Krol'dok (Horde): Clubtoe and the Twilight Brute in the Sunnyglade cave
-N.q8_clubtoe = { id = 0, name = "Clubtoe", map = 2548, x = 50.0, y = 47.0, forever = true }
-N.q8_brute   = { id = 0, name = "Twilight Brute", map = 2548, x = 49.2, y = 46.7, forever = true }
+N.q8_clubtoe = { id = 260931, name = "Clubtoe", map = 2548, x = 50.0, y = 47.0, forever = true }
+N.q8_brute   = { id = 261208, name = "Twilight Brute", map = 2548, x = 49.2, y = 46.7, forever = true }
 
 -- Blackmaw Hold: Korsa, Graal, Gorn One Eye; Rageroar's spot (Ursolan)
-N.q8_korsa = { id = 0, name = "Korsa", map = 1447, x = 63.0, y = 23.3, forever = true }
-N.q8_graal = { id = 0, name = "Graal", map = 1447, x = 65.9, y = 14.4, forever = true }
-N.q8_gorn  = { id = 0, name = "Gorn One Eye", map = 1448, x = 65.2, y = 2.6, forever = true }
+N.q8_korsa = { id = 236770, name = "Korsa", map = 1447, x = 63.0, y = 21.4, forever = true }
+N.q8_graal = { id = 237007, name = "Graal", map = 1447, x = 66.6, y = 14.6, forever = true }
+N.q8_gorn  = { id = 11555, name = "Gorn One Eye", map = 1448, x = 65.2, y = 2.6, forever = true }
 if N.ql_gatekeeper_rageroar and not N.ql_gatekeeper_rageroar.map then
     N.ql_gatekeeper_rageroar.map, N.ql_gatekeeper_rageroar.x, N.ql_gatekeeper_rageroar.y = 1447, 42.4, 20.2
     N.ql_gatekeeper_rageroar.forever = true
@@ -64,7 +65,7 @@ ns:AddGuideSteps("SMCATH", function() return {
             D(79963, L("Soigner Aeonas (jusqu'à sa vie pleine)", "Heal Aeonas (to full health)"), P()),
             T(79963, "q8_aeonas", P()),
             A(79970, "q8_aeonas", P()),
-            T(79970, "q8_aeonas", P({ text = L("Aeonas, Cathédrale de la Lumière (Hurlevent)", "Aeonas, Cathedral of Light (Stormwind)"),
+            T(79970, "q8_aeonas_sw", P({ text = L("Aeonas, Cathédrale de la Lumière (Hurlevent)", "Aeonas, Cathedral of Light (Stormwind)"),
                 map = 1453, x = 48.5, y = 49.1 })),
         } },
         -- the quests that open A Brother In Need (from level 35)
@@ -93,10 +94,9 @@ ns:AddGuideSteps("SMCATH", function() return {
             T(79939, "q8_katherine", P()),
             A(79940, "q8_katherine", P()),
             T(79940, "q8_katherine", P()),
-            A(79945, "q8_katherine", P()),
-            D(79945, L("Port de Menethil : prendre le bateau du maître pêcheur vers la cabane d'Aeonas au sud, fouiller le croisé écarlate, tuer l'assassin (élite 40), utiliser les ordres",
-                "Menethil Harbor: take the fishing trainer's boat south to Aeonas's hut, inspect the fallen Scarlet Crusader, kill the assassin (level 40 elite), use the orders"),
-                P({ map = 1437 })),
+            A(79945, nil, P({ text = L("Port de Menethil : prendre le bateau du maître pêcheur vers la cabane d'Aeonas au sud, fouiller le croisé écarlate, tuer l'assassin (élite 40), utiliser les ordres",
+                "Menethil Harbor: take the fishing trainer's boat south to Aeonas's hut, inspect the fallen Scarlet Crusader, kill the assassin (level 40 elite), use the orders"), map = 1437 })),
+            D(79945, L("Rapporter les ordres du Grand croisé à Katherine", "Bring the Orders from the Grand Crusader back to Katherine"), P({ map = 1453, x = 48.5, y = 49.1 })),
             T(79945, "q8_katherine", P()),
         } },
     },
@@ -196,10 +196,10 @@ ns:AddGuideSteps("NOIREG", function() return {
                     "Korsa, outside Legashi Stronghold: take ONE of her quests (Master Feardred, Thinning Their Forces, or Later, Satyr from Graal, caged at 65.9, 14.4)") }),
             D(86777, L("Faire la quête choisie : tuer Maître Feardred (amulette), OU 6 Hellraisers, 4 Soulstealers et 2 Blackguards Legashi, OU libérer Graal",
                 "Do the quest you took: kill Master Feardred (amulet), OR 6 Legashi Hellraisers, 4 Soulstealers and 2 Blackguards, OR free Graal"),
-                { doneBy = { 86792, 86796 }, map = 1447, x = 63.0, y = 23.3 }),
+                { doneBy = { 86792, 86796 }, map = 1447, x = 63.0, y = 21.4 }),
             T(86777, "q8_korsa", { doneBy = { 86792, 86796 } }),
             A(86797, "q8_korsa"),
-            T(86797, "ql_gatekeeper_rageroar", { text = L("Gatekeeper Rageroar, Ursolan", "Gatekeeper Rageroar, Ursolan") }),
+            T(86797, "ql_gatekeeper_rageroar", { text = L("Gatekeeper Rageroar, à Ursolan", "Gatekeeper Rageroar, Ursolan") }),
             A(86798, "ql_gatekeeper_rageroar"),
             T(86798, "q8_gorn", { text = L("Gorn One Eye, Repaire des Grumegueules (Gangrebois)", "Gorn One Eye, Timbermaw Hold (Felwood)") }),
             A(87346, "q8_gorn"),
@@ -208,7 +208,7 @@ ns:AddGuideSteps("NOIREG", function() return {
             T(87346, "q8_gorn"),
             A(86814, "q8_gorn"),
             D(86814, L("Planter la bannière de guerre Grumegueule au bastion Legashi et tuer le prince Halanox (élite : venez en groupe)",
-                "Plant the Timbermaw War Banner at Legashi Stronghold and kill Prince Halanox (elite: bring a group)"), { map = 1447, x = 63.0, y = 23.3 }),
+                "Plant the Timbermaw War Banner at Legashi Stronghold and kill Prince Halanox (elite: bring a group)"), { map = 1447, x = 63.0, y = 21.4 }),
             T(86814, "ql_gatekeeper_rageroar"),
         } },
     },

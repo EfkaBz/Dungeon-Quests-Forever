@@ -11,9 +11,9 @@ local A, T, K, D = ns.Accept, ns.TurnIn, ns.Talk, ns.Do
 -- Wing assignment: Pusillin, Lethtendris, Alzzin, Isalien.
 -- ===================================================================
 
-N.n16013 = { id = 16013, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
+N.n16013 = { id = 230319, name = "Deliana", map = 1455, x = 43.5, y = 52.6 }
 N.n16033 = { id = 16033, name = "Bodley" }
-N.n16012 = { id = 16012, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
+N.n16012 = { id = 230317, name = "Mokvar", map = 1454, x = 35.0, y = 38.3 }
 N.n9017 = { id = 9017, name = "Lord Incendius" }
 N.n9816 = { id = 9816, name = "Pyroguard Emberseer" }
 N.n15206 = { id = 15206, name = "The Duke of Cynders" }
@@ -77,7 +77,7 @@ ns:RegisterDungeon("DME", function() return {
         A(9032, "n16012", { faction = "Horde" }),
         T(9032, "n16033", { faction = "Horde" }),
         A(8961, "n16033"),
-        D(8961, L("Récupérez l’Incendicite d’Incendius, la Braise du prophète ardent sur le pyrogarde Prophète ardent et les C...", "Gather the Incendicite of Incendius, the Ember of Emberseer and the Cinder of Cynders, along with a Hallowe..."), { targets = { "n9017", "n9816", "n15206" } }),
+        D(8961, L("Récupérer l'incendicite d'Incendius (Profondeurs de Rochenoire), la braise de Prophète ardent (sommet du pic Rochenoire), les cendres d'Asharell (Steppes ardentes, 72.3 68.3) et un brasero béni pour Bodley.", "Gather the Incendicite of Incendius (Blackrock Depths), the Ember of Emberseer (Upper Blackrock Spire), the Ash of Asharell (Burning Steppes, 72.3 68.3) and a Hallowed Brazier for Bodley."), { targets = { "n9017", "n9816" } }),
         T(8961, "n16033"),
         A(8962, "n16033"),
         D(8962, L("Procurez-vous des Restes druidiques et rapportez-les à Bodley, à l’intérieur du mont Rochenoire.", "Acquire Druidical Remains and return them to Bodley inside Blackrock Mountain."), { targets = { "n11730", "n11731", "n11732", "n11733" } }),
@@ -92,13 +92,13 @@ ns:RegisterDungeon("DME", function() return {
         D(8965, L("Prélevez des Cendres d’âme de banni, puis retournez voir Bodley à l’intérieur du mont Rochenoire.", "Obtain Soul Ashes of the Banished and return them to Bodley inside Blackrock Mountain."), { targets = { "n7071", "n7072", "n7075" } }),
         T(8965, "n16033"),
         A(8966, "n16033"),
-        D(8966, L("Utilisez le Brasero de signal pour invoquer l’esprit de Mor Sabot-gris, puis tuez-le. Ensuite, retournez vo...", "Use the Brazier of Beckoning to summon forth the spirit of Mor Grayhoof and slay him. Return to Bodley insi..."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
+        D(8966, L("Utiliser le Brasero de signal pour invoquer Mor Sabot-gris et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Mor Grayhoof and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16080", "n16097", "n16101", "n16102" } }),
         T(8966, "n16033"),
         A(8968, "n16033"),
-        D(8968, L("Utilisez le Brasero de signal pour invoquer Jarien et Sothos et les tuer. Retournez voir Bodley, à l'intéri...", "Use the Brazier of Beckoning to summon forth Jarien and Sothos and slay them. Return to Bodley inside Black..."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
+        D(8968, L("Utiliser le Brasero de signal pour invoquer Jarien et Sothos et les tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Jarien and Sothos and slay them, then bring the amulet and the brazier back to Bodley."), { targets = { "n16101", "n16102", "n16080", "n16097" } }),
         T(8968, "n16033"),
         A(8969, "n16033"),
-        D(8969, L("Utilisez le Brasero de signal pour invoquer l’esprit de Kormok, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Kormok and slay him. Return to Bodley inside Bla..."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
+        D(8969, L("Utiliser le Brasero de signal pour invoquer Kormok et le tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Kormok and slay him, then bring the amulet and the brazier back to Bodley."), { targets = { "n16118", "n16080", "n16097", "n16101", "n16102" } }),
         T(8969, "n16033"),
         A(8970, "n16033"),
         D(8970, L("Récupérez 20 Varechs de sang sur les nagas Strashaz, puis retournez voir Bodley au mont Rochenoire.", "Gather 20 Bloodkelp from the Strashaz naga and then return to Bodley inside Blackrock Mountain."), { targets = { "n4364", "n4366", "n4370", "n4371" } }),
@@ -113,9 +113,9 @@ ns:RegisterDungeon("DME", function() return {
         A(8967, "n16033"),
         A(8990, "n16033"),
         -- Inside the dungeon
-        D(7441, L("Rendez-vous à Hache-tripes et trouvez le diablotin Pusillin. Persuadez-le par tous les moyens de vous rendr...", "Travel to Dire Maul and locate the Imp, Pusillin. Convince Pusillin to give you Azj'Tordin's Book of Incant..."), { targets = { "n14354" } }),
-        D(8967, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
-        D(8990, L("Utilisez le Brasero de signal pour invoquer l’esprit d’Isalien, puis tuez-le. Retournez voir Bodley, à l'in...", "Use the Brazier of Beckoning to summon forth the spirit of Isalien and slay her. Return to Bodley inside Bl..."), { targets = { "n16097" } }),
+        D(7441, L("Suivre le diablotin Pusillin et le tuer pour reprendre le Livre des incantations d'Azj'Tordin.", "Chase the imp Pusillin and kill him to take back Azj'Tordin's Book of Incantations."), { targets = { "n14354" } }),
+        D(8967, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the amulet and the brazier back to Bodley."), { targets = { "n16097", "n16080", "n16101", "n16102" } }),
+        D(8990, L("Utiliser le Brasero de signal pour invoquer Isalien et la tuer, puis rapporter l'amulette reconstituée et le brasero à Bodley.", "Use the Brazier of Beckoning to summon Isalien and slay her, then bring the recombined amulet and the brazier back to Bodley."), { targets = { "n16097" } }),
         -- Turn-ins
         T(7441, "n14355"),
         T(7494, "n7877", { faction = "Alliance" }),

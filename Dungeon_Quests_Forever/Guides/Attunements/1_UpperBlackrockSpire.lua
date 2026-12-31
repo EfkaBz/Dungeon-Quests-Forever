@@ -9,7 +9,7 @@ local A, T, K, D = ns.Accept, ns.TurnIn, ns.Talk, ns.Do
 -- Needed for Blackwing Lair and the Onyxia attunement (General Drakkisath).
 -- ===================================================================
 -- Blackrock Mountain NPCs: placed at the mountain entrance (Searing Gorge side)
-N.att_vaelan     = { id = 10296, name = "Vaelan", map = 1427, x = 34.8, y = 85.3 }
+N.att_vaelan     = { id = 10299, name = "Scarshield Infiltrator", map = 1427, x = 34.8, y = 85.3 }
 N.att_emberstrife = { id = 10321, name = "Emberstrife", map = 1445, x = 56.7, y = 87.7 }
 N.att_grunt      = { id = 9043, name = "Scarshield Grunt",     enemy = true }
 N.att_sentry     = { id = 9044, name = "Scarshield Sentry",    enemy = true }

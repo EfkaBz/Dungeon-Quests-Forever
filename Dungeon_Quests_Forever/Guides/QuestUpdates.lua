@@ -31,8 +31,8 @@ N.qu_first_mate_fitzsimmons = { id = 1239, name = "First Mate Fitzsimmons", map 
 N.qu_gorzeeki_wildeyes = { id = 14437, name = "Gorzeeki Wildeyes", map = 1428, x = 12.4, y = 31.4, forever = true }
 N.qu_gregan_brewspewer = { id = 7775, name = "Gregan Brewspewer", map = 1444, x = 45, y = 25.4, forever = true }
 N.qu_greta_mosshoof = { id = 10922, name = "Greta Mosshoof" }
-N.qu_grimand_elmore = { id = 1416, name = "Grimand Elmore", map = 1453, x = 51.6, y = 12.2, forever = true }
-N.qu_high_priest_rohan = { id = 11406, name = "High Priest Rohan", map = 1455, x = 23.4, y = 6.4, forever = true }
+N.qu_grimand_elmore = { id = 1416, name = "Grimand Elmore", map = 1453, x = 59.7, y = 33.8, forever = true }
+N.qu_high_priest_rohan = { id = 11406, name = "High Priest Rohan", map = 1455, x = 24.7, y = 8.2, forever = true }
 N.qu_high_priest_thel_danis = { id = 1854, name = "High Priest Thel'danis", map = 1422, x = 51.8, y = 82.4, forever = true }
 N.qu_impsy = { id = 14470, name = "Impsy", map = 1448, x = 41.4, y = 44.8, forever = true }
 N.qu_james_halloran = { id = 2094, name = "James Halloran", map = 1437, x = 8, y = 55, forever = true }
@@ -40,7 +40,7 @@ N.qu_jaron_stoneshaper = { id = 10301, name = "Jaron Stoneshaper", map = 1452, x
 N.qu_jordan_stilwell = { id = 6181, name = "Jordan Stilwell", map = 1426, x = 52.6, y = 36.8, forever = true }
 N.qu_lady_sylvanas_windrunner = { id = 10181, name = "Lady Sylvanas Windrunner", map = 1458, x = 58, y = 91.6, forever = true }
 N.qu_lord_banehollow = { id = 9516, name = "Lord Banehollow", map = 1448, x = 36, y = 44.4, forever = true }
-N.qu_lord_grayson_shadowbreaker = { id = 928, name = "Lord Grayson Shadowbreaker", map = 1453, x = 49.4, y = 47.6, forever = true }
+N.qu_lord_grayson_shadowbreaker = { id = 928, name = "Lord Grayson Shadowbreaker", map = 1453, x = 48.4, y = 50.2, forever = true }
 N.qu_lord_jorach_ravenholdt = { id = 6768, name = "Lord Jorach Ravenholdt", map = 1416, x = 86, y = 79, forever = true }
 N.qu_lorekeeper_javon = { id = 14381, name = "Lorekeeper Javon" }
 N.qu_lorekeeper_kildrath = { id = 14383, name = "Lorekeeper Kildrath" }
@@ -172,13 +172,13 @@ ns:AddGuideSteps("EXCAV", function() return {
             A(463, "qu_first_mate_fitzsimmons", { faction = "Alliance" }),
             T(463, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
             A(276, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
-            D(276, L("Tuez 15 gnolls Mosshide et 10 bâtards Mosshide, puis retournez voir Rethiel le Gardien vert.", "Kill 15 Mosshide Gnolls and 10 Mosshide Mongrels, then return to Rethiel the Greenwarden."), { faction = "Alliance", map = 1437, x = 56.2, y = 40.6 }),
+            D(276, L("Tuez 15 gnolls Mosshide et 10 bâtards Mosshide, puis retournez voir Rethiel le Gardien vert.", "Kill 15 Mosshide Gnolls and 10 Mosshide Mongrels, then return to Rethiel the Greenwarden."), { faction = "Alliance", map = 1437, x = 56.4, y = 40.4 }),
             T(276, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
             A(277, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
-            D(277, L("Apportez 9 silex grossiers à Rethiel le Gardien vert.", "Bring Rethiel the Greenwarden 9 Crude Flints."), { faction = "Alliance", map = 1437, x = 56.2, y = 40.6 }),
+            D(277, L("Apportez 9 silex grossiers à Rethiel le Gardien vert.", "Bring Rethiel the Greenwarden 9 Crude Flints."), { faction = "Alliance", map = 1437, x = 56.4, y = 40.4 }),
             T(277, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
             A(275, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
-            D(275, L("Tuez 12 rampants des marais, puis retournez voir Rethiel le Gardien vert.", "Kill 12 Fen Creepers, then return to Rethiel the Greenwarden."), { faction = "Alliance", map = 1437, x = 56.2, y = 40.6 }),
+            D(275, L("Tuez 12 rampants des marais, puis retournez voir Rethiel le Gardien vert.", "Kill 12 Fen Creepers, then return to Rethiel the Greenwarden."), { faction = "Alliance", map = 1437, x = 56.4, y = 40.4 }),
             T(275, "qu_rethiel_the_greenwarden", { faction = "Alliance" }),
         } },
     },
@@ -518,13 +518,13 @@ ns:AddGuideSteps("DMW", function() return {
         } },
         { before = nil, steps = {
             A(7637, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7637, L("Rendez-vous à Ironforge et procurez-vous l’Encensoir d’exorcisme du grand prêtre Rohan. Pour vous le procurer, il vous faudra verser une donation de 150 pièces d’or.", "Travel to Ironforge and get High Priest Rohan's Exorcism Censer. You will need to make a donation of 150 gold in order to secure it."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 49.4, y = 47.6 }),
+            D(7637, L("Rendez-vous à Ironforge et procurez-vous l’Encensoir d’exorcisme du grand prêtre Rohan. Pour vous le procurer, il vous faudra verser une donation de 150 pièces d’or.", "Travel to Ironforge and get High Priest Rohan's Exorcism Censer. You will need to make a donation of 150 gold in order to secure it."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 48.4, y = 50.2 }),
             T(7637, "qu_high_priest_rohan", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7639, "qu_high_priest_rohan", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7639, L("Ramener l’Encensoir d’exorcisme au seigneur Grayson Shadowbreaker, dans le Quartier de cathédrale de Stormwind.", "Return the Exorcism Censer to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1455, x = 23.4, y = 6.4 }),
+            D(7639, L("Ramener l’Encensoir d’exorcisme au seigneur Grayson Shadowbreaker, dans le Quartier de cathédrale de Stormwind.", "Return the Exorcism Censer to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1455, x = 24.7, y = 8.2 }),
             T(7639, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7640, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7640, L("Servez-vous de l’Encensoir d’exorcisme pour chasser les esprits qui tourmentent Val-Terreur. Lorsque vous aurez tué 25 Esprits de Val-Terreur, retournez voir le seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Use the Exorcism Censer to drive out the spirits that torment Terrordale. When you have slain 25 Terrordale Spirits, return to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 49.4, y = 47.6 }),
+            D(7640, L("Servez-vous de l’Encensoir d’exorcisme pour chasser les esprits qui tourmentent Val-Terreur. Lorsque vous aurez tué 25 Esprits de Val-Terreur, retournez voir le seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Use the Exorcism Censer to drive out the spirits that torment Terrordale. When you have slain 25 Terrordale Spirits, return to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 48.4, y = 50.2 }),
             T(7640, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7641, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             T(7641, "qu_grimand_elmore", { faction = "Alliance", ["class"] = "PALADIN" }),
@@ -592,47 +592,47 @@ ns:AddGuideSteps("DMN", function() return {
     },
     groups = {
         { before = nil, steps = {
-            A(7506, nil, { onlyIfStarted = true, text = L("The Emerald Dream: Drops in Dire Maul; also tradeable", "The Emerald Dream: Drops in Dire Maul; also tradeable"), ["class"] = "DRUID" }),
+            A(7506, nil, { onlyIfStarted = true, text = L("The Emerald Dream : butin de Hache-tripes, s'échange aussi", "The Emerald Dream: Drops in Dire Maul; also tradeable"), ["class"] = "DRUID" }),
             D(7506, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "DRUID" }),
             T(7506, "qu_lorekeeper_javon", { onlyIfStarted = true, ["class"] = "DRUID" }),
         } },
         { before = nil, steps = {
-            A(7503, nil, { onlyIfStarted = true, text = L("The Greatest Race of Hunters: Drops in Dire Maul; also tradeable", "The Greatest Race of Hunters: Drops in Dire Maul; also tradeable"), ["class"] = "HUNTER" }),
+            A(7503, nil, { onlyIfStarted = true, text = L("The Greatest Race of Hunters : butin de Hache-tripes, s'échange aussi", "The Greatest Race of Hunters: Drops in Dire Maul; also tradeable"), ["class"] = "HUNTER" }),
             D(7503, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "HUNTER" }),
             T(7503, "qu_lorekeeper_mykos", { onlyIfStarted = true, ["class"] = "HUNTER" }),
         } },
         { before = nil, steps = {
-            A(7500, nil, { onlyIfStarted = true, text = L("The Arcanist's Cookbook: Drops in Dire Maul; also tradeable", "The Arcanist's Cookbook: Drops in Dire Maul; also tradeable"), ["class"] = "MAGE" }),
+            A(7500, nil, { onlyIfStarted = true, text = L("The Arcanist's Cookbook : butin de Hache-tripes, s'échange aussi", "The Arcanist's Cookbook: Drops in Dire Maul; also tradeable"), ["class"] = "MAGE" }),
             D(7500, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "MAGE" }),
             T(7500, "qu_lorekeeper_kildrath", { onlyIfStarted = true, ["class"] = "MAGE" }),
         } },
         { before = nil, steps = {
-            A(7501, nil, { onlyIfStarted = true, text = L("The Light and How to Swing It: Drops in Dire Maul; also tradeable", "The Light and How to Swing It: Drops in Dire Maul; also tradeable"), faction = "Alliance", ["class"] = "PALADIN" }),
+            A(7501, nil, { onlyIfStarted = true, text = L("The Light and How to Swing It : butin de Hache-tripes, s'échange aussi", "The Light and How to Swing It: Drops in Dire Maul; also tradeable"), faction = "Alliance", ["class"] = "PALADIN" }),
             D(7501, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, faction = "Alliance", ["class"] = "PALADIN" }),
             T(7501, "qu_lorekeeper_mykos", { onlyIfStarted = true, faction = "Alliance", ["class"] = "PALADIN" }),
         } },
         { before = nil, steps = {
-            A(7504, nil, { onlyIfStarted = true, text = L("Holy Bologna: What the Light Won't Tell You: Drops in Dire Maul; also tradeable", "Holy Bologna: What the Light Won't Tell You: Drops in Dire Maul; also tradeable"), ["class"] = "PRIEST" }),
+            A(7504, nil, { onlyIfStarted = true, text = L("Holy Bologna: What the Light Won't Tell You : butin de Hache-tripes, s'échange aussi", "Holy Bologna: What the Light Won't Tell You: Drops in Dire Maul; also tradeable"), ["class"] = "PRIEST" }),
             D(7504, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "PRIEST" }),
             T(7504, "qu_lorekeeper_javon", { onlyIfStarted = true, ["class"] = "PRIEST" }),
         } },
         { before = nil, steps = {
-            A(7498, nil, { onlyIfStarted = true, text = L("Garona: A Study on Stealth and Treachery: Drops in Dire Maul; also tradeable", "Garona: A Study on Stealth and Treachery: Drops in Dire Maul; also tradeable"), ["class"] = "ROGUE" }),
+            A(7498, nil, { onlyIfStarted = true, text = L("Garona: A Study on Stealth and Treachery : butin de Hache-tripes, s'échange aussi", "Garona: A Study on Stealth and Treachery: Drops in Dire Maul; also tradeable"), ["class"] = "ROGUE" }),
             D(7498, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "ROGUE" }),
             T(7498, "qu_lorekeeper_kildrath", { onlyIfStarted = true, ["class"] = "ROGUE" }),
         } },
         { before = nil, steps = {
-            A(7505, nil, { onlyIfStarted = true, text = L("Frost Shock and You: Drops in Dire Maul; also tradeable", "Frost Shock and You: Drops in Dire Maul; also tradeable"), faction = "Horde", ["class"] = "SHAMAN" }),
+            A(7505, nil, { onlyIfStarted = true, text = L("Frost Shock and You : butin de Hache-tripes, s'échange aussi", "Frost Shock and You: Drops in Dire Maul; also tradeable"), faction = "Horde", ["class"] = "SHAMAN" }),
             D(7505, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, faction = "Horde", ["class"] = "SHAMAN" }),
             T(7505, "qu_lorekeeper_javon", { onlyIfStarted = true, faction = "Horde", ["class"] = "SHAMAN" }),
         } },
         { before = nil, steps = {
-            A(7502, nil, { onlyIfStarted = true, text = L("Harnessing Shadows: Drops in Dire Maul; also tradeable", "Harnessing Shadows: Drops in Dire Maul; also tradeable"), ["class"] = "WARLOCK" }),
+            A(7502, nil, { onlyIfStarted = true, text = L("Harnessing Shadows : butin de Hache-tripes, s'échange aussi", "Harnessing Shadows: Drops in Dire Maul; also tradeable"), ["class"] = "WARLOCK" }),
             D(7502, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "WARLOCK" }),
             T(7502, "qu_lorekeeper_mykos", { onlyIfStarted = true, ["class"] = "WARLOCK" }),
         } },
         { before = nil, steps = {
-            A(7499, nil, { onlyIfStarted = true, text = L("Codex of Defense: Drops in Dire Maul; also tradeable", "Codex of Defense: Drops in Dire Maul; also tradeable"), ["class"] = "WARRIOR" }),
+            A(7499, nil, { onlyIfStarted = true, text = L("Codex of Defense : butin de Hache-tripes, s'échange aussi", "Codex of Defense: Drops in Dire Maul; also tradeable"), ["class"] = "WARRIOR" }),
             D(7499, L("Rendez ce livre à ses légitimes propriétaires.", "Return the book to its rightful owners."), { onlyIfStarted = true, ["class"] = "WARRIOR" }),
             T(7499, "qu_lorekeeper_kildrath", { onlyIfStarted = true, ["class"] = "WARRIOR" }),
         } },
@@ -722,13 +722,13 @@ ns:AddGuideSteps("SCHOLO", function() return {
         } },
         { before = nil, steps = {
             A(7637, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7637, L("Rendez-vous à Ironforge et procurez-vous l’Encensoir d’exorcisme du grand prêtre Rohan. Pour vous le procurer, il vous faudra verser une donation de 150 pièces d’or.", "Travel to Ironforge and get High Priest Rohan's Exorcism Censer. You will need to make a donation of 150 gold in order to secure it."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 49.4, y = 47.6 }),
+            D(7637, L("Rendez-vous à Ironforge et procurez-vous l’Encensoir d’exorcisme du grand prêtre Rohan. Pour vous le procurer, il vous faudra verser une donation de 150 pièces d’or.", "Travel to Ironforge and get High Priest Rohan's Exorcism Censer. You will need to make a donation of 150 gold in order to secure it."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 48.4, y = 50.2 }),
             T(7637, "qu_high_priest_rohan", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7639, "qu_high_priest_rohan", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7639, L("Ramener l’Encensoir d’exorcisme au seigneur Grayson Shadowbreaker, dans le Quartier de cathédrale de Stormwind.", "Return the Exorcism Censer to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1455, x = 23.4, y = 6.4 }),
+            D(7639, L("Ramener l’Encensoir d’exorcisme au seigneur Grayson Shadowbreaker, dans le Quartier de cathédrale de Stormwind.", "Return the Exorcism Censer to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1455, x = 24.7, y = 8.2 }),
             T(7639, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7640, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7640, L("Servez-vous de l’Encensoir d’exorcisme pour chasser les esprits qui tourmentent Val-Terreur. Lorsque vous aurez tué 25 Esprits de Val-Terreur, retournez voir le seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Use the Exorcism Censer to drive out the spirits that torment Terrordale. When you have slain 25 Terrordale Spirits, return to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 49.4, y = 47.6 }),
+            D(7640, L("Servez-vous de l’Encensoir d’exorcisme pour chasser les esprits qui tourmentent Val-Terreur. Lorsque vous aurez tué 25 Esprits de Val-Terreur, retournez voir le seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Use the Exorcism Censer to drive out the spirits that torment Terrordale. When you have slain 25 Terrordale Spirits, return to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 48.4, y = 50.2 }),
             T(7640, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7641, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             T(7641, "qu_grimand_elmore", { faction = "Alliance", ["class"] = "PALADIN" }),
@@ -747,7 +747,7 @@ ns:AddGuideSteps("SCHOLO", function() return {
             D(7644, L("Retourner dans le quartier de la cathédrale de Stormwind avec le Caparaçon d’arcanite béni pour voir le seigneur Grayson Shadowbreaker.", "Return with the Blessed Arcanite Barding to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN" }),
             T(7644, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7646, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
-            D(7646, L("Apportez un Diamant d’Azeroth et un Diamant noir en parfait état au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Bring an Azerothian Diamond and a Pristine Black Diamond to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 49.4, y = 47.6 }),
+            D(7646, L("Apportez un Diamant d’Azeroth et un Diamant noir en parfait état au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind.", "Bring an Azerothian Diamond and a Pristine Black Diamond to Lord Grayson Shadowbreaker in the Cathedral District of Stormwind."), { faction = "Alliance", ["class"] = "PALADIN", map = 1453, x = 48.4, y = 50.2 }),
             T(7646, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             A(7647, "qu_lord_grayson_shadowbreaker", { faction = "Alliance", ["class"] = "PALADIN" }),
             D(7647, L("Utilisez le Clairvoyant au coeur du sous-sol du Grand ossuaire, dans la Scholomance. Cela attirera des esprits que vous devrez juger. Lorsqu’ils seront vaincus, le Chevalier de la mort Ravassombre apparaîtra. Vainquez-le et purifiez l’âme du destrier déchu. Ensuite, donnez l’Ame rachetée du destrier et le Caparaçon enchanté et béni au Destrier déchu de Ravassombre.", "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth the spirits you must judge. Defeating these spirits will summon forth Death Knight Darkreaver. Defeat him and reclaim the lost soul of the fallen charger. Give the Charger's Redeemed Soul and the Blessed Enchanted Barding to Darkreaver's Fallen Charger."), { faction = "Alliance", ["class"] = "PALADIN" }),
@@ -757,9 +757,9 @@ ns:AddGuideSteps("SCHOLO", function() return {
             A(7667, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
             D(7667, L("Si vous voulez aider Sagorne Crestrider de la vallée de la Sagesse d'Orgrimmar, apportez-lui un Diamant d’Azeroth et un Diamant noir en parfait état.", "If you are interested in helping Sagorne Crestrider in Orgrimmar's Valley of Wisdom, bring him an Azerothian Diamond and a Pristine Black Diamond."), { faction = "Horde", ["class"] = "SHAMAN", map = 1454, x = 38.4, y = 36 }),
             T(7667, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
-            A(7668, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
-            D(7668, L("Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le. Ramenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar.", "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar."), { faction = "Horde", ["class"] = "SHAMAN" }),
-            T(7668, "qu_sagorne_creststrider", { faction = "Horde", ["class"] = "SHAMAN" }),
+            A(7668, "qu_sagorne_creststrider", { faction = "Horde", doneBy = { 8258 }, ["class"] = "SHAMAN" }),
+            D(7668, L("Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le. Ramenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar.", "Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him. Bring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar."), { faction = "Horde", doneBy = { 8258 }, ["class"] = "SHAMAN" }),
+            T(7668, "qu_sagorne_creststrider", { faction = "Horde", doneBy = { 8258 }, ["class"] = "SHAMAN" }),
         } },
     },
 } end)

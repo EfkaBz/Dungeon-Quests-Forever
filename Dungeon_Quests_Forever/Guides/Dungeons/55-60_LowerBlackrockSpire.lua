@@ -20,7 +20,7 @@ N.n10460 = { id = 10460, name = "Prospector Ironboot", map = 1446, x = 66.9, y =
 N.n9562 = { id = 9562, name = "Helendis Riverhorn", map = 1428, x = 85.8, y = 69.0 }
 N.n9081 = { id = 9081, name = "Galamav the Marksman", map = 1418, x = 6.0, y = 47.7 }
 N.n10260 = { id = 10260, name = "Kibler", map = 1428, x = 65.9, y = 21.9 }
-N.n10296 = { id = 10296, name = "Vaelan" }
+N.n10296 = { id = 10299, name = "Scarshield Infiltrator" }
 N.n2285 = { id = 2285, name = "Count Remington Ridgewell", map = 1453, x = 76.9, y = 47.8 }
 N.n5204 = { id = 5204, name = "Apothecary Zinge", map = 1458, x = 50.1, y = 68.0 }
 N.n9563 = { id = 9563, name = "Ragged John", map = 1428, x = 65.0, y = 23.8 }
@@ -113,14 +113,14 @@ ns:RegisterDungeon("LBRS", function() return {
         A(5089, nil, { text = L("Objet de quête : Ordres du général Drakkisath", "Quest item: General Drakkisath's Command"), targets = { "n9568" }, faction = "Alliance" }),
         A(7761, nil, { text = L("Objet de quête : Instructions de Blackhand", "Quest item: Blackhand's Command"), targets = { "n9046" } }),
         -- Inside the dungeon
-        D(4701, L("Allez au Pic Blackrock et anéantir la menace worg à sa source. Tandis que vous quittiez Helendis, il a crié...", "Travel to Blackrock Spire and destroy the source of the worg menace. As you left Helendis, he shouted a nam..."), { faction = "Alliance", targets = { "n10220" } }),
+        D(4701, L("Tuer Halycon, la source de la menace worg.", "Slay Halycon, the source of the worg menace."), { faction = "Alliance", targets = { "n10220" } }),
         D(4724, L("Tuer Halycon, la maîtresse de la meute des worgs Bloodaxe.", "Slay Halycon, pack mistress of the Bloodaxe worg."), { faction = "Horde", targets = { "n10220" } }),
-        D(4729, L("Aller au Pic Blackrock et trouver de Jeunes worgs Bloodaxe. Utiliser la cage pour transporter ces petites b...", "Travel to Blackrock Spire and find Bloodaxe Worg Pups. Use the cage to carry the ferocious little beasts. B...")),
-        D(4742, L("Trouver les trois gemmes de commandement : la Gemme de Smolderthorn, la Gemme de Pierre-du-pic et la Gemme ...", "Find the three gemstones of command: The Gemstone of Smolderthorn, Gemstone of Spirestone, and Gemstone of ..."), { targets = { "n9196", "n9237", "n9568", "n9043", "n9044", "n9045" } }),
+        D(4729, L("Trouver les jeunes worgs Bloodaxe et utiliser la cage sur l'un d'eux, puis le rapporter à Kibler.", "Find the Bloodaxe Worg Pups and use the cage on one of them, then bring it back to Kibler.")),
+        D(4742, L("Récupérer les trois gemmes de commandement : maître de guerre Voone, généralissime Omokk et seigneur Wyrmthalak. Garder aussi le Sceau d'ascension brut.", "Collect the three gemstones of command: War Master Voone, Highlord Omokk and Overlord Wyrmthalak. Keep the Unadorned Seal of Ascension as well."), { targets = { "n9196", "n9237", "n9568", "n9043", "n9044", "n9045" } }),
         D(4788, L("Apporter la cinquième et la sixième Tablette Mosh'aru au Prospecteur Ironboot à Tanaris.", "Bring the Fifth and Sixth Mosh'aru Tablets to Prospector Ironboot in Tanaris.")),
         D(4862, L("Aller au Pic Blackrock et ramasser 15 Oeuf d'araignée du pic pour Kibler.", "Travel to Blackrock Spire and collect 15 Spire Spider Eggs for Kibler.")),
         D(4867, L("Lire le Parchemin de Warosh. Apporter le Mojo de Warosh à Warosh.", "Read Warosh's Scroll. Bring Warosh's Mojo to Warosh."), { targets = { "n10584" } }),
-        D(4903, L("Tuer le généralissime Omokk, le maître de guerre Voone et le seigneur Wyrmthalak. Récupérer les Importants ...", "Slay Highlord Omokk, War Master Voone, and Overlord Wyrmthalak. Recover Important Blackrock Documents. Retu..."), { faction = "Horde", targets = { "n9568", "n9196", "n9237", "n335", "n9197", "n9198" } }),
+        D(4903, L("Tuer le généralissime Omokk, le maître de guerre Voone et le seigneur Wyrmthalak, et récupérer les importants documents Rochenoire.", "Slay Highlord Omokk, War Master Voone and Overlord Wyrmthalak, and recover the Important Blackrock Documents."), { faction = "Horde", targets = { "n9568", "n9196", "n9237" } }),
         D(5001, L("Retrouver les Affaires de Bijou et les lui rapporter. Bonne chance !", "Find Bijou's Belongings and return them to her. Good luck!"), { faction = "Alliance" }),
         -- Turn-ins
         T(4701, "n9562", { faction = "Alliance" }),
@@ -140,7 +140,7 @@ ns:RegisterDungeon("LBRS", function() return {
         T(7761, nil, { text = L("Objet : Marque de Drakkisath", "Object: Drakkisath's Brand") }),
         -- Follow-ups started in the dungeon
         A(4743, "n10296"),
-        D(4743, L("Allez à la tourbière du Ver dans le marécage d'Âprefange. Trouvez l'ancien drake, Brandeguerre, et frappez-...", "Travel to the Wyrmbog in Dustwallow Marsh. Find the ancient drake, Emberstrife and beat him without mercy u...")),
+        D(4743, L("Affaiblir le drake Brandeguerre (tourbière du Ver, marécage d'Âprefange), poser le Sceau non forgé devant lui, puis utiliser l'Orbe d'énergie draconique pour lui faire cracher ses flammes dessus.", "Weaken the drake Emberstrife (Wyrmbog, Dustwallow Marsh), place the Unforged Seal before him, then use the Orb of Draconic Energy to make him breathe fire on it.")),
         T(4743, "n10296"),
         A(4764, "n9565", { faction = "Alliance" }),
         D(4764, L("Apporter le Fermoir de Doomrigger à Mayara Brightwing, dans les Steppes ardentes.", "Bring Doomrigger's Clasp to Mayara Brightwing in the Burning Steppes."), { faction = "Alliance" }),
@@ -151,14 +151,14 @@ ns:RegisterDungeon("LBRS", function() return {
         D(4768, L("Apporter la Tablette de Darkstone à l'ombremage Vivian Lagrave à Kargath.", "Bring the Darkstone Tablet to Shadow Mage Vivian Lagrave in Kargath."), { faction = "Horde" }),
         T(4768, "n9078", { faction = "Horde" }),
         A(4982, "n10257", { faction = "Horde" }),
-        D(4982, L("Trouver les Affaires de Bijou et les lui rapporter. Elle vous a dit les avoir cachées dans le niveau inféri...", "Find Bijou's Belongings and return them to her. You recall her mentioning that she stashed them on the bott..."), { faction = "Horde" }),
+        D(4982, L("Trouver les affaires de Bijou, cachées au niveau inférieur, et les lui rapporter.", "Find Bijou's Belongings, hidden on the bottom floor, and bring them back to her."), { faction = "Horde" }),
         T(4982, "n10257", { faction = "Horde" }),
         A(4983, "n10257", { faction = "Horde" }),
         T(4983, "n9080", { faction = "Horde" }),
         A(5002, "n10257", { faction = "Alliance" }),
         T(5002, "n9560", { faction = "Alliance" }),
         A(5081, "n9560", { faction = "Alliance" }),
-        D(5081, L("Se rendre au Pic Blackrock et tuer le maître de guerre Voone, le généralissime Omokk, et le seigneur Wyrmth...", "Travel to Blackrock Spire and destroy War Master Voone, Highlord Omokk, and Overlord Wyrmthalak. Return to ..."), { faction = "Alliance", targets = { "n9237", "n9196", "n9568" } }),
+        D(5081, L("Tuer le maître de guerre Voone, le généralissime Omokk et le seigneur Wyrmthalak, puis retourner voir le maréchal Maxwell.", "Slay War Master Voone, Highlord Omokk and Overlord Wyrmthalak, then return to Marshal Maxwell."), { faction = "Alliance", targets = { "n9237", "n9196", "n9568" } }),
         T(5081, "n9560", { faction = "Alliance" }),
     },
 } end)

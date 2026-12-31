@@ -16,7 +16,7 @@ local function At(map, x, y, fr, en, extra)
     return t
 end
 
-local WESTFALL, BARRENS, STONETALON, LOCH, HILLSBRAD = 1436, 1413, 1442, 1432, 1424
+local WESTFALL, BARRENS, STONETALON, LOCH, ARATHI = 1436, 1413, 1442, 1432, 1417
 
 ns:RegisterDungeon("SLEEPINGBAG", function() return {
     name = L("Sac de couchage douillet", "Cozy Sleeping Bag"),
@@ -48,13 +48,13 @@ ns:RegisterDungeon("SLEEPINGBAG", function() return {
         T(79980, nil, At(STONETALON, 39.0, 49.0, "Sauter de la falaise au nord-est : Monticule de terre", "Jump off the cliff to the northeast: Mound of Dirt")),
         A(79974, nil, At(STONETALON, 39.0, 49.0, "Serres-Rocheuses : Monticule de terre", "Stonetalon: Mound of Dirt")),
         -- Loch Modan: Stonewrought Dam
-        T(79974, nil, At(LOCH, 40.7, 15.3, "Loch Modan : entrer dans le barrage (68,44 par l'intérieur) et sauter côté nord jusqu'au nid de tireur, Figurine sculptée",
+        T(79974, nil, At(LOCH, 49.5, 12.9, "Loch Modan : entrer dans le barrage (68,44 par l'intérieur) et sauter côté nord jusqu'au nid de tireur, Figurine sculptée",
             "Loch Modan: enter the Stonewrought Dam and drop on the north side to the sniper nest, Carved Figurine")),
-        A(79975, nil, At(LOCH, 40.7, 15.3, "Loch Modan : Figurine sculptée", "Loch Modan: Carved Figurine")),
+        A(79975, nil, At(LOCH, 49.5, 12.9, "Loch Modan : Figurine sculptée", "Loch Modan: Carved Figurine")),
         -- Hillsbrad: Thoradin's Wall
-        T(79975, nil, At(HILLSBRAD, 87.0, 47.0, "Contreforts de Hautebrande (mur de Thoradin) : charrette, rochers, brèche du mur, couloir : Sacoche de messager",
+        T(79975, nil, At(ARATHI, 22.5, 24.1, "Contreforts de Hautebrande (mur de Thoradin) : charrette, rochers, brèche du mur, couloir : Sacoche de messager",
             "Hillsbrad (Thoradin's Wall): cart, rocks, broken wall, hallway: Messenger Bag")),
-        A(79976, nil, At(HILLSBRAD, 87.0, 47.0, "Hautebrande : Sacoche de messager", "Hillsbrad: Messenger Bag")),
-        T(79976, nil, At(HILLSBRAD, 87.0, 47.0, "Sacoche roulée à la hâte : Sac de couchage douillet !", "Hastily Rolled-Up Satchel: Cozy Sleeping Bag!")),
+        A(79976, nil, At(ARATHI, 22.5, 24.1, "Hautebrande : Sacoche de messager", "Hillsbrad: Messenger Bag")),
+        T(79976, nil, At(ARATHI, 22.5, 24.1, "Sacoche roulée à la hâte : Sac de couchage douillet !", "Hastily Rolled-Up Satchel: Cozy Sleeping Bag!")),
     },
 } end)

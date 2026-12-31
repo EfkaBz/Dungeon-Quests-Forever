@@ -16,7 +16,7 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 local WATCHERS = 2819 -- faction ID of The Watchers
 local FRIENDLY, HONORED = 5, 6
 
-N.bd_thera     = { id = 0, name = "Thera Duskwhisper", map = 1452, x = 52.9, y = 40.4, forever = true } -- Winterspring
+N.bd_thera     = { id = 268606, name = "Thera Duskwhisper", map = 1452, x = 52.9, y = 40.4, forever = true } -- Winterspring
 N.bd_nelanna   = { id = 266861, name = "Nelanna Keeneye", map = 1452, x = 52.8, y = 40.4, forever = true } -- The Watchers quartermaster
 N.bd_chillhowl = { id = 259867, name = "Chillhowl", enemy = true, boss = true }
 N.bd_tangle    = { id = 259904, name = "Elder Tangleclaw", enemy = true, boss = true }

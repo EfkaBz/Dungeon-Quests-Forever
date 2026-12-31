@@ -12,35 +12,36 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- ===================================================================
 
 -- NPCs (map = uiMapID; forever = coordinates from DungeonJournal, kept as they are)
-N.ql_alaana_stormwalker = { id = 0, name = "Alaana Stormwalker", map = 1412, x = 33.4, y = 22.5, forever = true }
-N.ql_archmage_lan_dalock = { id = 0, name = "Archmage Lan'dalock", map = 1416, x = 15.4, y = 73.8, forever = true }
+N.ql_alaana_stormwalker = { id = 259119, name = "Alaana Stormwalker", map = 1412, x = 33.4, y = 22.5, forever = true }
+N.ql_archmage_lan_dalock = { id = 20735, name = "Archmage Lan'dalock", map = 1416, x = 15.3, y = 73.9, forever = true }
 N.ql_charred_remains = { id = 0, name = "Charred Remains", map = 1421, x = 65.0, y = 34.2, forever = true }
-N.ql_danitha_morr = { id = 0, name = "Danitha Morr", map = 1420, x = 22.0, y = 44.6, forever = true }
+N.ql_danitha_morr = { id = 246378, name = "Danitha Morr", map = 1420, x = 22.0, y = 44.6, forever = true }
 N.ql_dead_drop = { id = 0, name = "Dead Drop", map = 1421, x = 47.1, y = 71.1, forever = true }
-N.ql_deathguard_baldren = { id = 0, name = "Deathguard Baldren", map = 1421, x = 45.6, y = 41.8, forever = true }
-N.ql_dinita_stonemantle = { id = 0, name = "Dinita Stonemantle", map = 1455, x = 33.8, y = 60.2, forever = true }
-N.ql_furen_longbeard = { id = 0, name = "Furen Longbeard", map = 1453, x = 58.0, y = 16.8, forever = true }
-N.ql_garion_wendell = { id = 0, name = "Garion Wendell", map = 1453, x = 48.8, y = 86.6, forever = true }
-N.ql_kog_thug_the_brave = { id = 0, name = "Kog'thug the Brave", map = 2652, x = 72.6, y = 31.4, forever = true }
-N.ql_lorax = { id = 0, name = "Lorax", map = 1452, x = 63.8, y = 73.8, forever = true }
-N.ql_lumina_windsinger = { id = 0, name = "Lumina Windsinger", map = 1421, x = 65.7, y = 27.4, forever = true }
-N.ql_magister_kirandis = { id = 0, name = "Magister Kirandis", map = 2652, x = 47.2, y = 75.8, forever = true }
-N.ql_magus_tirth = { id = 0, name = "Magus Tirth", map = 1441, x = 78.2, y = 75.8, forever = true }
-N.ql_mazu_kon = { id = 0, name = "Mazu'kon", map = 1412, x = 32.5, y = 20.6, forever = true }
-N.ql_mithera = { id = 0, name = "Mithera", map = 2652, x = 52.8, y = 76.0, forever = true }
-N.ql_mordent_evenshade = { id = 0, name = "Mordent Evenshade", map = 2652, x = 35.0, y = 46.4, forever = true }
-N.ql_olana_brighthoof = { id = 0, name = "Olana Brighthoof", map = 1412, x = 33.8, y = 23.7, forever = true }
-N.ql_ott = { id = 0, name = "Ott", map = 1424, x = 60.4, y = 26.2, forever = true }
-N.ql_prate_cloudseer = { id = 0, name = "Prate Cloudseer", map = 1441, x = 53.0, y = 42.0, forever = true }
-N.ql_rau_cliffrunner = { id = 0, name = "Rau Cliffrunner", map = 1441, x = 46.0, y = 51.6, forever = true }
-N.ql_ruga_ragetotem = { id = 0, name = "Ruga Ragetotem", map = 1413, x = 45.0, y = 59.0, forever = true }
+N.ql_deathguard_baldren = { id = 259611, name = "Deathguard Baldren", map = 1421, x = 45.8, y = 41.9, forever = true }
+N.ql_dinita_stonemantle = { id = 7292, name = "Dinita Stonemantle", map = 1455, x = 33.9, y = 59.1, forever = true }
+N.ql_furen_longbeard = { id = 5413, name = "Furen Longbeard", map = 1453, x = 64.6, y = 37.2, forever = true }
+N.ql_garion_wendell = { id = 211033, name = "Garion Wendell", map = 1453, x = 48.9, y = 86.5, forever = true }
+N.ql_kog_thug_the_brave = { id = 253527, name = "Kog'thug the Brave", map = 2652, x = 72.7, y = 31.2, forever = true }
+N.ql_lorax = { id = 10918, name = "Lorax", map = 1452, x = 63.8, y = 73.8, forever = true }
+N.ql_lumina_windsinger = { id = 248755, name = "Lumina Windsinger", map = 1421, x = 65.5, y = 23.3, forever = true }
+N.ql_lumina_sepulcher = { id = 259620, name = "Lumina Windsinger", map = 1421, x = 43.4, y = 41.0, forever = true } -- once she is free
+N.ql_magister_kirandis = { id = 254656, name = "Magister Kirandis", map = 2652, x = 47.4, y = 76.5, forever = true }
+N.ql_magus_tirth = { id = 6548, name = "Magus Tirth", map = 1441, x = 78.2, y = 75.8, forever = true }
+N.ql_mazu_kon = { id = 264074, name = "Mazu'kon", map = 1412, x = 32.5, y = 20.6, forever = true }
+N.ql_mithera = { id = 254578, name = "Mithera", map = 2652, x = 53.3, y = 76.0, forever = true }
+N.ql_mordent_evenshade = { id = 253471, name = "Mordent Evenshade", map = 2652, x = 35.2, y = 46.6, forever = true }
+N.ql_olana_brighthoof = { id = 268557, name = "Olana Brighthoof", map = 1412, x = 32.6, y = 24.2, forever = true }
+N.ql_ott = { id = 3539, name = "Ott", map = 1424, x = 60.4, y = 26.2, forever = true }
+N.ql_prate_cloudseer = { id = 5905, name = "Prate Cloudseer", map = 1441, x = 53.5, y = 42.6, forever = true }
+N.ql_rau_cliffrunner = { id = 4722, name = "Rau Cliffrunner", map = 1441, x = 46.1, y = 51.7, forever = true }
+N.ql_ruga_ragetotem = { id = 6394, name = "Ruga Ragetotem", map = 1413, x = 44.7, y = 59.4, forever = true }
 N.ql_shen_dralar_pylon = { id = 0, name = "Shen'dralar Pylon", map = 2652, x = 43.6, y = 34.2, forever = true }
-N.ql_sutara_plainstalker = { id = 0, name = "Sutara Plainstalker", map = 1412, x = 34.4, y = 22.8, forever = true }
-N.ql_thun_grim_firegaze = { id = 0, name = "Thun'grim Firegaze", map = 1413, x = 57.0, y = 30.0, forever = true }
-N.ql_trevan_rol = { id = 0, name = "Trevan Rol", map = 1421, x = 43.4, y = 41.0, forever = true }
-N.ql_veyric_thunderhame = { id = 0, name = "Veyric Thunderhame", map = 1417, x = 59.6, y = 27.6, forever = true }
-N.ql_woodwyrd = { id = 0, name = "Woodwyrd", map = 2652, x = 53.5, y = 76.0, forever = true }
-N.ql_yorus_barleybrew = { id = 0, name = "Yorus Barleybrew" }
+N.ql_sutara_plainstalker = { id = 264078, name = "Sutara Plainstalker", map = 1412, x = 34.6, y = 23, forever = true }
+N.ql_thun_grim_firegaze = { id = 5878, name = "Thun'grim Firegaze", map = 1413, x = 57.2, y = 30.3, forever = true }
+N.ql_trevan_rol = { id = 248840, name = "Trevan Rol", map = 1421, x = 43.4, y = 41.0, forever = true }
+N.ql_veyric_thunderhame = { id = 259023, name = "Veyric Thunderhame", map = 1417, x = 59.8, y = 27.6, forever = true }
+N.ql_woodwyrd = { id = 254674, name = "Woodwyrd", map = 2652, x = 69.7, y = 71.8, forever = true }
+N.ql_yorus_barleybrew = { id = 6166, name = "Yorus Barleybrew" }
 
 ns:AddGuideSteps("DM", function() return {
     titles = {
@@ -64,20 +65,20 @@ ns:AddGuideSteps("DM", function() return {
             A(91859, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(91859, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91860, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91860, L("Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.6, y = 41.8 }),
+            D(91860, L("Explorer l'île de Fenris, à l'est, et découvrir le sort des voyageurs du Cercle terrestre.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.8, y = 41.9 }),
             T(91860, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91861, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91861, L("Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
+            D(91861, L("Explorer le donjon de Fenris, au nord, et chercher le membre disparu du Cercle terrestre.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
             T(91861, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91862, L("Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
+            D(91862, L("Prendre la clé de l'île de Fenris sur les gnolls Putréfourrure et libérer Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
             T(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(96204, L("Accompany Lumina Windsinger and help her escape Fenris Keep.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
-            T(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95036, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            D(96204, L("Escorter Lumina Windsinger hors du donjon de Fenris.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
+            T(96204, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95036, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95036, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             A(95111, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95111, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
@@ -87,9 +88,9 @@ ns:AddGuideSteps("DM", function() return {
             A(95126, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95126, L("Apportez le chef-d'œuvre d'Ott à Trevan Rol, dans la forêt des Pins-Argentés.", "Bring Ott's Masterwork to Trevan Rol in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN", map = 1424, x = 60.4, y = 26.2 }),
             T(95126, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95140, L("Utilisez la lame de sélénargent pour tuer le vieil Œil-de-feu, dans la forêt des Pins-Argentés.", "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
         } },
     },
 } end)
@@ -118,20 +119,20 @@ ns:AddGuideSteps("SFK", function() return {
             A(91859, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(91859, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91860, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91860, L("Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.6, y = 41.8 }),
+            D(91860, L("Explorer l'île de Fenris, à l'est, et découvrir le sort des voyageurs du Cercle terrestre.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.8, y = 41.9 }),
             T(91860, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91861, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91861, L("Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
+            D(91861, L("Explorer le donjon de Fenris, au nord, et chercher le membre disparu du Cercle terrestre.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
             T(91861, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91862, L("Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
+            D(91862, L("Prendre la clé de l'île de Fenris sur les gnolls Putréfourrure et libérer Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
             T(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(96204, L("Accompany Lumina Windsinger and help her escape Fenris Keep.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
-            T(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95036, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            D(96204, L("Escorter Lumina Windsinger hors du donjon de Fenris.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
+            T(96204, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95036, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95036, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             A(95111, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95111, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
@@ -141,16 +142,16 @@ ns:AddGuideSteps("SFK", function() return {
             A(95126, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95126, L("Apportez le chef-d'œuvre d'Ott à Trevan Rol, dans la forêt des Pins-Argentés.", "Bring Ott's Masterwork to Trevan Rol in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN", map = 1424, x = 60.4, y = 26.2 }),
             T(95126, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95140, L("Utilisez la lame de sélénargent pour tuer le vieil Œil-de-feu, dans la forêt des Pins-Argentés.", "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
         } },
         { before = nil, steps = {
-            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
             D(78261, L("Trouvez la Corne de Xelthos dans le donjon d'Ombrecroc. Puis rapportez-la au point de livraison de C, près du village de Bois-du-Bûcher. Vous devez accomplir cette tâche sans l'aide de personne.", "Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78261, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
-            D(78307, L("Collect C's payment from the Dead Drop near Pyrewood Village.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
+            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            D(78307, L("Prendre le paiement de C au point de livraison, près du village de Bois-du-Bûcher.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
             T(78307, "ql_dead_drop", { ["class"] = "ROGUE" }),
         } },
     },
@@ -178,20 +179,20 @@ ns:AddGuideSteps("BFD", function() return {
             A(91859, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(91859, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91860, "ql_deathguard_baldren", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91860, L("Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.6, y = 41.8 }),
+            D(91860, L("Explorer l'île de Fenris, à l'est, et découvrir le sort des voyageurs du Cercle terrestre.", "Investigate Fenris Isle to the east and learn the fate of the Earthen Ring traveling party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 45.8, y = 41.9 }),
             T(91860, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91861, "ql_charred_remains", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91861, L("Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
+            D(91861, L("Explorer le donjon de Fenris, au nord, et chercher le membre disparu du Cercle terrestre.", "Investigate Fenris Keep to the north and attempt to locate the missing member of the Earthen Ring party."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.0, y = 34.2 }),
             T(91861, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(91862, L("Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
+            D(91862, L("Prendre la clé de l'île de Fenris sur les gnolls Putréfourrure et libérer Lumina Windsinger.", "Retrieve the Fenris Isle Key from the Rot Hide Gnolls and use it to free Lumina Windsinger."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
             T(91862, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
             A(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            D(96204, L("Accompany Lumina Windsinger and help her escape Fenris Keep.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.7, y = 27.4 }),
-            T(96204, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95034, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95036, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            D(96204, L("Escorter Lumina Windsinger hors du donjon de Fenris.", "Accompany Lumina Windsinger and help her escape Fenris Keep."), { faction = "Horde", ["class"] = "PALADIN", map = 1421, x = 65.5, y = 23.3 }),
+            T(96204, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95034, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95036, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95036, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             A(95111, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
             T(95111, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
@@ -201,9 +202,9 @@ ns:AddGuideSteps("BFD", function() return {
             A(95126, "ql_ott", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95126, L("Apportez le chef-d'œuvre d'Ott à Trevan Rol, dans la forêt des Pins-Argentés.", "Bring Ott's Masterwork to Trevan Rol in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN", map = 1424, x = 60.4, y = 26.2 }),
             T(95126, "ql_trevan_rol", { faction = "Horde", ["class"] = "PALADIN" }),
-            A(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            A(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
             D(95140, L("Utilisez la lame de sélénargent pour tuer le vieil Œil-de-feu, dans la forêt des Pins-Argentés.", "Use the Moonsilver Blade to destroy Old-Fire Eye in Silverpine Forest."), { faction = "Horde", ["class"] = "PALADIN" }),
-            T(95140, "ql_lumina_windsinger", { faction = "Horde", ["class"] = "PALADIN" }),
+            T(95140, "ql_lumina_sepulcher", { faction = "Horde", ["class"] = "PALADIN" }),
         } },
     },
 } end)
@@ -231,40 +232,40 @@ ns:AddGuideSteps("RFK", function() return {
     groups = {
         { before = nil, steps = {
             A(96264, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
-            D(96264, L("Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans.", "Defeat Charlga Razorflank in Razorfen Kraul and collect information on the quilboar's plans."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.6, y = 27.6 }),
+            D(96264, L("Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans.", "Defeat Charlga Razorflank in Razorfen Kraul and collect information on the quilboar's plans."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.8, y = 27.6 }),
             T(96264, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
             A(79358, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
-            D(79358, L("Récupérez 5 totems de feu tordus, 5 totems de terre tordus, 5 totems d'air tordus et 5 totems d'eau tordus pour Veyric Hametonne dans les hautes-terres Arathies.", "Collect 5 Twisted Fire Totems, 5 Twisted Earth Totems, 5 Twisted Air Totems and 5 Twisted Water Totems for Veyric Thunderhame in Arathi Highlands."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.6, y = 27.6 }),
+            D(79358, L("Récupérez 5 totems de feu tordus, 5 totems de terre tordus, 5 totems d'air tordus et 5 totems d'eau tordus pour Veyric Hametonne dans les hautes-terres Arathies.", "Collect 5 Twisted Fire Totems, 5 Twisted Earth Totems, 5 Twisted Air Totems and 5 Twisted Water Totems for Veyric Thunderhame in Arathi Highlands."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.8, y = 27.6 }),
             T(79358, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
             A(96135, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
-            D(96135, L("Utilisez les totems tordus pour mettre un terme au rituel des Hurans.", "Use the Twisted Totems to put an end to the quilboar ritual."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.6, y = 27.6 }),
+            D(96135, L("Utilisez les totems tordus pour mettre un terme au rituel des Hurans.", "Use the Twisted Totems to put an end to the quilboar ritual."), { faction = "Alliance", ["class"] = "SHAMAN", map = 1417, x = 59.8, y = 27.6 }),
             T(96135, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
             A(96016, "ql_veyric_thunderhame", { faction = "Alliance", ["class"] = "SHAMAN" }),
-            T(96016, "qu_bath_rah_the_windwatcher", { faction = "Alliance", ["class"] = "SHAMAN", text = L("Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)", "Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)") }),
+            T(96016, "qu_bath_rah_the_windwatcher", { faction = "Alliance", ["class"] = "SHAMAN", text = L("Bath'rah the Windwatcher, montagnes d'Alterac (80.4, 66.8)", "Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)") }),
         } },
         { before = nil, steps = {
             A(79360, "ql_rau_cliffrunner", { faction = "Horde", ["class"] = "SHAMAN" }),
-            D(79360, L("Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans.", "Defeat Charlga Razorflank in Razorfen Kraul and collect information on the quilboar's plans."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 46.0, y = 51.6 }),
+            D(79360, L("Éliminez Charlga Trancheflanc au kraal de Tranchebauge et recueillez des renseignements sur les plans des Hurans.", "Defeat Charlga Razorflank in Razorfen Kraul and collect information on the quilboar's plans."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 46.1, y = 51.7 }),
             T(79360, "ql_rau_cliffrunner", { faction = "Horde", ["class"] = "SHAMAN" }),
             A(79364, "ql_rau_cliffrunner", { faction = "Horde", ["class"] = "SHAMAN" }),
             T(79364, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
             A(79361, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
-            D(79361, L("Récupérez 5 totems de feu tordus, 5 totems de terre tordus, 5 totems d'air tordus et 5 totems d'eau tordus pour Prate Œil-des-Nuages dans les Mille pointes.", "Collect 5 Twisted Fire Totems, 5 Twisted Earth Totems, 5 Twisted Air Totems and 5 Twisted Water Totems and turn them in to Prate Cloudseer in Thousand Needles."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 53.0, y = 42.0 }),
+            D(79361, L("Récupérez 5 totems de feu tordus, 5 totems de terre tordus, 5 totems d'air tordus et 5 totems d'eau tordus pour Prate Œil-des-Nuages dans les Mille pointes.", "Collect 5 Twisted Fire Totems, 5 Twisted Earth Totems, 5 Twisted Air Totems and 5 Twisted Water Totems and turn them in to Prate Cloudseer in Thousand Needles."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 53.5, y = 42.6 }),
             T(79361, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
             A(79366, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
-            D(79366, L("Utilisez les totems tordus pour mettre un terme au rituel des Hurans.", "Use the Twisted Totems to put an end to the quilboar ritual."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 53.0, y = 42.0 }),
-            T(79366, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
-            A(79442, "ql_prate_cloudseer", { faction = "Horde", ["class"] = "SHAMAN" }),
-            T(79442, "qu_bath_rah_the_windwatcher", { faction = "Horde", ["class"] = "SHAMAN", text = L("Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)", "Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)") }),
+            D(79366, L("Utilisez les totems tordus pour mettre un terme au rituel des Hurans.", "Use the Twisted Totems to put an end to the quilboar ritual."), { faction = "Horde", ["class"] = "SHAMAN", map = 1441, x = 53.5, y = 42.6 }),
+            T(79366, "ql_rau_cliffrunner", { faction = "Horde", ["class"] = "SHAMAN" }),
+            A(79442, "ql_rau_cliffrunner", { faction = "Horde", ["class"] = "SHAMAN" }),
+            T(79442, "qu_bath_rah_the_windwatcher", { faction = "Horde", ["class"] = "SHAMAN", text = L("Bath'rah the Windwatcher, montagnes d'Alterac (80.4, 66.8)", "Bath'rah the Windwatcher, Alterac Mountains (80.4, 66.8)") }),
         } },
         { before = nil, steps = {
-            A(1699, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Lakeshire, Redridge Mountains", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
+            A(1699, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Comté-du-Lac, les Carmines", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
             D(1699, L("Entrer dans les Cavernes de Rethban jusqu'à la première fourche, et revenir voir Barleybrew dans le temps imparti. Vous ne devez pas mourir.", "Enter the Rethban Caverns, reach the first fork and return to Yorus Barleybrew in time. You must not die and release your spirit."), { faction = "Alliance", ["class"] = "WARRIOR" }),
-            T(1699, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Lakeshire, Redridge Mountains", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
-            A(1702, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Lakeshire, Redridge Mountains", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
+            T(1699, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Comté-du-Lac, les Carmines", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
+            A(1702, "ql_yorus_barleybrew", { faction = "Alliance", ["class"] = "WARRIOR", text = L("Yorus Barleybrew, Comté-du-Lac, les Carmines", "Yorus Barleybrew, Lakeshire, Redridge Mountains") }),
             T(1702, "ql_furen_longbeard", { faction = "Alliance", ["class"] = "WARRIOR" }),
             A(1701, "ql_furen_longbeard", { faction = "Alliance", ["class"] = "WARRIOR" }),
-            D(1701, L("Réunir les matériaux dont Furen Longbeard a besoin et lui apporter à Hurlevent.", "Gather the materials Furen Longbeard requires, and bring them to him in Stormwind."), { faction = "Alliance", ["class"] = "WARRIOR", map = 1453, x = 58.0, y = 16.8 }),
+            D(1701, L("Réunir les matériaux dont Furen Longbeard a besoin et lui apporter à Hurlevent.", "Gather the materials Furen Longbeard requires, and bring them to him in Stormwind."), { faction = "Alliance", ["class"] = "WARRIOR", map = 1453, x = 64.6, y = 37.2 }),
             T(1701, "ql_furen_longbeard", { faction = "Alliance", ["class"] = "WARRIOR" }),
             A(1782, "ql_furen_longbeard", { faction = "Alliance", ["class"] = "WARRIOR" }),
             T(1782, "ql_furen_longbeard", { faction = "Alliance", ["class"] = "WARRIOR" }),
@@ -275,7 +276,7 @@ ns:AddGuideSteps("RFK", function() return {
             A(1825, "ql_ruga_ragetotem", { faction = "Horde", ["class"] = "WARRIOR" }),
             T(1825, "ql_thun_grim_firegaze", { faction = "Horde", ["class"] = "WARRIOR" }),
             A(1838, "ql_thun_grim_firegaze", { faction = "Horde", ["class"] = "WARRIOR" }),
-            D(1838, L("Apporter à Thun'grim Firegaze 15 Lingots de Fer cendré, 10 Azurites en poudre, 10 Barres de Fer et une Fiole de Phlogiston.", "Bring Thun'grim Firegaze 15 Smoky Iron Ingots, 10 Powdered Azurite, 10 Iron Bars and a Vial of Phlogiston."), { faction = "Horde", ["class"] = "WARRIOR", map = 1413, x = 57.0, y = 30.0 }),
+            D(1838, L("Apporter à Thun'grim Firegaze 15 Lingots de Fer cendré, 10 Azurites en poudre, 10 Barres de Fer et une Fiole de Phlogiston.", "Bring Thun'grim Firegaze 15 Smoky Iron Ingots, 10 Powdered Azurite, 10 Iron Bars and a Vial of Phlogiston."), { faction = "Horde", ["class"] = "WARRIOR", map = 1413, x = 57.2, y = 30.3 }),
             T(1838, "ql_thun_grim_firegaze", { faction = "Horde", ["class"] = "WARRIOR" }),
             A(1848, "ql_thun_grim_firegaze", { faction = "Horde", ["class"] = "WARRIOR" }),
             T(1848, "ql_thun_grim_firegaze", { faction = "Horde", ["class"] = "WARRIOR" }),
@@ -292,17 +293,17 @@ ns:AddGuideSteps("SMGY", function() return {
     },
     groups = {
         { before = nil, steps = {
-            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
             D(78261, L("Trouvez la Corne de Xelthos dans le donjon d'Ombrecroc. Puis rapportez-la au point de livraison de C, près du village de Bois-du-Bûcher. Vous devez accomplir cette tâche sans l'aide de personne.", "Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78261, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
-            D(78307, L("Collect C's payment from the Dead Drop near Pyrewood Village.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
+            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            D(78307, L("Prendre le paiement de C au point de livraison, près du village de Bois-du-Bûcher.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78307, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78676, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            A(78676, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
             D(78676, L("Trouvez l'Œil de Bhossca dans le monastère Écarlate. Puis rapportez-la au point de livraison de C, près du village de Bois-du-Bûcher. Vous devez accomplir cette tâche sans l'aide de personne.", "Find The Eye of Bhossca inside of the Scarlet Monastery. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78676, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78699, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
-            D(78699, L("Collect C's payment from the Dead Drop near Pyrewood Village.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
+            A(78699, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            D(78699, L("Prendre le paiement de C au point de livraison, près du village de Bois-du-Bûcher.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
             T(78699, "ql_dead_drop", { ["class"] = "ROGUE" }),
         } },
     },
@@ -320,24 +321,24 @@ ns:AddGuideSteps("SMLIB", function() return {
     },
     groups = {
         { before = nil, steps = {
-            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            A(78261, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
             D(78261, L("Trouvez la Corne de Xelthos dans le donjon d'Ombrecroc. Puis rapportez-la au point de livraison de C, près du village de Bois-du-Bûcher. Vous devez accomplir cette tâche sans l'aide de personne.", "Find The Horn of Xelthos inside of Shadowfang Keep. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78261, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
-            D(78307, L("Collect C's payment from the Dead Drop near Pyrewood Village.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
+            A(78307, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            D(78307, L("Prendre le paiement de C au point de livraison, près du village de Bois-du-Bûcher.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78307, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78676, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            A(78676, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
             D(78676, L("Trouvez l'Œil de Bhossca dans le monastère Écarlate. Puis rapportez-la au point de livraison de C, près du village de Bois-du-Bûcher. Vous devez accomplir cette tâche sans l'aide de personne.", "Find The Eye of Bhossca inside of the Scarlet Monastery. Then, return it to C's dead drop near Pyrewood Village. You must complete the job alone."), { ["class"] = "ROGUE", map = 1421, x = 47.1, y = 71.1 }),
             T(78676, "ql_dead_drop", { ["class"] = "ROGUE" }),
-            A(78699, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Dead Drop, Pyrewood Village, Silverpine Forest", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
-            D(78699, L("Collect C's payment from the Dead Drop near Pyrewood Village.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
+            A(78699, "ql_dead_drop", { ["class"] = "ROGUE", text = L("Point de livraison, village de Bois-du-Bûcher, forêt des Pins-Argentés", "Dead Drop, Pyrewood Village, Silverpine Forest") }),
+            D(78699, L("Prendre le paiement de C au point de livraison, près du village de Bois-du-Bûcher.", "Collect C's payment from the Dead Drop near Pyrewood Village."), { ["class"] = "ROGUE" }),
             T(78699, "ql_dead_drop", { ["class"] = "ROGUE" }),
         } },
         { before = nil, steps = {
             A(1949, "tabetha", { ["class"] = "MAGE" }),
             T(1949, "ql_magus_tirth", { ["class"] = "MAGE" }),
             A(1950, "ql_magus_tirth", { ["class"] = "MAGE" }),
-            D(1950, L("Find the phrase to Tirth's strongbox, then return to Tirth.", "Find the phrase to Tirth's strongbox, then return to Tirth."), { ["class"] = "MAGE", map = 1441, x = 78.2, y = 75.8 }),
+            D(1950, L("Trouver la phrase du coffre-fort de Tirth, puis retourner le voir.", "Find the phrase to Tirth's strongbox, then return to Tirth."), { ["class"] = "MAGE", map = 1441, x = 78.2, y = 75.8 }),
             T(1950, "ql_magus_tirth", { ["class"] = "MAGE" }),
             A(1951, "ql_magus_tirth", { ["class"] = "MAGE" }),
             T(1951, "tabetha", { ["class"] = "MAGE" }),
@@ -372,33 +373,33 @@ ns:AddGuideSteps("RFD", function() return {
             T(97196, "ql_sutara_plainstalker", { faction = "Horde" }),
         } },
         { before = nil, steps = {
-            A(92914, "ql_shen_dralar_pylon", { text = L("Shen'dralar Pylon, Shen'dralas (43.6, 34.2)", "Shen'dralar Pylon, Shen'dralas (43.6, 34.2)") }),
+            A(92914, "ql_shen_dralar_pylon", { text = L("Pylône shen'dralar, Shen'dralas (43.6, 34.2)", "Shen'dralar Pylon, Shen'dralas (43.6, 34.2)") }),
             D(92914, L("Explorez Shen'dralas pour trouver d'autres pylônes semblables à celui que vous avez découvert.", "Explore Shen'dralas in an effort to find other pylons like the one you found."), { map = 2652, x = 43.6, y = 34.2 }),
             T(92914, "ql_mordent_evenshade"),
             A(96010, "ql_mordent_evenshade"),
-            D(96010, L("Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.", "Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(96010, L("Récupérer les éclats et les fragments des pylônes, gardés dans les villages Magram et Gelkis, puis les rapporter à Mordent Evenshade.", "Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade."), { map = 2652, x = 35.2, y = 46.6 }),
             T(96010, "ql_mordent_evenshade"),
             A(96018, "ql_mordent_evenshade"),
-            D(96018, L("Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade.", "Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(96018, L("Prendre le tamis à mana dans le temple de Shen'dralas, récolter des cristaux de mana anciens avec, alimenter les pylônes, puis retourner voir Mordent Evenshade.", "Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade."), { map = 2652, x = 35.2, y = 46.6 }),
             T(96018, "ql_mordent_evenshade"),
             A(93016, "ql_mordent_evenshade"),
             T(93016, "ql_mordent_evenshade"),
             A(93394, "ql_mordent_evenshade"),
-            D(93394, L("Locate Magister Kirandis inside the temple of Shen'dralas.", "Locate Magister Kirandis inside the temple of Shen'dralas."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(93394, L("Trouver Magister Kirandis dans le temple de Shen'dralas.", "Locate Magister Kirandis inside the temple of Shen'dralas."), { map = 2652, x = 35.2, y = 46.6 }),
             T(93394, "ql_magister_kirandis"),
             A(93341, "ql_mithera"),
-            D(93341, L("Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.", "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple."), { map = 2652, x = 52.8, y = 76.0 }),
+            D(93341, L("Explorer les Forlorn Gardens, près de Shen'dralas, puis retourner voir Mithera au temple voisin.", "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple."), { map = 2652, x = 53.3, y = 76.0 }),
             T(93341, "ql_mithera"),
             A(93594, "ql_mithera"),
-            D(93594, L("Find Woodwyrd in the Forlorn Gardens at Shen'dralas.", "Find Woodwyrd in the Forlorn Gardens at Shen'dralas."), { map = 2652, x = 52.8, y = 76.0 }),
+            D(93594, L("Trouver Woodwyrd dans les Forlorn Gardens, à Shen'dralas.", "Find Woodwyrd in the Forlorn Gardens at Shen'dralas."), { map = 2652, x = 53.3, y = 76.0 }),
             T(93594, "ql_woodwyrd"),
             A(93404, "ql_woodwyrd"),
-            D(93404, L("Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens.", "Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens."), { map = 2652, x = 53.5, y = 76.0 }),
+            D(93404, L("Récupérer une fiole d'eau de Chanteterre dans Maraudon, puis s'en servir pour éteindre la flamme de Woodwyrd dans les Forlorn Gardens.", "Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens."), { map = 2652, x = 69.7, y = 71.8 }),
             T(93404, "ql_woodwyrd"),
             A(93601, "ql_woodwyrd"),
             T(93601, "ql_kog_thug_the_brave"),
             A(93604, "ql_kog_thug_the_brave"),
-            D(93604, L("Venture to Razorfen Downs and acquire Virulent Blood of Agamaggan, then return it to Kog'thug the Brave at Bristleback Retreat.", "Venture to Razorfen Downs and acquire Virulent Blood of Agamaggan, then return it to Kog'thug the Brave at Bristleback Retreat.")),
+            D(93604, L("Récupérer du sang virulent d'Agamaggan dans les Souilles de Tranchebauge, puis le rapporter à Kog'thug the Brave, à Bristleback Retreat.", "Venture to Razorfen Downs and acquire Virulent Blood of Agamaggan, then return it to Kog'thug the Brave at Bristleback Retreat.")),
             T(93604, "ql_kog_thug_the_brave"),
         } },
     },
@@ -425,17 +426,17 @@ ns:AddGuideSteps("ZF", function() return {
     groups = {
         { before = nil, steps = {
             A(82084, "ql_garion_wendell", { ["class"] = "MAGE" }),
-            D(82084, L("Track down and collect the spellbook materials requested by the librarian.", "Track down and collect the spellbook materials requested by the librarian."), { ["class"] = "MAGE" }),
+            D(82084, L("Trouver les matériaux de grimoire demandés par le bibliothécaire.", "Track down and collect the spellbook materials requested by the librarian."), { ["class"] = "MAGE" }),
             T(82084, "ql_garion_wendell", { ["class"] = "MAGE" }),
         } },
         { before = nil, steps = {
             A(96770, "ql_archmage_lan_dalock", { faction = "Alliance" }),
-            D(96770, L("Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Archmage Lan'dalock in Dalaran.", "Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Archmage Lan'dalock in Dalaran."), { faction = "Alliance" }),
+            D(96770, L("Tuer le sorcier-docteur Zum'rah et rapporter sa tête à l'archimage Lan'dalock, à Dalaran.", "Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Archmage Lan'dalock in Dalaran."), { faction = "Alliance" }),
             T(96770, "ql_archmage_lan_dalock", { faction = "Alliance" }),
         } },
         { before = nil, steps = {
             A(96775, "ql_mazu_kon", { faction = "Horde" }),
-            D(96775, L("Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Mazu'kon in Mulgore.", "Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Mazu'kon in Mulgore."), { faction = "Horde" }),
+            D(96775, L("Tuer le sorcier-docteur Zum'rah et rapporter sa tête à Mazu'kon, en Mulgore.", "Slay Witch Doctor Zum'rah and bring Zum'rah's Head to Mazu'kon in Mulgore."), { faction = "Horde" }),
             T(96775, "ql_mazu_kon", { faction = "Horde" }),
         } },
     },
@@ -455,33 +456,33 @@ ns:AddGuideSteps("MARA", function() return {
     },
     groups = {
         { before = nil, steps = {
-            A(92914, "ql_shen_dralar_pylon", { text = L("Shen'dralar Pylon, Shen'dralas (43.6, 34.2)", "Shen'dralar Pylon, Shen'dralas (43.6, 34.2)") }),
+            A(92914, "ql_shen_dralar_pylon", { text = L("Pylône shen'dralar, Shen'dralas (43.6, 34.2)", "Shen'dralar Pylon, Shen'dralas (43.6, 34.2)") }),
             D(92914, L("Explorez Shen'dralas pour trouver d'autres pylônes semblables à celui que vous avez découvert.", "Explore Shen'dralas in an effort to find other pylons like the one you found."), { map = 2652, x = 43.6, y = 34.2 }),
             T(92914, "ql_mordent_evenshade"),
             A(96010, "ql_mordent_evenshade"),
-            D(96010, L("Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade.", "Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(96010, L("Récupérer les éclats et les fragments des pylônes, gardés dans les villages Magram et Gelkis, puis les rapporter à Mordent Evenshade.", "Recover shards and fragments of the pylons, found guarded at the Magram and Gelkis villages. Return them to Mordent Evenshade."), { map = 2652, x = 35.2, y = 46.6 }),
             T(96010, "ql_mordent_evenshade"),
             A(96018, "ql_mordent_evenshade"),
-            D(96018, L("Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade.", "Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(96018, L("Prendre le tamis à mana dans le temple de Shen'dralas, récolter des cristaux de mana anciens avec, alimenter les pylônes, puis retourner voir Mordent Evenshade.", "Acquire the Mana Sieve from within the temple in Shen'dralas and use it to collect Ancient Mana Crystals, then empower the pylons and return to Mordent Evenshade."), { map = 2652, x = 35.2, y = 46.6 }),
             T(96018, "ql_mordent_evenshade"),
             A(93016, "ql_mordent_evenshade"),
             T(93016, "ql_mordent_evenshade"),
             A(93394, "ql_mordent_evenshade"),
-            D(93394, L("Locate Magister Kirandis inside the temple of Shen'dralas.", "Locate Magister Kirandis inside the temple of Shen'dralas."), { map = 2652, x = 35.0, y = 46.4 }),
+            D(93394, L("Trouver Magister Kirandis dans le temple de Shen'dralas.", "Locate Magister Kirandis inside the temple of Shen'dralas."), { map = 2652, x = 35.2, y = 46.6 }),
             T(93394, "ql_magister_kirandis"),
             A(93341, "ql_mithera"),
-            D(93341, L("Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.", "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple."), { map = 2652, x = 52.8, y = 76.0 }),
+            D(93341, L("Explorer les Forlorn Gardens, près de Shen'dralas, puis retourner voir Mithera au temple voisin.", "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple."), { map = 2652, x = 53.3, y = 76.0 }),
             T(93341, "ql_mithera"),
             A(93594, "ql_mithera"),
-            D(93594, L("Find Woodwyrd in the Forlorn Gardens at Shen'dralas.", "Find Woodwyrd in the Forlorn Gardens at Shen'dralas."), { map = 2652, x = 52.8, y = 76.0 }),
+            D(93594, L("Trouver Woodwyrd dans les Forlorn Gardens, à Shen'dralas.", "Find Woodwyrd in the Forlorn Gardens at Shen'dralas."), { map = 2652, x = 53.3, y = 76.0 }),
             T(93594, "ql_woodwyrd"),
             A(93404, "ql_woodwyrd"),
-            D(93404, L("Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens.", "Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens.")),
+            D(93404, L("Récupérer une fiole d'eau de Chanteterre dans Maraudon, puis s'en servir pour éteindre la flamme de Woodwyrd dans les Forlorn Gardens.", "Venture to Maraudon and recover a Vial of Earth Song Water, then use it to put out Woodwyrd's flame at the Forlorn Gardens.")),
             T(93404, "ql_woodwyrd"),
         } },
         { before = nil, steps = {
             A(96776, "ql_olana_brighthoof", { faction = "Horde" }),
-            D(96776, L("Recover the crystal known as An'she's Radiance from Maraudon and return it to Olana Brighthoof in Mulgore.", "Recover the crystal known as An'she's Radiance from Maraudon and return it to Olana Brighthoof in Mulgore."), { faction = "Horde" }),
+            D(96776, L("Récupérer le cristal nommé An'she's Radiance dans Maraudon et le rapporter à Olana Brighthoof, en Mulgore.", "Recover the crystal known as An'she's Radiance from Maraudon and return it to Olana Brighthoof in Mulgore."), { faction = "Horde" }),
             T(96776, "ql_olana_brighthoof", { faction = "Horde" }),
         } },
     },
@@ -494,7 +495,7 @@ ns:AddGuideSteps("BRD", function() return {
     groups = {
         { before = nil, steps = {
             A(97197, "ql_alaana_stormwalker", { faction = "Horde" }),
-            D(97197, L("Recover a Fragment of the Firelands from Blackrock Depths for Alaana Stormwalker in Mulgore.", "Recover a Fragment of the Firelands from Blackrock Depths for Alaana Stormwalker in Mulgore."), { faction = "Horde" }),
+            D(97197, L("Récupérer un fragment des terres de Feu dans les Profondeurs de Rochenoire pour Alaana Stormwalker, en Mulgore.", "Recover a Fragment of the Firelands from Blackrock Depths for Alaana Stormwalker in Mulgore."), { faction = "Horde" }),
             T(97197, "ql_alaana_stormwalker", { faction = "Horde" }),
         } },
     },
@@ -537,16 +538,16 @@ ns:AddGuideSteps("DMN", function() return {
     },
     groups = {
         { before = nil, steps = {
-            A(7483, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
-            T(7483, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            A(7483, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            T(7483, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
         } },
         { before = nil, steps = {
-            A(7484, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
-            T(7484, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            A(7484, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            T(7484, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
         } },
         { before = nil, steps = {
-            A(7485, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
-            T(7485, "n14368", { text = L("Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            A(7485, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
+            T(7485, "n14368", { text = L("Gardien du savoir Lydros, Athenaeum, Hache-tripes", "Lorekeeper Lydros, Athenaeum, Dire Maul") }),
         } },
     },
 } end)

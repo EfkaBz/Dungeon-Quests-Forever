@@ -15,26 +15,26 @@ local function HO(extra) local t = extra or {}; t.faction = "Horde"; return t en
 
 -- NPCs (map = uiMapID: 1437 Wetlands, 1433 Redridge, 1455 Ironforge,
 -- 1454 Orgrimmar, 1456 Thunder Bluff, 1417 Arathi Highlands, 1440 Ashenvale)
-N.rethiel   = { id = 0,    name = L("Rethiel la Gardeverte", "Rethiel the Greenwarden"), map = 1437, x = 56.2, y = 40.6 }
-N.dorin     = { id = 0,    name = "Dorin Songblade",          map = 1433, x = 25.6, y = 46.6 }
-N.daewyn    = { id = 0,    name = "Daewyn Songblade" }        -- body inside the dungeon
+N.rethiel   = { id = 1244, name = "Rethiel the Greenwarden", map = 1437, x = 56.4, y = 40.4 }
+N.dorin     = { id = 956,  name = "Dorin Songblade",          map = 1433, x = 25.8, y = 46.4 }
+N.daewyn    = { id = 262465, name = "Daewyn Songblade" }        -- body inside the dungeon
 N.whelgar   = { id = 1077, name = "Prospector Whelgar",       map = 1437, x = 38.8, y = 52.2 }
 N.magellas  = { id = 5387, name = "High Explorer Magellas",   map = 1455, x = 69.9, y = 18.4 }
-N.borstan   = { id = 0,    name = "Borstan",                  map = 1454, x = 57.3, y = 53.3 } -- The Drag, upstairs with the cooking trainer
-N.zaruk     = { id = 0,    name = "Zaruk",                    map = 1417, x = 74.4, y = 35.6 } -- Hammerfall
-N.dsagent   = { id = 0,    name = "Deathstalker Agent",       map = 1437, x = 51.4, y = 59.2 } -- hills above the Dragonmaw camp
-N.llana     = { id = 0,    name = "Llana",                    map = 1440, x = 35.0, y = 48.5 } -- Astranaar
-N.caitlin   = { id = 0,    name = "Caitlin Grassman",         map = 1437, x = 11.9, y = 58.8 } -- Menethil Harbor
-N.halloran  = { id = 0,    name = "James Halloran",           map = 1437, x = 8.6,  y = 55.7 } -- Menethil Harbor
-N.ardin     = { id = 0,    name = "Ardin Grassman" }          -- inside the dungeon, near the Site of the Guardian
+N.borstan   = { id = 3368, name = "Borstan",                  map = 1454, x = 57.3, y = 53.3 } -- The Drag, upstairs with the cooking trainer
+N.zaruk     = { id = 2787, name = "Zaruk",                    map = 1417, x = 74.4, y = 35.6 } -- Hammerfall
+N.dsagent   = { id = 13155, name = "Deathstalker Agent",       map = 1437, x = 51.4, y = 59.2 } -- hills above the Dragonmaw camp
+N.llana     = { id = 3970, name = "Llana",                    map = 1440, x = 35.0, y = 48.5 } -- Astranaar
+N.caitlin   = { id = 1480, name = "Caitlin Grassman",         map = 1437, x = 11.9, y = 58.8 } -- Menethil Harbor
+N.halloran  = { id = 2094, name = "James Halloran",           map = 1437, x = 8.6,  y = 55.7 } -- Menethil Harbor
+N.ardin     = { id = 262681, name = "Ardin Grassman" }          -- inside the dungeon, near the Site of the Guardian
 N.bashana   = { id = 9087, name = "Bashana Runetotem",        map = 1456, x = 70.8, y = 33.8 }
 N.muln      = { id = 259118, name = "Muln Earthfury",          map = 1412, x = 33.4, y = 22.5, forever = true } -- Skywatcher Plateau, Mulgore
 
-N.saltspine = { id = 0, name = "Saltspine",       enemy = true, boss = true }
-N.shadetooth = { id = 0, name = "Shadetooth",     enemy = true, boss = true }
-N.thicket   = { id = 0, name = "Thicket Hunter",  enemy = true }
-N.hhorror   = { id = 0, name = "Highland Horror", enemy = true, boss = true }
-N.rguardian = { id = 0, name = "Relic Guardian",  enemy = true, boss = true }
+N.saltspine = { id = 260322, name = "Saltspine",       enemy = true, boss = true }
+N.shadetooth = { id = 260325, name = "Shadetooth",     enemy = true, boss = true }
+N.thicket   = { id = 260801, name = "Thicket Hunter",  enemy = true }
+N.hhorror   = { id = 260808, name = "Highland Horror", enemy = true, boss = true }
+N.rguardian = { id = 260326, name = "Relic Guardian",  enemy = true, boss = true }
 
 ns:RegisterDungeon("EXCAV", function() return {
     name = L("Site de fouilles : les Paluns", "Excavation Site: Wetlands"),

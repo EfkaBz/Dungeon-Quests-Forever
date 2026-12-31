@@ -51,9 +51,9 @@ ns:RegisterDungeon("DMN", function() return {
         A(5528, "n14322"),
         A(7703, "n14325"),
         -- Inside the dungeon
-        D(1193, L("Un piège cassé", "A Broken Trap"), { targets = { "n8898", "n9096", "n10319", "n10398", "n2640", "n6527" } }),
+        D(1193, L("Un piège cassé", "A Broken Trap")),
         D(1318, L("Trouvez le Gantelet de Puissance Gordok et rendez-le au capitaine Kromcrush à Hache-tripes.", "Find the Gauntlet of Gordok Might and return it to Captain Kromcrush in Dire Maul.")),
-        D(5518, L("Apportez 4 Rouleaux d'étoffe runique, 8 Cuirs robustes, 2 Fils runiques et du Tanin ogre à Knot Thimblejack...", "Bring 4 Bolts of Runecloth, 8 Rugged Leather, 2 Rune Threads, and Ogre Tannin to Knot Thimblejack. He is cu..."), { targets = { "n14479", "n417", "n11448", "n11450", "n13022" } }),
+        D(5518, L("Apporter 4 rouleaux d'étoffe runique, 8 cuirs robustes, 2 fils runiques et le tanin ogre à Knot Thimblejack, enchaîné dans l'aile nord.", "Bring 4 Bolts of Runecloth, 8 Rugged Leather, 2 Rune Threads and the Ogre Tannin to Knot Thimblejack, chained in the north wing."), { targets = { "n14479", "n417", "n11448", "n11450", "n13022" } }),
         D(5525, L("Libérez Knot !", "Free Knot!"), { targets = { "n11441", "n11444", "n11445", "n11448" } }),
         D(7703, L("Trouvez le Gantelet de Puissance Gordok et rendez-le au capitaine Kromcrush à Hache-tripes.", "Find the Gauntlet of Gordok Might and return it to Captain Kromcrush in Dire Maul.")),
         -- Turn-ins

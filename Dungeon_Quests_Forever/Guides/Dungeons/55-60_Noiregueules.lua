@@ -12,9 +12,9 @@ local A, T, D = ns.Accept, ns.TurnIn, ns.Do
 -- ===================================================================
 
 -- NPCs (map = uiMapID; forever = coordinates from DungeonJournal, kept as they are)
-N.ql_ekkal = { id = 0, name = "Ekkal", map = 1447, x = 41.8, y = 38.8, forever = true }
+N.ql_ekkal = { id = 235903, name = "Ekkal", map = 1447, x = 42, y = 38.9, forever = true }
 N.ql_gatekeeper_rageroar = { id = 236573, name = "Gatekeeper Rageroar", map = 1447, x = 42.3, y = 20.1, forever = true }
-N.ql_jediga = { id = 0, name = "Jediga", map = 1447, x = 22.5, y = 51.4, forever = true }
+N.ql_jediga = { id = 8587, name = "Jediga", map = 1447, x = 22.5, y = 51.4, forever = true }
 N.ql_lorekeeper_nok = { id = 249853, name = "Lorekeeper Nok", map = 1447, x = 41.3, y = 20.1, forever = true }
 N.ql_truesong = { id = 239822, name = "Commander Truesong", map = 1447, x = 11.8, y = 78.4, forever = true }
 N.ql_timear = { id = 31439, name = "Archmage Timear", map = 1416, x = 15.4, y = 74.1, forever = true }
@@ -54,23 +54,23 @@ ns:RegisterDungeon("NOIREG", function() return {
         A(97173, "ql_timear", { faction = "Alliance" }),
         A(97198, "ql_muln", { faction = "Horde" }),
         A(92069, "qu_ogtinc"),
-        A(92070, nil, { onlyIfStarted = true, text = L("Item start: Feathered Charm Necklace, looted in Blackmaw Hold", "Item start: Feathered Charm Necklace, looted in Blackmaw Hold") }),
+        A(92070, nil, { onlyIfStarted = true, text = L("Objet qui lance la quête : Feathered Charm Necklace, butin du repaire des Noiregueules", "Item start: Feathered Charm Necklace, looted in Blackmaw Hold") }),
         A(97327, "ql_ekkal"),
         A(92066, "ql_lorekeeper_nok"),
         A(92065, "ql_gatekeeper_rageroar"),
         A(96246, "ql_ekkal"),
         A(92067, "ql_lasher"),
         -- Inside the dungeon
-        D(92343, L("Collect 10 Nordrassil Root Caps in Blackmaw Hold.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Horde" }),
-        D(92344, L("Collect 10 Nordrassil Root Caps in Blackmaw Hold.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Alliance" }),
-        D(97173, L("Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold.", "Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold."), { faction = "Alliance" }),
-        D(97198, L("Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold.", "Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold."), { faction = "Horde" }),
-        D(92070, L("Find the owner of the Feathered Charm Necklace.", "Find the owner of the Feathered Charm Necklace.")),
-        D(97327, L("Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.", "Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.")),
-        D(92066, L("Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.", "Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.")),
-        D(92065, L("Bring Varrox Bleakhoof's Head to Gatekeeper Rageroar at Ursolan.", "Bring Varrox Bleakhoof's Head to Gatekeeper Rageroar at Ursolan.")),
-        D(96246, L("Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.", "Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.")),
-        D(92067, L("Bring Fel-Tainted Flesh.", "Bring Fel-Tainted Flesh.")),
+        D(92343, L("Ramasser 10 Nordrassil Root Caps dans le repaire des Noiregueules.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Horde" }),
+        D(92344, L("Ramasser 10 Nordrassil Root Caps dans le repaire des Noiregueules.", "Collect 10 Nordrassil Root Caps in Blackmaw Hold."), { faction = "Alliance" }),
+        D(97173, L("Prendre un totem rituel Noiregueule sur Elder Shaman Bloodmane, dans le repaire des Noiregueules.", "Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold."), { faction = "Alliance" }),
+        D(97198, L("Prendre un totem rituel Noiregueule sur Elder Shaman Bloodmane, dans le repaire des Noiregueules.", "Obtain a Blackmaw Ritual Totem from Elder Shaman Bloodmane in Blackmaw Hold."), { faction = "Horde" }),
+        D(92070, L("Retrouver à qui appartient le Feathered Charm Necklace.", "Find the owner of the Feathered Charm Necklace.")),
+        D(97327, L("Récupérer 5 bourses Noiregueules dans le donjon pour Ekkal, aux ruines d'Eldarath, en Azshara.", "Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.")),
+        D(92066, L("Trouver le totem d'Ursoc et le totem d'Ursol dans le donjon, puis les rapporter à Lorekeeper Nok, à Ursolan.", "Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.")),
+        D(92065, L("Rapporter la tête de Varrox Bleakhoof à Gatekeeper Rageroar, à Ursolan.", "Bring Varrox Bleakhoof's Head to Gatekeeper Rageroar at Ursolan.")),
+        D(96246, L("Récupérer 5 bourses Noiregueules dans le donjon pour Ekkal, aux ruines d'Eldarath, en Azshara.", "Enter Blackmaw Hold and recover 5 Blackmaw Pouches for Ekkal at the Ruins of Eldarath in Azshara.")),
+        D(92067, L("Apporter de la chair souillée par la gangrène.", "Bring Fel-Tainted Flesh.")),
         -- Turn-ins
         T(92343, "nara", { faction = "Horde" }),
         T(92344, "mathrengyl", { faction = "Alliance" }),

@@ -12,7 +12,7 @@ local function H(extra) local t = extra or {}; t.faction = "Horde"; return t end
 local function AL(extra) local t = extra or {}; t.faction = "Alliance"; return t end
 
 -- Past Due (new in Forever, not in Questie): ForeverDungeonJournal 1.6.3
-N.olvek = { id = 0, name = "Magus Olvek", map = 1416, x = 9.7, y = 61.9, forever = true } -- outside Dalaran, Alterac Mountains
+N.olvek = { id = 264265, name = "Magus Olvek", map = 1416, x = 9.5, y = 62.2, forever = true } -- outside Dalaran, Alterac Mountains
 
 ns:RegisterDungeon("SMLIB", function() return {
     name = L("Monastère écarlate - Bibliothèque", "Scarlet Monastery - Library"),
